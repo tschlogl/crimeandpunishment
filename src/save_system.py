@@ -1,7 +1,8 @@
-﻿import json
+import sys
+import json
 from pathlib import Path
 from telemetry import log_event
-SAVE_PATH = Path(__file__).resolve().parent.parent / 'saves' / 'slot1.json'
+SAVE_PATH = (Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent) / 'saves' / 'slot1.json'
 def has_save(): return SAVE_PATH.exists()
 def save_game(state):
     SAVE_PATH.parent.mkdir(parents=True, exist_ok=True)

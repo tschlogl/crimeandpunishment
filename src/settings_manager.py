@@ -1,6 +1,6 @@
-import json, pygame
+import sys, json, pygame
 from pathlib import Path
-CFG_FILE = Path(__file__).resolve().parent.parent / 'saves' / 'settings.json'
+CFG_FILE = (Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent) / 'saves' / 'settings.json'
 def detect_win_res():
     sizes = pygame.display.get_desktop_sizes()
     dw, dh = sizes[0] if sizes else (1280, 720)

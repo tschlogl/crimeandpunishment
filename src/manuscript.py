@@ -1,8 +1,9 @@
-﻿import html, json, re
+import sys
+import html, json, re
 from datetime import datetime
 from pathlib import Path
 
-BOOKS_DIR = Path(__file__).resolve().parent.parent / 'saves' / 'books'
+BOOKS_DIR = (Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent) / 'saves' / 'books'
 EPIGRAPHS = {
     1: ("On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly towards K. Bridge.", "Numa noite excepcionalmente quente do comeco de julho, um jovem saiu da agua-furtada onde morava na travessa S. e caminhou lentamente em direcao a ponte K."),
     2: ("Pain and suffering are always inevitable for a large intelligence and a deep heart.", "A dor e o sofrimento sao sempre inevitaveis para uma grande inteligencia e um coracao profundo."),

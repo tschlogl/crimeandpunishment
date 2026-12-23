@@ -1,4 +1,4 @@
-﻿import pygame
+import pygame
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text
 
 class IntroView:

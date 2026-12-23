@@ -1,4 +1,4 @@
-﻿import json, sys, pygame
+import json, sys, pygame
 from pathlib import Path
 from game_state import CHARS_DIR, match_asset, GameState
 from rpg_checks import check_chance
@@ -34,11 +34,16 @@ class DialogueView:
                     return v.get('early_' + self.i18n.lang, list()), v.get('early_tones', list())
                 return v.get(self.i18n.lang, list()), v.get('tones', list())
         d = self.prompts.get('default', dict()); return d.get(self.i18n.lang, list()), d.get('tones', list())
-    def draw(self, surf, mpos):
+    def draw(self, surf, mpos, state=None):
         folder = match_asset(CHARS_DIR, self.npc or '', 'razumikhin'); spr = None
+        used_sfx = 'neutro'
         for sfx in ('neutro', 'preocupado', 'corpo') if self.emotion == 'neutro' else (self.emotion, 'neutro', 'corpo'):
             spr = self.res.image(f'personagens/{folder}/{folder}_{sfx}.png', (490, 560), True)
-            if spr: break
+            if spr: used_sfx = sfx; break
+        if spr and self.emotion != 'neutro' and used_sfx != self.emotion:
+            tints = {'raiva':(255,212,205,255),'desconfiado':(248,224,205,255),'triste':(210,224,250,255),'preocupado':(222,232,250,255),'aliviado':(255,244,218,255)}
+            if self.emotion in tints:
+                spr = spr.copy(); spr.fill(tints[self.emotion], special_flags=pygame.BLEND_RGBA_MULT)
         if spr:
             t = min(1.0, (pygame.time.get_ticks() - self.enter_ts) / 400.0); ease = 1.0 - (1.0 - t) ** 3
             surf.blit(spr, spr.get_rect(midbottom=(W//2, H + 12 + int(42*(1-ease)))))

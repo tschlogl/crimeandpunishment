@@ -1,4 +1,4 @@
-﻿import math, random, pygame
+import math, random, pygame
 
 class CanalWaterFX:
     def __init__(self, bg_surf):

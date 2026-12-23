@@ -1,15 +1,22 @@
-﻿import json, sys
+import json, sys
 from pathlib import Path
 from telemetry import log_event
 BASE = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
 DATA = BASE / 'data'
-SCENES = {'Garret':'bg_garret.png','Stairwell':'bg_stairwell.png','Haymarket':'bg_haymarket.png','Tavern':'bg_tavern.png','Sonya':'bg_sonya_room.png','Police Station':'bg_police_station.png','Porfiry':'bg_porfiry_office.png','Apartment Building':'bg_pawnbroker_building.png','Pawnbroker':'bg_pawnbroker_apt.png','Bridge':'bg_bridge.png','Pulcheria':'bg_pulcheria.png','Katerina':'bg_katerina.png','Courtyard':'bg_courtyard.png','Lodging':'bg_svidrigailov.png'}
+SCENES = {'Stairwell':'bg_stairwell.png','Garret':'bg_garret.png','Haymarket':'bg_haymarket.png','Tavern':'bg_tavern.png','Sonya':'bg_sonya_room.png','Porfiry':'bg_porfiry_office.png','Police Station':'bg_police_station.png','Pawnbroker':'bg_pawnbroker_apt.png','Apartment Building':'bg_pawnbroker_building.png','Bridge':'bg_bridge.png','Pulcheria':'bg_pulcheria.png','Katerina':'bg_katerina.png','Courtyard':'bg_courtyard.png','Lodging':'bg_svidrigailov.png'}
 CHARS_DIR = {'Raskolnikov':'raskolnikov','Sonya':'sonya','Porfiry':'porfiry','Dunya':'dunya','Svidrigailov':'svidrigailov','Razumikhin':'razumikhin','Pulcheria':'pulcheria','Katerina':'katerina','Ilya':'ilya','Volkov':'volkov'}
 ITEMS_IMG = {'coin':'item_coin.png','handkerchief':'item_handkerchief.png','bottle':'item_bottle.png','old newspaper':'item_old_newspaper.png','Fresh Newspaper':'item_fresh_newspaper.png','Note':'item_note.png','axe':'item_axe.png','Testament':'item_bible.png','Cross':'item_cross.png','rag':'item_rag.png','letter':'item_letter.png','vodka':'item_vodka.png','bundle':'item_bundle.png'}
 def match_asset(table, key, default):
     for k, v in table.items():
         if k in key: return v
     return default
+
+PT_LOCS = {'Stairwell':'Escadaria','Garret':'Quarto de Raskolnikov','Courtyard':'Patio Tranquilo','Haymarket':'Praca Haymarket','Tavern':'Taberna','Bridge':'Ponte Voznesensky','Pawnbroker':'Apto da Agiota','Apartment Building':'Predio da Agiota','Sonya':'Quarto de Sonya','Katerina':'Apto de Katerina','Porfiry':'Gabinete de Porfiry','Police Station':'Delegacia de Policia','Pulcheria':'Pensao de Pulcheria','Lodging':'Alojamento de Svidrigailov'}
+def loc_label(name, pt):
+    if pt:
+        for k, v in PT_LOCS.items():
+            if k in name: return v
+    return name.split('(')[0].strip()
 class GameState:
     def __init__(self, lang='en'):
         self.lang, self.turns, self.turn_idx, self.day = lang, ['Morning','Afternoon','Evening','Night'], 0, 1
@@ -43,8 +50,17 @@ class GameState:
         r = self.relations.setdefault(npc, {'fam': 15, 'susp': 0, 'emo': 'neutro'})
         r['fam'] = max(0, min(100, r['fam'] + dfam)); r['susp'] = max(0, min(100, r['susp'] + dsusp))
         if emo: r['emo'] = emo
+    def rel_stat(self, key, field='fam', default=0):
+        for n, d in self.relations.items():
+            if key in n: return d.get(field, default)
+        return default
+    def porfiry_pact_ready(self):
+        return self.rel_stat('Porfiry', 'fam', 0) >= 75 and self.rel_stat('Porfiry', 'susp', 0) <= 45
     def can_confess(self):
-        return self.traits.get('pride', 0) <= 85 and (self.redemption >= 100 or (self.redemption >= 75 and self.traits.get('guilt', 0) >= 80))
+        if self.traits.get('pride', 40) > 85: return False
+        g = self.traits.get('guilt', 30)
+        if self.redemption >= 100 or (self.redemption >= 75 and g >= 80): return True
+        return self.rel_stat('Sonya', 'fam', 0) >= 70 and self.redemption >= 60 and g >= 60
     def load_lang(self, lang):
         self.lang = lang; sfx = '_pt' if lang == 'pt' else ''
         self.chars = json.loads((DATA / f'characters{sfx}.json').read_text(encoding='utf-8'))
@@ -86,8 +102,13 @@ class GameState:
         if eff == 'reread_letter_and_feel_familial_pressure':
             self.redemption = min(100, self.redemption + 10); return 'Letter reminds you of Dunya (+10% Redemption).'
         if eff == 'grip_axe_and_reminisce_horror':
-            self.suspicion = min(100, self.suspicion + 15); self.redemption = max(0, self.redemption - 10)
-            return 'The cold axe brings back the horror (+15% Suspicion, -10% Redemption).'
+            if any(k in self.location for k in ('Bridge', 'Courtyard')):
+                if name in self.inventory: self.inventory.remove(name)
+                self.suspicion = max(0, self.suspicion - 20); self.traits['paranoia'] = min(100, self.traits.get('paranoia', 0) + 10)
+                self.add_log('Disposed of the axe in the dark waters of St. Petersburg.')
+                return 'Voce lancou o machado nas aguas escuras (-20% Suspeita, +10% Paranoia).' if self.lang == 'pt' else 'You cast the axe into the dark water (-20% Suspicion, +10% Paranoia).'
+            self.suspicion = min(100, self.suspicion + 10); self.traits['guilt'] = min(100, self.traits.get('guilt', 0) + 15); self.traits['pride'] = min(100, self.traits.get('pride', 0) + 15)
+            return 'O ferro frio desperta culpa e desafio (+15% Culpa, +15% Orgulho, +10% Suspeita).' if self.lang == 'pt' else 'The cold iron stirs guilt and defiance (+15% Guilt, +15% Pride, +10% Suspicion).'
         if eff == 'reflect_on_faith_and_redemption':
             self.redemption = min(100, self.redemption + 20); return 'Cypress cross feels warm (+20% Redemption).'
         return desc

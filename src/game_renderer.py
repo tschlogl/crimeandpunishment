@@ -1,4 +1,4 @@
-﻿import pygame
+import pygame
 from save_system import has_save
 from game_actions import W, H, fit_rect, refresh_env
 from manuscript import epilogue_prose
@@ -9,6 +9,7 @@ def render_frame(g, mpos):
     sc = g.screen
     if g.mode == 'MENU': g.v_menu.draw(sc, mpos, has_save())
     elif g.mode == 'BOOKS' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_books.draw(sc, mpos)
+    elif g.mode == 'ACH': g.v_menu.draw(sc, mpos, has_save()); g.v_ach.draw(sc, mpos)
     elif g.mode == 'INTRO': g.v_intro.draw(sc, mpos)
     elif g.mode == 'OPT' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_opt.draw(sc, g.cfg, mpos)
     elif g.mode in ('END', 'BOOKS'):
@@ -36,7 +37,7 @@ def render_frame(g, mpos):
         elif g.mode == 'PAUSE':
             opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
             g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False)
-        elif g.mode == 'DIA': g.v_dia.show_hints = g.cfg.show_hints; g.v_dia.show_tags = g.cfg.show_tags; g.v_dia.draw(sc, mpos)
+        elif g.mode == 'DIA': g.v_dia.show_hints = g.cfg.show_hints; g.v_dia.show_tags = g.cfg.show_tags; g.v_dia.draw(sc, mpos, g.state)
         elif g.mode == 'INV': g.v_inv.draw(sc, g.state, g.v_dia.npc, mpos)
         elif g.mode == 'TALK': g.v_mod.draw(sc, g.i18n.t('modal.talk'), [(p,p,C_TEXT) for p in g.state.npcs_here()], mpos)
     if g.fade_ts:
@@ -46,9 +47,11 @@ def render_frame(g, mpos):
             fs = pygame.Surface((W, H)); fs.fill((0, 0, 0)); fs.set_alpha(int(255 * (1 - abs(dt - 200) / 200.0))); sc.blit(fs, (0, 0))
         else: g.fade_ts = 0
     if g.toast and pygame.time.get_ticks() < g.toast_until:
-        tw = 590; tx = W - tw - 24; ln = wrap_text(g.toast, g.res.f_sub, tw - 32); nh = 24 + len(ln) * 22
-        ty = 76 if g.mode == 'DIA' else (H - nh - 24)
-        draw_panel(sc, (tx, ty, tw, nh), (20, 18, 16, 245))
+        msg = g.toast.replace('\\', '/').split('/')[-1] if ('saves/' in g.toast.replace('\\', '/')) else g.toast
+        if 'Crime_and_Punishment_' in msg and ':' not in msg: msg = ('Livro exportado: ' if (g.state and g.state.lang == 'pt') else 'Book exported: ') + msg
+        tw = 610; tx = (W - tw) // 2; ln = wrap_text(msg, g.res.f_sub, tw - 32); nh = 24 + len(ln) * 22; ty = 72; draw_panel(sc, (tx, ty, tw, nh), (20, 18, 16, 245))
         pygame.draw.rect(sc, C_GOLD, (tx, ty, tw, nh), 1, border_radius=6); yn = ty + 10
-        for l in ln: sc.blit(g.res.f_sub.render(l, True, C_GOLD), (tx + 16, yn)); yn += 22
+        for l in ln:
+            while len(l) > 4 and g.res.f_sub.size(l)[0] > tw - 32: l = l[:-4] + '...'
+            sc.blit(g.res.f_sub.render(l, True, C_GOLD), (tx + 16, yn)); yn += 22
     ox, oy, fw, fh = fit_rect(g.win_surf); g.win_surf.fill((0, 0, 0)); g.win_surf.blit(pygame.transform.smoothscale(sc, (fw, fh)), (ox, oy)); pygame.display.flip()

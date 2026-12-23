@@ -1,4 +1,4 @@
-﻿import sys, pygame
+import sys, pygame
 from game_state import GameState
 from save_system import has_save, save_game, load_game
 from telemetry import log_event
@@ -36,6 +36,9 @@ def handle_intro_choice(g, res_ch):
 
 def handle_menu_group(g, ev):
     if g.mode == 'OPT': handle_opt(g, ev); return True
+    if g.mode == 'ACH':
+        if g.v_ach.btn_close and g.v_ach.btn_close.clicked(ev): g.mode = 'MENU'
+        return True
     if g.mode == 'BOOKS':
         if ev.type == pygame.MOUSEWHEEL: g.v_books.scroll -= ev.y
         elif g.v_books.btn_close and g.v_books.btn_close.clicked(ev): g.mode = g.books_return
@@ -56,6 +59,7 @@ def handle_menu_group(g, ev):
             else: g.notify('Nenhum jogo salvo encontrado.' if g.i18n.lang == 'pt' else 'No saved game found.')
         elif g.v_menu.btn_start and g.v_menu.btn_start.clicked(ev): g.state = GameState(g.i18n.lang); save_game(g.state); g.v_intro.start(); g.mode = 'INTRO'; log_event('NEW_GAME')
         elif g.v_menu.btn_books and g.v_menu.btn_books.clicked(ev): g.res.play_sfx('sfx_pena'); g.books_return = 'MENU'; g.v_books.open(); g.mode = 'BOOKS'
+        elif g.v_menu.btn_ach and g.v_menu.btn_ach.clicked(ev): g.res.play_sfx('sfx_pena'); g.mode = 'ACH'
         elif g.v_menu.btn_opt and g.v_menu.btn_opt.clicked(ev): g.opt_return = 'MENU'; g.mode = 'OPT'
         elif g.v_menu.btn_quit and g.v_menu.btn_quit.clicked(ev): pygame.quit(); sys.exit()
         return True

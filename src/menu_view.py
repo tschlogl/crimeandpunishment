@@ -1,7 +1,8 @@
-﻿import json, math, random, pygame
+import json, math, random, pygame
 from pathlib import Path
 from ui_widgets import C_BG, C_GOLD, C_TEXT, C_MUTED, C_SUSP
 from water_fx import CanalWaterFX
+from achievements import CATALOG, load_unlocked
 
 SAVE_P = Path(__file__).resolve().parent.parent / 'saves' / 'slot1.json'
 
@@ -28,7 +29,7 @@ class MenuItem:
 class MenuView:
     def __init__(self, res, i18n):
         self.res, self.i18n, self.water_fx = res, i18n, None
-        self.btn_cont = self.btn_start = self.btn_books = self.btn_opt = self.btn_quit = None
+        self.btn_cont = self.btn_start = self.btn_books = self.btn_ach = self.btn_opt = self.btn_quit = None
         self.drops = [[random.randint(0, 1280), random.randint(0, 720), random.randint(10, 18), random.uniform(6.0, 10.5)] for _ in range(85)]
         self.r_grad = pygame.Surface((620, 720), pygame.SRCALPHA)
         for x in range(620): pygame.draw.line(self.r_grad, (12, 10, 9, int(215 * ((x / 620.0) ** 1.4))), (x, 0), (x, 720))
@@ -56,9 +57,11 @@ class MenuView:
         pygame.draw.line(surf, (150, 122, 54), (bx, top + 46), (bx + 320, top + 46), 1)
         pt = (self.i18n.lang == 'pt'); yb = top + 74; lb = 'CARREGAR JOGO' if pt else 'LOAD GAME'
         ll = (lb + save_summary(pt)) if can_continue else (f'{lb} (Vazio)' if pt else f'{lb} (Empty)')
+        un_c = sum(1 for c in CATALOG if c[0] in load_unlocked()); ach_lbl = f"{'CONQUISTAS' if pt else 'ACHIEVEMENTS'} ({un_c}/{len(CATALOG)})"
         self.btn_start = MenuItem((bx, yb, bw, bh), self.i18n.t('menu.start'), self.res.f_ui, C_GOLD)
-        self.btn_cont = MenuItem((bx, yb + 54, bw, bh), ll, self.res.f_ui_sm if can_continue else self.res.f_ui, C_TEXT if can_continue else C_MUTED)
-        self.btn_books = MenuItem((bx, yb + 108, bw, bh), self.i18n.t('menu.books'), self.res.f_ui, C_GOLD)
-        self.btn_opt = MenuItem((bx, yb + 162, bw, bh), self.i18n.t('menu.options'), self.res.f_ui, C_TEXT)
-        self.btn_quit = MenuItem((bx, yb + 216, bw, bh), self.i18n.t('menu.quit'), self.res.f_ui, C_SUSP)
-        for btn in (self.btn_start, self.btn_cont, self.btn_books, self.btn_opt, self.btn_quit): btn.draw(surf, mpos)
+        self.btn_cont = MenuItem((bx, yb + 48, bw, bh), ll, self.res.f_ui_sm if can_continue else self.res.f_ui, C_TEXT if can_continue else C_MUTED)
+        self.btn_books = MenuItem((bx, yb + 96, bw, bh), self.i18n.t('menu.books'), self.res.f_ui, C_GOLD)
+        self.btn_ach = MenuItem((bx, yb + 144, bw, bh), ach_lbl, self.res.f_ui, C_GOLD)
+        self.btn_opt = MenuItem((bx, yb + 192, bw, bh), self.i18n.t('menu.options'), self.res.f_ui, C_TEXT)
+        self.btn_quit = MenuItem((bx, yb + 240, bw, bh), self.i18n.t('menu.quit'), self.res.f_ui, C_SUSP)
+        for btn in (self.btn_start, self.btn_cont, self.btn_books, self.btn_ach, self.btn_opt, self.btn_quit): btn.draw(surf, mpos)

@@ -1,4 +1,4 @@
-﻿import pygame
+import pygame
 from i18n import I18n
 from resources import ResourceManager
 from exploration_view import ExplorationView
@@ -11,6 +11,7 @@ from options_view import OptionsView
 from profile_view import ProfileView
 from journal_view import JournalView
 from books_view import BooksView
+from achievements_view import AchievementsView
 from map_view import MapView
 from search_view import SearchView
 from settings_manager import SettingsManager
@@ -32,7 +33,7 @@ class Game:
         self.v_inv = InventoryView(self.res, self.i18n); self.v_menu = MenuView(self.res, self.i18n)
         self.v_mod = ModalView(self.res, self.i18n); self.v_intro = IntroView(self.res, self.i18n)
         self.v_opt = OptionsView(self.res, self.i18n); self.v_prof = ProfileView(self.res, self.i18n)
-        self.v_jrn = JournalView(self.res, self.i18n); self.v_books = BooksView(self.res, self.i18n)
+        self.v_jrn = JournalView(self.res, self.i18n); self.v_books = BooksView(self.res, self.i18n); self.v_ach = AchievementsView(self.res, self.i18n)
         self.v_map = MapView(self.res, self.i18n); self.v_srch = SearchView(self.res, self.i18n)
         self.opt_return = self.sub_return = self.books_return = 'MENU'
         self.mode, self.toast, self.toast_until = 'MENU', '', 0

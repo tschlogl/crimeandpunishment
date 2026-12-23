@@ -1,4 +1,4 @@
-﻿def canon_report(state):
+def canon_report(state):
     pt = (state.lang == 'pt')
     met = set(getattr(state, 'met_npcs', []))
     known = getattr(state, 'known_locs', set())

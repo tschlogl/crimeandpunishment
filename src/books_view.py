@@ -1,4 +1,4 @@
-﻿import pygame
+import pygame
 from ui_widgets import C_GOLD, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 from manuscript import list_books

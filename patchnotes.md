@@ -16,3 +16,46 @@
 
 ## Patch 022 (Diálogos Ramificados Finitos, Regra dos 7 Dias, Alinhamento Canônico & Sheets de Pulchéria/Dúnia)
 * Opções dinâmicas de fala por turno, fôlego `4 -> 7` turnos, separação entre `Aguardar próximo período` e `Dormir até amanhã` (janela dramática de 7 dias com chegada de Pulchéria e Dúnia no Dia 2), rastreador canônico e sheets 2x2 de Pulchéria e Dúnia.
+
+## Patch 025 (2026-12-23) - Polimento Editorial, Dossie Completo & Build Standalone (.exe)
+* **Build Standalone (CrimeAndPunishment.exe):** Compilacao via PyInstaller (--onedir --windowed) validada sem erros, com persistencia de saves/, logs/, settings.json e livros .html na pasta raiz do executavel.
+* **Mapa & Cenarios:** Correcao de precedencia entre Stairwell e Garret em SCENES e COORDS (separando pinos e cenarios) e localizacao completa dos 14 locais de Sao Petersburgo para PT.
+* **HUD, Rublos & Hotkeys:** Exibicao explicita dos atalhos [I], [P] e [J] nos botoes superiores, badge dedicado de Rublos com asset item_coin.png na HUD e na Mochila, e traducao dos nomes dos itens.
+* **Diario & Toast:** Ajuste fino de margens internas nas duas paginas do livro, traducao das entradas cronologicas e protecao contra vazamento de texto longo nas notificacoes toast.
+* **Dossie Psicologico & Pericias Ocultas:** Inclusao do guia mecanico dos 5 tracos psicologicos, exibicao das 4 pericias ocultas (Academia, Persuasao, Observacao, Ruas +8%/nv), indice de Fidelidade ao Romance, status de Confissao Publica e navegacao completa pelos 9 NPCs e 14 locais.
+* **Dialogos & Retratos Secundarios:** Correcao da passagem de state em DialogueView.draw e aplicacao de tint emocional sutil (BLEND_RGBA_MULT) nos retratos dos personagens secundarios.
+## Patch 026 (2026-12-23) - Rastreamento de NPCs no Mapa, Botao MAPA [M] & HUD Limpa
+* **Rastreamento de Personagens Conhecidos no Mapa:** Exibicao de medalhoes circulares com retratos nos pinos do mapa e lista de personagens presentes no turno atual no painel lateral (map_view.py), respeitando descoberta (met_npcs) e discricao investigativa para Porfiry e Svidrigailov.
+* **Botao MAPA [M] & Atalhos Globais:** Inclusao do botao MAPA [M] na barra superior e suporte as teclas M, I, P, J para abrir/alternar rapidamente cada tela.
+* **HUD Limpa & Hotkey F2 de Idioma:** Remocao do botao redundante de idioma da barra superior (ja disponivel em Opcoes via ESC), mantendo a tecla F2 como atalho rapido de troca PT/EN para testes.
+Patch 027 (2026-12-23) - Vinculos Narrativos, Reacoes Adaptativas & Final Alternativo de Porfiry
+
+• Reacoes Adaptativas por Nivel de Vinculo: Injecao dinamica do estado de relacionamento (Aliado Devotado, Cordial, Cauteloso, Hostil) nos prompts de dialogo (canon_tracker.py / lm_studio.py), modulando a postura de cada NPC conforme a confianca e suspeita acumuladas.
+• Vinculo com Sonya Marmeladova (fam >= 70%): Reduz o limiar necessario para desbloquear a Confissao Voluntaria (Redencao >= 60% e Culpa >= 60% com Orgulho <= 85%).
+• 3o Final Alternativo — O Pacto Silencioso (porfiry_pact): Alcancar alta confianca com Porfiry Petrovich (fam >= 75% e susp <= 45%) desbloqueia um desfecho exclusivo em que o juiz arquiva o processo por falta de provas materiais, deixando Raskolnikov impune perante a lei mas condenado a propria consciencia, com epilogo dedicado na tela final e no livro HTML exportado.
+Patch 028 (2026-12-23) - Mural de Conquistas & Rastreamento dos 3 Finais
+
+• Botao CONQUISTAS no Menu Principal: Novo item no menu inicial mostrando o progresso global (X/9) e abrindo a grade visual de conquistas (achievements_view.py).
+• Silhuetas Bloqueadas & Finais Ocultos: Cartoes sombreados para conquistas ainda nao alcancadas (ocultando o nome dos 3 finais secretos ate o desbloqueio) e cartoes dourados acesos com data de registro para conquistas liberadas.
+• Persistencia & Desbloqueio em Tempo Real: Salvo em saves/achievements.json (com retrocompatibilidade para contos ja arquivados em saves/books/) e notificacoes douradas em jogo ao alcancar marcos de vinculo, itens ou desfechos.
+## Patch 029 (2026-12-23) - Mecanicas Contextuais do Machado & Interacoes Descobertas
+* **Descarte da Arma no Canal / Patio:** Usar o machado na Ponte Voznesensky ou no Patio Tranquilo descarta a prova material nas aguas escuras (-20% Suspeita, +10% Paranoia).
+* **Prova Material em Dialogo:** Revelar o machado diante de Sonya desbloqueia confissao intima e redencao (+25% Confianca, +20% Culpa); diante de Porfiry com pacto ativo sela a impunidade legal (porfiry_pact); diante de Ilya ou Porfiry sem pacto precipita a confissao publica.
+* **Confronto Psicologico:** Empunhar o machado nos demais locais eleva +15% Culpa, +15% Orgulho e +10% Suspeita, acelerando rotas extremas de personalidade sem entregar spoilers na interface.
+Patch 030 (2026-12-23) - Exploracao Investigativa, Pistas de Lore & Falsos Positivos nos 14 Cenarios
+
+• Catalogo de Pistas Ambientais (search_clues.py): Todos os 14 cenarios de Sao Petersburgo passam a contar com pontos de interesse interativos divididos entre Pistas de Lore/Imersao (detalhes literarios registrados na cronica com pequenos ganhos psicologicos) e Falsos Positivos/Riscos (tabuas que rangem, campainhas e olhares suspeitos que elevam Suspeita ou Paranoia).
+• Traducao das Pistas & Fluxo Continuo: Nomes dos itens exibidos em portugues na lista de pistas e possibilidade de examinar multiplas pistas de lore sem fechar a lupa a cada clique.
+Patch 030 (2026-12-23) - Exploracao Investigativa, Pistas de Lore & Falsos Positivos nos 14 Cenarios
+
+• Catalogo de Pistas Ambientais (search_clues.py): Todos os 14 cenarios de Sao Petersburgo passam a contar com pontos de interesse interativos divididos entre Pistas de Lore/Imersao (detalhes literarios registrados na cronica com pequenos ganhos psicologicos) e Falsos Positivos/Riscos (tabuas que rangem, campainhas e olhares suspeitos que elevam Suspeita ou Paranoia).
+• Traducao das Pistas & Fluxo Continuo: Nomes dos itens exibidos em portugues na lista de pistas e possibilidade de examinar multiplas pistas de lore sem fechar a lupa a cada clique.
+Patch 030 (2026-12-23) - Investigacao Oculta nos 14 Cenarios, Armadilhas & Penalidade por Cliques Vazios
+
+• Pistas de Lore & Armadilhas nos 14 Cenarios (search_clues.py): Cada local de Sao Petersburgo ganha vestigios ambientais de imersao e falsos positivos barulhentos que elevam Suspeita ou Paranoia.
+• Busca Cega sem Dicas de Bandeja (search_view.py): Remocao do botao de dica e do brilho automatico da lupa; o jogador precisa observar a cena e clicar nos pontos suspeitos.
+• Penalidade por Cliques no Vazio (modal_events.py): Clicar em areas vazias durante a busca provoca sobressalto e aumenta +2% Paranoia.
+## Patch 030 (2026-12-23) - Investigacao Oculta nos 14 Cenarios, Armadilhas & Penalidade por Cliques Vazios
+* **Pistas de Lore & Armadilhas nos 14 Cenarios (`search_clues.py`):** Cada local de Sao Petersburgo ganha vestigios ambientais de imersao e falsos positivos barulhentos que elevam Suspeita ou Paranoia.
+* **Busca Cega sem Dicas de Bandeja (`search_view.py`):** Remocao do botao de dica e do brilho automatico da lupa; o jogador precisa observar a cena e clicar nos pontos suspeitos.
+* **Penalidade por Cliques no Vazio (`modal_events.py`):** Clicar em areas vazias durante a busca provoca sobressalto e aumenta **`+2% Paranoia`**.

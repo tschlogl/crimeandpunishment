@@ -1,0 +1,59 @@
+import sys, json
+from datetime import datetime
+from pathlib import Path
+from canon_tracker import canon_report
+
+APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
+ACH_FILE = APP_DIR / 'saves' / 'achievements.json'
+BOOKS_DIR = APP_DIR / 'saves' / 'books'
+
+CATALOG = [
+    ('end_confession', True, 'O Peso da Siberia', 'The Weight of Siberia', 'Alcancou o desfecho da Confissao Publica na Praca Sennaya.', 'Reached the Public Confession ending in Haymarket Square.', 'Final Oculto: Redencao e arrependimento.', 'Hidden Ending: Redemption and repentance.'),
+    ('end_porfiry', True, 'O Pacto Silencioso', 'The Silent Pact', 'Obteve impunidade legal atraves do pacto com Porfiri Petrovich.', 'Obtained legal impunity through Porfiry Petrovich silent pact.', 'Final Oculto: Conquiste a confianca maxima de Porfiry.', 'Hidden Ending: Earn Porfiry Petrovich highest trust.'),
+    ('end_captured', True, 'Encurralado pela Lei', 'Cornered by the Law', 'Foi preso pela policia antes de decidir o proprio destino.', 'Arrested by the police before choosing your own fate.', 'Final Oculto: Deixe a suspeita chegar ao limite.', 'Hidden Ending: Let suspicion reach its breaking point.'),
+    ('bond_sonya', False, 'A Luz de Sonya', 'Sonya Light', 'Alcancou vinculo profundo (>=70%) com Sonia Marmeladova.', 'Reached a deep bond (>=70%) with Sonya Marmeladova.', 'Conquiste a confianca de Sonia Marmeladova.', 'Earn the deep trust of Sonya Marmeladova.'),
+    ('bond_porfiry', False, 'Duelo Intelectual', 'Intellectual Duel', 'Alcancou respeito mutuo (>=75%) com Porfiri Petrovich.', 'Reached mutual respect (>=75%) with Porfiry Petrovich.', 'Conquiste o respeito de Porfiri Petrovich.', 'Earn the respect of Porfiry Petrovich.'),
+    ('bond_razumikhin', False, 'Irmao de Alma', 'Brother in Soul', 'Manteve amizade leal (>=70%) com Dmitri Razumikhin.', 'Maintained loyal friendship (>=70%) with Dmitri Razumikhin.', 'Fortaleca o laco com Dmitri Razumikhin.', 'Strengthen your bond with Dmitri Razumikhin.'),
+    ('item_axe', False, 'Ferro Frio', 'Cold Iron', 'Encontrou o machado escondido sob o sofa da agua-furtada.', 'Found the hidden axe beneath the garret sofa.', 'Vasculhe o quarto de Raskolnikov com atencao.', 'Search Raskolnikov garret carefully.'),
+    ('act_alms', False, 'Mao Estendida', 'Outstretched Hand', 'Ajudou os necessitados de Sao Petersburgo com esmolas.', 'Helped the needy of St. Petersburg with alms.', 'Use rublos para dar esmolas pela Mochila.', 'Use rubles to give alms via Inventory.'),
+    ('canon_master', False, 'Cronista de Petersburgo', 'Petersburg Chronicler', 'Concluiu uma jornada com >=75% de fidelidade ao romance.', 'Completed a journey with >=75% fidelity to the novel.', 'Siga os passos tragicos da obra de Dostoievski.', 'Follow the tragic footsteps of Dostoevsky novel.'),
+]
+
+def load_unlocked():
+    data = {}
+    if ACH_FILE.exists():
+        try: data = json.loads(ACH_FILE.read_text(encoding='utf-8'))
+        except Exception: data = {}
+    if BOOKS_DIR.exists():
+        fmap = {'public_confession': 'end_confession', 'porfiry_pact': 'end_porfiry', 'captured': 'end_captured'}
+        for p in BOOKS_DIR.glob('conto_*.json'):
+            try:
+                b = json.loads(p.read_text(encoding='utf-8')); k = fmap.get(b.get('ending'))
+                if k and k not in data: data[k] = b.get('date', 'Registrado')
+            except Exception: pass
+    return data
+
+def save_unlocked(data):
+    ACH_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ACH_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
+
+def unlock_many(keys, pt=True):
+    data = load_unlocked(); newly = []; now = datetime.now().strftime('%d/%m/%Y')
+    names = {c[0]: (c[2] if pt else c[3]) for c in CATALOG}
+    for k in keys:
+        if k and k not in data: data[k] = now; newly.append(names.get(k, k))
+    if newly: save_unlocked(data)
+    return newly
+
+def check_achievements(state, ending=None):
+    if not state: return []
+    hit = []
+    if ending == 'public_confession': hit.append('end_confession')
+    elif ending == 'porfiry_pact': hit.append('end_porfiry')
+    elif ending == 'captured': hit.append('end_captured')
+    if state.rel_stat('Sonya', 'fam', 0) >= 70: hit.append('bond_sonya')
+    if state.rel_stat('Porfiry', 'fam', 0) >= 75: hit.append('bond_porfiry')
+    if state.rel_stat('Razumikhin', 'fam', 0) >= 70: hit.append('bond_razumikhin')
+    if any('axe' in i.lower() for i in getattr(state, 'inventory', [])): hit.append('item_axe')
+    if ending and canon_report(state)[0] >= 75: hit.append('canon_master')
+    return unlock_many(hit, state.lang == 'pt')

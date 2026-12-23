@@ -1,6 +1,6 @@
-import json, sys, time, traceback
+import sys, json, sys, time, traceback
 from pathlib import Path
-LOG_DIR = Path(__file__).resolve().parent.parent / 'logs'
+LOG_DIR = (Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent) / 'logs'
 LOG_DIR.mkdir(exist_ok=True)
 def log_event(event, **data):
     rec = {'ts': round(time.time(), 3), 'event': event, **data}

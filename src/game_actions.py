@@ -1,12 +1,13 @@
 import os, pygame
 from lm_studio import query_npc_async
 from manuscript import archive_book
+from achievements import check_achievements
 
 W, H = 1280, 720
 
 def trigger_ending(g):
     end_k = 'public_confession' if g.state.stage == 'public_confession' else 'captured'
-    g.last_book = archive_book(g.state, end_k)
+    g.last_book = archive_book(g.state, end_k); check_achievements(g.state, end_k)
     g.mode = 'END'
 
 def apply_display(cfg):

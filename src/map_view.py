@@ -1,9 +1,9 @@
-﻿import math, pygame
-from game_state import SCENES, match_asset
+import math, pygame
+from game_state import SCENES, CHARS_DIR, match_asset, loc_label
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 
-COORDS = {'Garret':(135,125),'Stairwell':(255,245),'Courtyard':(365,335),'Haymarket':(510,360),'Tavern':(430,455),'Bridge':(595,255),'Apartment Building':(385,175),'Pawnbroker':(305,110),'Sonya':(675,395),'Katerina':(730,470),'Police Station':(640,160),'Porfiry':(740,120),'Pulcheria':(535,490),'Lodging':(745,295)}
+COORDS = {'Stairwell':(124,180),'Garret':(108,152),'Courtyard':(355,335),'Haymarket':(510,360),'Tavern':(430,455),'Bridge':(595,255),'Pawnbroker':(305,110),'Apartment Building':(395,180),'Sonya':(675,395),'Katerina':(730,470),'Porfiry':(740,120),'Police Station':(635,165),'Pulcheria':(535,490),'Lodging':(745,295)}
 
 def loc_xy(name):
     for k, xy in COORDS.items():
@@ -15,6 +15,25 @@ def travel_cost(src, dst, exits):
     if dst in exits: return 0
     x1, y1 = loc_xy(src); x2, y2 = loc_xy(dst)
     return 1 if math.hypot(x2 - x1, y2 - y1) < 330 else 2
+
+def known_npcs_at(state, lname):
+    t = state.turns[state.turn_idx]; met = set(getattr(state, 'met_npcs', [])); rels = getattr(state, 'relations', {})
+    out = []
+    for n, d in state.chars.items():
+        if n == 'Rodion Raskolnikov' or n not in met or n in state.departed_npcs: continue
+        if state.day < d.get('min_day', 1) or d.get('schedule', {}).get(t) != lname: continue
+        if any(k in n for k in ('Porfiry', 'Svidrigailov')) and rels.get(n, {}).get('fam', 15) < 25 and lname not in state.known_locs: continue
+        out.append(n)
+    return out
+
+def draw_avatar_badge(surf, res, npc, cx, cy, r=12):
+    folder = match_asset(CHARS_DIR, npc, 'razumikhin')
+    spr = res.image(f'personagens/{folder}/{folder}_neutro.png', (r*2+4, r*2+4), True) or res.image(f'personagens/{folder}/{folder}_corpo.png', (r*2+4, r*2+4), True)
+    pygame.draw.circle(surf, (24, 20, 15), (cx, cy), r + 2); pygame.draw.circle(surf, C_GOLD, (cx, cy), r + 2, 1)
+    if spr:
+        av = pygame.Surface((r*2, r*2), pygame.SRCALPHA); pygame.draw.circle(av, (255,255,255,255), (r, r), r)
+        sub = pygame.Surface((r*2, r*2), pygame.SRCALPHA); sub.blit(spr, (sub.get_width()//2 - spr.get_width()//2, -2))
+        av.blit(sub, (0, 0), special_flags=pygame.BLEND_RGBA_MIN); surf.blit(av, (cx - r, cy - r))
 
 class MapView:
     def __init__(self, res, i18n):
@@ -44,22 +63,30 @@ class MapView:
             col = C_GOLD if is_cur else ((185, 48, 42) if is_ex else ((68, 132, 92) if is_kn else (82, 74, 64)))
             rad = 11 if (hov or lname == self.sel_loc) else 8
             pygame.draw.circle(surf, (20, 16, 12), (px, py), rad + 2); pygame.draw.circle(surf, col, (px, py), rad)
+            npcs_pin = known_npcs_at(state, lname)
+            for idx_n, npc_n in enumerate(npcs_pin[:2]): draw_avatar_badge(surf, self.res, npc_n, px + 14 + idx_n * 22, py - 12, 11)
             if is_cur or is_ex or is_kn or hov or lname == self.sel_loc:
-                lbl = lname.split('(')[0].strip() if is_kn else '?'
+                lbl = loc_label(lname, pt) if is_kn else '?'
                 ts = self.res.f_ui_sm.render(lbl, True, C_GOLD if is_cur else C_TEXT)
                 bg_l = pygame.Surface((ts.get_width()+10, ts.get_height()+4), pygame.SRCALPHA); bg_l.fill((16,13,10,215))
-                surf.blit(bg_l, (px - ts.get_width()//2 - 5, py + 12)); surf.blit(ts, (px - ts.get_width()//2, py + 14))
+                ly_t = (py - 28) if 'Garret' in lname else (py + 12); surf.blit(bg_l, (px - ts.get_width()//2 - 5, ly_t)); surf.blit(ts, (px - ts.get_width()//2, ly_t + 2))
             if is_kn: self.pins.append((lname, r))
         ix, iw = mx + 784, mw - 816; draw_panel(surf, (ix, my+76, iw, mh-108), (15, 14, 13, 242)); pygame.draw.rect(surf, (82, 68, 44), (ix, my+76, iw, mh-108), 1, border_radius=8)
-        sc_img = self.res.image(f"cenarios/{match_asset(SCENES, self.sel_loc, 'bg_garret.png')}", (iw - 28, 175))
-        if sc_img: surf.blit(sc_img, (ix + 14, my + 90))
-        surf.blit(self.res.f_title.render(self.sel_loc.split('(')[0].strip(), True, C_GOLD), (ix + 16, my + 278))
-        yt = my + 314
-        for l in wrap_text(state.locs[self.sel_loc].get('description', ''), self.res.f_italic, iw - 32)[:5]:
-            surf.blit(self.res.f_italic.render(l, True, C_TEXT), (ix + 16, yt)); yt += 24
+        sc_img = self.res.image(f"cenarios/{match_asset(SCENES, self.sel_loc, 'bg_garret.png')}", (iw - 28, 160))
+        if sc_img: surf.blit(sc_img, (ix + 14, my + 88))
+        surf.blit(self.res.f_title.render(loc_label(self.sel_loc, pt), True, C_GOLD), (ix + 16, my + 258))
+        yt = my + 292
+        for l in wrap_text(state.locs[self.sel_loc].get('description', ''), self.res.f_italic, iw - 32)[:4]:
+            surf.blit(self.res.f_italic.render(l, True, C_TEXT), (ix + 16, yt)); yt += 22
+        here_npcs = known_npcs_at(state, self.sel_loc)
+        if here_npcs:
+            yt += 6; surf.blit(self.res.f_ui_sm.render('Presentes neste turno:' if pt else 'Present this turn:', True, C_GOLD), (ix + 16, yt)); yt += 22
+            for npc_h in here_npcs[:2]:
+                draw_avatar_badge(surf, self.res, npc_h, ix + 28, yt + 11, 11)
+                surf.blit(self.res.f_sub.render(npc_h, True, C_TEXT), (ix + 46, yt + 2)); yt += 26
         self.btn_go = None; self.sel_cost = travel_cost(state.location, self.sel_loc, exits)
         if self.sel_loc != state.location and self.sel_loc in known:
-            c_txt = (f" (+{self.sel_cost} {'Período' if pt else 'Period'}{'s' if self.sel_cost>1 else ''})" if self.sel_cost > 0 else (" (Curto)" if pt else " (Nearby)"))
+            c_txt = (f" (+{self.sel_cost} {'Periodo' if pt else 'Period'}{'s' if self.sel_cost>1 else ''})" if self.sel_cost > 0 else (" (Curto)" if pt else " (Nearby)"))
             self.btn_go = Button((ix + 16, my + mh - 88, iw - 32, 42), self.i18n.t('map.travel') + c_txt, self.res.f_ui_sm, fg=C_GOLD, align='center')
             self.btn_go.draw(surf, mpos)
         else:

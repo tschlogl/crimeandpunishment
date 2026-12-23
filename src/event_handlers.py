@@ -1,4 +1,4 @@
-﻿import sys, pygame
+import sys, pygame
 from game_actions import apply_display, map_pos, refresh_env, send_ai, switch_lang
 from modal_events import handle_modal_event
 
@@ -14,9 +14,15 @@ def handle_event(g, ev, mpos):
         elif g.mode in ('PROF','JRN','INV','MOVE','TALK','ITEMS'):
             g.mode = g.sub_return if g.mode in ('PROF','JRN') else ('DIA' if (g.mode=='INV' and g.v_inv.npc_mode) else 'EXP')
         elif g.mode in ('EXP','PAUSE'): g.mode = 'PAUSE' if g.mode == 'EXP' else 'EXP'
+    if g.state and ev.type == pygame.KEYDOWN and g.mode in ('EXP','INV','PROF','JRN','MOVE'):
+        if ev.key == pygame.K_i: (setattr(g, 'mode', 'EXP') if g.mode == 'INV' else (g.v_inv.open(g.state.inventory, False), setattr(g, 'mode', 'INV'))); return
+        if ev.key == pygame.K_p: (setattr(g, 'mode', g.sub_return) if g.mode == 'PROF' else (setattr(g, 'sub_return', 'EXP'), setattr(g, 'mode', 'PROF'))); return
+        if ev.key == pygame.K_j: (setattr(g, 'mode', g.sub_return) if g.mode == 'JRN' else (g.res.play_sfx('sfx_pena'), setattr(g, 'sub_return', 'EXP'), setattr(g.v_jrn, 'scroll', 0), setattr(g, 'mode', 'JRN'))); return
+        if ev.key == pygame.K_m: setattr(g, 'mode', 'EXP' if g.mode == 'MOVE' else 'MOVE'); return
+        if ev.key == pygame.K_F2: switch_lang(g, 'pt' if g.state.lang=='en' else 'en'); g.notify('Idioma: Portugues (F2)' if g.state.lang=='pt' else 'Language: English (F2)'); return
     if g.state and g.mode in ('EXP','DIA'):
+        if g.v_exp.btn_map and g.v_exp.btn_map.clicked(ev): g.mode = 'MOVE'; return
         if g.v_exp.btn_inv and g.v_exp.btn_inv.clicked(ev): g.v_inv.open(g.state.inventory, g.mode == 'DIA'); g.mode = 'INV'; return
-        if g.v_exp.btn_lang and g.v_exp.btn_lang.clicked(ev): switch_lang(g, 'pt' if g.state.lang=='en' else 'en'); return
         if g.v_exp.btn_prof and g.v_exp.btn_prof.clicked(ev): g.sub_return = g.mode; g.mode = 'PROF'; return
         if g.v_exp.btn_jrn and g.v_exp.btn_jrn.clicked(ev): g.res.play_sfx('sfx_pena'); g.sub_return = g.mode; g.v_jrn.scroll = 0; g.mode = 'JRN'; return
     if g.mode == 'EXP':
