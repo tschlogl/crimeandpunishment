@@ -1,0 +1,1 @@
+{"version":"0.2.0","configurations":[{"name":"Crime and Punishment (Python)","type":"debugpy","request":"launch","program":"${workspaceFolder}/src/main.py","python":"C:\\Users\\tiago\\AppData\\Local\\Python\\pythoncore-3.12-64\\python.exe","cwd":"${workspaceFolder}","console":"integratedTerminal"}]}

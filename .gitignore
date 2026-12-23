@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+saves/
+crash.log
+telemetry.log

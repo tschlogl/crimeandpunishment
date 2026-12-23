@@ -1,0 +1,194 @@
+{
+  "Tavern": {
+    "description": "O ar nesta taverna de São Petersburgo é denso, impregnado pelo odor acre do makhorka barato, da cerveja rancida, do vapor gorduroso de alimentos vulgares e de corpos sujos. Mesas de madeira suja, cicatrizadas por inumeráveis anéis de copos úmidos e bebidas derramadas, servem de palco para a cacofonia das entranhas da cidade: risos guturais e baixos num canto, sussurros desesperados e contidos noutra, disputas afiadas que surgem e se apagam, e o esporádico estalo de uma canção embriagada. Sombras agarram-se aos cantos, e a luz do gás, tremulante, projeta um brilho amarelado sobre os rostos dos variados frequentadores – estudantes, funcionários de baixo escalão, operários e figuras mais sombrias –, cada um aparentemente perdido nas suas próprias misérias privadas, em festinhas efêmeras ou em conversas intensas e de voz baixa, que podem abarcar desde fofocas mesquinhas até decisões que alteram o destino. É um lugar onde informações cruciais podem ser ouvidas por acaso, ou onde um encontro fatal pode ocorrer.",
+    "exits": {
+      "Haymarket Square": "Arremessei-me através da porta pesada e rangente, de volta ao assalto sensorial da Praça Haymarket."
+    },
+    "items_present": [
+      {
+        "name": "dusty bottle",
+        "quantity": 2
+      },
+      {
+        "name": "worn coin",
+        "quantity": 1
+      },
+      {
+        "name": "cheap vodka",
+        "quantity": 1
+      }
+    ],
+    "time_effects": {
+      "Night": "A taberna agora é mais buliçosa, transbordando de gritos embriagados e da gaiety desesperada daqueles que tentam esquecer a aurora que se aproxima."
+    }
+  },
+  "Raskolnikov's Garret": {
+    "description": "Este minúsculo sótão, mais que cela, mais que um caixão de habitação, espreme-se opressivamente sob os beirais de uma torre de cinco andares. O teto afaga o chão, tão baixo que se sente capaz de tocá-lo sem erguer-se. O papel de parede, amarelado e descascado, polvilhado de poeira e adornado com um padrão floral quase imperceptível, parece absorver a fraca luz que filtra pela janela suja, contribuindo para o sentido de confinamento psicológico que assola o ambiente. O ar é perpetuamente sufocante, pesado com o cheiro de poeira, de miséria abjeta e de pensamentos febris não ditos. Uma mesa trêmula, uma cadeira e um sofá miserável coberto de chita rasgada constituem os únicos e lamentáveis móveis deste lugar.",
+    "exits": {
+      "Stairwell (Outside Raskolnikov's Garret)": "Abri a porta frágil e dei um passo para fora, adentrando o escadaria sombrio e ecoante."
+    },
+    "items_present": [
+      {
+        "name": "old newspaper",
+        "quantity": 1
+      }
+    ],
+    "time_effects": {
+      "Night": "O quarto torna-se ainda mais opressivo na escuridão, enquanto as sombras aprofundam o sentimento de confinamento; os ruídos distantes da cidade parecem ecoar com maior intensidade neste lugar."
+    }
+  },
+  "Stairwell (Outside Raskolnikov's Garret)": {
+    "description": "O corredor da escada é um túnel escuro e estreito, que se enrosca em direção às profundezas do edifício. O ar é frio e úmido, carregando uma mistura de odores: cheiro rancido de comida de outros apartamentos, o sutil perfume de soda cáustica de uma limpeza recente e apressada, e uma podridão subjacente. Cada rangido das escadas de madeira sob os pés ecoa de forma ominosa. Sons fracos de vida — uma discussão distante, o choro de uma criança, um fragmento de canção — flutuam atrás de portas fechadas.",
+    "exits": {
+      "Raskolnikov's Garret": "Suba os poucos degraus restantes até a porta do sótão.",
+      "Haymarket Square": "Desça os escadários que parecem não ter fim, e, ao emergir, deite-se no tumulto da Praça Haymarket.",
+      "Quiet Courtyard": "Desça ao térreo e procure por um vão que conduz a um pátio isolado."
+    },
+    "items_present": []
+  },
+  "Sonya's Room": {
+    "description": "O quarto de Sonya Marmeladova, na casa dos Kapernáumov, surpreende pela sua dimensão, embora o teto seja opressivamente baixo, conferindo-lhe uma sensação de estábulo. É um espaço irregular, com um ângulo agudo que se incide numa das paredes. Os móveis são escassos: uma cama de madeira simples coberta por um edredom fino, uma mesa modesta, algumas cadeiras desajustadas e um pequeno baú de cômodos desgastado. Sobre a mesa, frequentemente visível, repousa uma cópia do Novo Testamento, bem usada, testemunho da sua fé profunda. Apesar da sua nudez e da pobreza, há uma sensação de limpeza desesperada, uma batalha silenciosa contra a miséria que se aproxima. O quarto está preenchido por uma atmosfera palpável de dor, fé e sofrimento profundo.",
+    "exits": {
+      "Haymarket Square": "Abandone a melancolia silenciosa da câmara e retorne ao ruído estridente da Praça Haymarket.",
+      "Katerina Ivanovna's Apartment": "Um breve e sombrio trajeto conduz-nos à moradia ainda mais caótica de Katerina Ivanovna."
+    },
+    "items_present": [],
+    "time_effects": {
+      "Evening": "Uma única vela arde, lançando sombras longas e tremeluzentes que dançam em sintonia com os movimentos silenciosos de Sonya."
+    }
+  },
+  "Police Station (General Area)": {
+    "description": "O gabinete geral da delegacia é um cenário de caos controlado e indiferença burocrática. Bancas de madeira alinham as paredes, ocupadas por um heterogêneo grupo de requerentes, delatores e os infelizes. Escribas apressados, com dedos manchados de tinta, riscam freneticamente em mesas altas, ocasionalmente uivando ordens ou perguntas. O ar exala o cheiro do papel oficial, do cera de selar, da lã úmida e do vago, sempre presente odor do desespero. O constante arrastar dos pés e o murmúrio das vozes criam um zumbido opressivo e surdo.",
+    "exits": {
+      "Haymarket Square": "Desvencilhem-se da atmosfera opressiva da estação e retornem à vossa própria alma, junto à Praça Haymarket.",
+      "Porfiry's Office": "Desloquei-me pelo corredor, rumo ao gabinete do juiz de instrução."
+    },
+    "items_present": [
+      {
+        "name": "old newspaper",
+        "quantity": 3
+      }
+    ]
+  },
+  "Porfiry's Office": {
+    "description": "O gabinete do Porfírio Petrovitch é, em certa medida, mais ordenado que o restante do recinto, embora permaneça utilitário. Um grande e desordenado balcão domina o ambiente, acumulado com dossiês de processos e documentos legais. Estantes carregadas de tomos empoeirados alinham uma das paredes. O ambiente costuma estar envolto numa névoa de fumo de tabaco, dado que o Porfírio é fumante assíduo. Dois poltronas desgastadas, destinadas aos visitantes, são dispostas diante do balcão, convidando a uma interrogatória que se assemelha mais a uma conversa casual, ainda que perturbadora.",
+    "exits": {
+      "Police Station (General Area)": "Saiam do intenso escrutínio do gabinete e retornem à área geral da delegacia."
+    },
+    "items_present": []
+  },
+  "Haymarket Square": {
+    "description": "O Largo Haymarket é uma explosão sensorial opressiva, o coração palpitante e muitas vezes enfermo dessa porção de São Petersburgo, sob o calor sufocante do verão. O ar é uma espessa e asfixiante sopa de odores: vegetais podres, feno fresco, esterco de cavalo, vodka barata, corpos sujos e o aroma gorduroso de alimentos de rua de inúmeras barracas, tudo se misturando a uma fina e onipresente poeira. Uma cacofonia implacável de sons assalta os ouvidos — os gritos dos vendedores anunciando suas mercadorias, o rugido de rodas de carrinhos sobre o paralelepípedo, o relinchar dos cavalos, os clamores dos mendigos e o canto desesperado e embriagado das tabernas vizinhas. A multidão é uma massa densa e em constante mutação de humanidade — um corte transversal dos pobres, dos bêbados e dos desesperados da cidade — navegando pelo espaço caótico e sujo, contribuindo para uma atmosfera que se sente simultaneamente vibrante de forma avassaladora e profundamente perturbadora.",
+    "exits": {
+      "Tavern": "Afogue-se numa taberna vizinha, à procura de esquecimento ou de companhia.",
+      "Stairwell (Outside Raskolnikov's Garret)": "Deslize pela multidão em direção ao alto prédio de habitações onde Raskólnikov aluga um quarto.",
+      "Sonya's Room": "Desloquei-me pelas ruas apinhadas, em direção ao edifício dos Kapernaumov, onde Sonya reside.",
+      "Police Station (General Area)": "Dirija-se, pois, em direção à imponente e cinzenta fachada da delegacia local.",
+      "Voznesensky Bridge": "Dirija-se para a vasta extensão da Ponte Voznesensky, em busca de um instante de alívio.",
+      "Pulcheria's Lodgings": "Encontre a rua lateral mais silenciosa, que conduz aos aposentos modestos onde a mãe e a irmã de Raskólnikov se abrigam.",
+      "Pawnbroker's Apartment Building": "Desce-se uma rua conhecida e sombria, em direção ao edifício onde a velha cambista, Alyona Ivanovna, encontrou o seu fim.",
+      "Katerina Ivanovna's Apartment": "Segui por um beco estreito e fétido em direção à moradia caótica dos Marmeladovs.",
+      "Quiet Courtyard": "Deslize por um estreito arco para um pátio surpreendentemente silencioso."
+    },
+    "items_present": [
+      {
+        "name": "tattered handkerchief",
+        "quantity": 1
+      },
+      {
+        "name": "worn coin",
+        "quantity": 2
+      }
+    ],
+    "time_effects": {
+      "Morning": "O mercado encontra-se no seu auge, abarrotado de agricultores e comerciantes que gritam os seus preços, num clamor que ecoa como o próprio destino dos homens.",
+      "Evening": "As multidões começam a rarear, mas surge um elemento mais desesperado e sombrio, como se a própria noite tivesse se materializado entre os homens."
+    }
+  },
+  "Pawnbroker's Apartment Building": {
+    "description": "A entrada desse prédio é sombria e repulsiva. A tinta nas paredes do corredor da escada descasca, revelando camadas de sujeira podre por baixo. Um frio familiar e perturbador parece emanar das próprias pedras do edifício. Cada passo sobre as escadas de madeira desgastadas emite um rangido, cujo eco reverbera no silêncio opressivo. Você recorda o traçado dos andares, a porta específica, com uma vividência que é profundamente perturbadora.",
+    "exits": {
+      "Haymarket Square": "Retirando-se da atmosfera opressiva do edifício, voltava-se para a relativa anonimidade da Praça Haymarket.",
+      "Pawnbroker's Apartment": "Vossos pés, pesados de memória, conduzem-vos ao longo dos degraus em direção à porta do antigo apartamento do cambista."
+    },
+    "items_present": []
+  },
+  "Pawnbroker's Apartment": {
+    "description": "O pequeno apartamento de Alyona Ivanovna, embora bastante desordenado, surpreende pela sua limpeza, testemunho do trabalho diligente de Lizaveta. As paredes cobrem-se de papel de parede amarelo e barato; cortinas de musselina simples pendem sobre as janelas, que olham para o pátio. Vasos de gerânios alinham as peitoris, adicionando um toque de vida incongruente àquela sala de severidade. O quarto principal contém um sofá com encosto de madeira alto, uma mesa redonda, um guarda-roupa e algumas cadeiras. O ar está geralmente espesso com o cheiro de qualquer coisa que Alyona esteja a cozinhar ou com o odor geral de antiguidades. Apesar da limpeza, há uma tensão subjacente e suspeita, emanando em grande parte da própria velha cambista.",
+    "exits": {
+      "Pawnbroker's Apartment Building": "Vire as costas ao cenário e abandone o apartamento, retornando ao poço da escada."
+    },
+    "items_present": [
+      {
+        "name": "Lizaveta's bundle",
+        "quantity": 1
+      }
+    ]
+  },
+  "Voznesensky Bridge": {
+    "description": "De pé sobre a Ponte Voznesensky, sente-se o pulso da cidade ao redor, contudo, também uma estranha sensação de desapego. O vasto espanto do canal turvo corre sob os pés, suas águas escuras refletindo o céu cinzento de São Petersburgo. Carruagens puxadas por cavalos rangem sobre as pedras soltas, e os transeuntes apressam-se, envoltos em suas próprias preocupações. É um lugar de trânsito, mas também de contemplação, onde a vastidão da cidade e o peso dos pensamentos podem sentir-se esmagadores.",
+    "exits": {
+      "Haymarket Square": "Abandone a exposta e solitária extensão da ponte e retome o caminho de volta para o caos abracador da Praça Haymarket."
+    },
+    "items_present": [],
+    "time_effects": {
+      "Evening": "Lâmpadas de gás, ao longo da ponte, projetavam longos e vacilantes reflexos sobre as águas escuras que se estendiam abaixo."
+    }
+  },
+  "Pulcheria's Lodgings": {
+    "description": "Os aposentos alugados onde Pulqueria Alexandrovna e Dunya se hospedam são modestos, contudo mantidos com meticulosa limpeza, num contraste nítido com a mansarda de Raskólnikov. Há um cheiro de lavanda e de linho envelhecido. Os móveis simples estão dispostos com ordem, e talvez um samovar esteja sibilar silenciosamente num canto. Apesar da tentativa de criar uma atmosfera doméstica, uma corrente subterrânea de ansiedade e de esperança, quase dolorosa, por Rodya, impregna os cômodos.",
+    "exits": {
+      "Haymarket Square": "Deixai o aposento e voltai-vos para o agitado tumulto da Praça Haymarket."
+    },
+    "items_present": []
+  },
+  "Katerina Ivanovna's Apartment": {
+    "description": "Um aposento apertado e squalid, transbordando com os detritos da miséria e do orgulho despedaçado. Três crianças jovens – Polenka, Kolya e Lida – aglomeram-se frequentemente num canto, os olhos dilatados pelo terror ou pela fome. A própria Katerina Ivanovna, ruborizada pela febre e pelo consumo, domina o espaço com sua voz aguda, seus lamentos e acessos de tosse. O ar é estagnado, espesso com o odor da doença, do linho não lavado e do tabaco barato (remanescente da presença de Semyon). É uma cena de destituição absoluta e de tensão insuportável.",
+    "exits": {
+      "Haymarket Square": "Fugi da sufocante miséria e do ruído, retornando ao caos relativo da Praça Haymarket.",
+      "Sonya's Room": "Um breve passeio conduz-nos ao quarto de Sônia, levemente menos caótico, mas igualmente impregnado de dor."
+    },
+    "items_present": [
+      {
+        "name": "tattered handkerchief",
+        "quantity": 2
+      }
+    ],
+    "time_effects": {
+      "Afternoon": "As crianças poderiam estar a brincar com languidez ou a chorar, enquanto Katérina Ivanovna se encontra frequentemente em estado de agitação exaltada.",
+      "Evening": "Katya talvez esteja tentando colocar as crianças para dormir, a sua voz mais suave, mas transbordando de desespero; ou, se Sonya estiver presente, ela pode estar a gritar-lhe com feroz reprovação."
+    }
+  },
+  "Quiet Courtyard": {
+    "description": "Escondida atrás de um arco em ruínas, essa pequena e esquecida horta oferece um raro sítio de silêncio no meio do cacofônico clamor da cidade. O musgo adere às pedras de paralelepípedo úmidas, e algumas ervas daninhas teimosas brotam junto à base das paredes dos prédios vizinhos. O ar é frio e exala o cheiro de terra encharcada e da fumaça distante de chaminés. Tudo sugere um lugar onde segredos poderiam ser partilhados ou um momento de paz turbada encontrado.",
+    "exits": {
+      "Haymarket Square": "Revolva-se, então, através do arco, para se lançar no tumulto da Praça Haymarket.",
+      "Stairwell (Outside Raskolnikov's Garret)": "Regresse ao corredor da escada do prédio onde Raskólnikov habitava."
+    },
+    "items_present": [
+      {
+        "name": "old newspaper",
+        "quantity": 1
+      },
+      {
+        "name": "worn coin",
+        "quantity": 1
+      }
+    ],
+    "time_effects": {
+      "Afternoon": "As sombras dos altos casebres estendem-se longamente sobre os paralelepípedos, aprofundando o sentimento de isolamento.",
+      "Night": "O pátio é profundamente sombrio; apenas uma luz tênue transborda das janelas distantes, conferindo-lhe um ar de certo modo sinistro."
+    }
+  },
+  "Svidrigaïlov's Lodging": {
+    "description": "Svidrigáilov alugou aposentos numa parte serena e algo isolada do mesmo prédio onde reside Soniá, embora os seus sejam mais amplos e menos ostensivamente miseráveis. A característica mais notável é que as suas salas adjazam às dela através de uma parede fina, e é sabido que ele pode, e de facto o faz, escutar conversas na sua habitação a partir de um quarto vazio e interligado que também arrenda. O ar aqui muitas vezes parece pesado, impregnado do seu cinismo irónico e das suas intenções não ditas. Os móveis são adequados, mas sem relevo, revelando pouco da verdadeira natureza do homem, além de um desejo por conforto básico e privacidade.",
+    "exits": {
+      "Sonya's Room": "Uma porta que, presumivelmente, conduz a um corredor comum ou a uma área próxima ao aposento de Sonya.",
+      "Haymarket Square": "Desça à rua e regresse ao bulício da Praça Haymarket."
+    },
+    "items_present": [],
+    "time_effects": {
+      "Night": "Os aposentos são frequentemente silenciosos, mas uma fraca luz pode ser avistada sob a porta, sugerindo suas tardias vigílias e pensamentos inquietos."
+    }
+  }
+}

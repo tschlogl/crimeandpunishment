@@ -1,0 +1,45 @@
+﻿import sys, pygame
+from game_actions import apply_display, map_pos, refresh_env, send_ai, switch_lang
+from modal_events import handle_modal_event
+
+def handle_event(g, ev, mpos):
+    if hasattr(ev, 'pos'): ev.pos = map_pos(g.win_surf, ev.pos)
+    if ev.type == pygame.QUIT: pygame.quit(); sys.exit()
+    if ev.type == pygame.KEYDOWN and ev.key == pygame.K_F11:
+        ms = ['win', 'borderless']; g.cfg.display_mode = ms[(ms.index(g.cfg.display_mode) + 1) % 2]; g.win_surf = apply_display(g.cfg); g.cfg.save()
+    if ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE:
+        if g.mode == 'BOOKS': g.mode = g.books_return
+        elif g.mode in ('PROF','JRN','INV','MOVE','TALK','ITEMS'):
+            g.mode = g.sub_return if g.mode in ('PROF','JRN') else ('DIA' if (g.mode=='INV' and g.v_inv.npc_mode) else 'EXP')
+        elif g.mode in ('EXP','PAUSE'): g.mode = 'PAUSE' if g.mode == 'EXP' else 'EXP'
+    if g.state and g.mode in ('EXP','DIA'):
+        if g.v_exp.btn_inv and g.v_exp.btn_inv.clicked(ev): g.v_inv.open(g.state.inventory, g.mode == 'DIA'); g.mode = 'INV'; return
+        if g.v_exp.btn_lang and g.v_exp.btn_lang.clicked(ev): switch_lang(g, 'pt' if g.state.lang=='en' else 'en'); return
+        if g.v_exp.btn_prof and g.v_exp.btn_prof.clicked(ev): g.sub_return = g.mode; g.mode = 'PROF'; return
+        if g.v_exp.btn_jrn and g.v_exp.btn_jrn.clicked(ev): g.res.play_sfx('sfx_pena'); g.sub_return = g.mode; g.v_jrn.scroll = 0; g.mode = 'JRN'; return
+    if g.mode == 'EXP':
+        if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and mpos[0] > 780: g.v_exp.chars = len(g.v_exp.txt)
+        for act, b in g.v_exp.buttons:
+            if b.clicked(ev):
+                if act == 'WAIT':
+                    g.res.play_sfx('sfx_relogio'); g.state.next_turn()
+                    g.state.add_log(f'Waited until {g.state.turns[g.state.turn_idx]}.'); refresh_env(g, True)
+                elif act == 'INV': g.v_inv.open(g.state.inventory, False); g.mode = 'INV'
+                else: g.mode = act
+    elif g.mode == 'DIA':
+        if ev.type == pygame.MOUSEWHEEL: g.v_dia.scroll += ev.y
+        elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and any(r.collidepoint(ev.pos) for _, _, r in g.v_dia.prompt_btns):
+            t, tn, _ = [x for x in g.v_dia.prompt_btns if x[2].collidepoint(ev.pos)][0]
+            if t == 'EXIT_CHAT': g.mode = 'EXP'
+            else: g.state.record_tone(tn); send_ai(g, t)
+        elif g.v_dia.btn_send and g.v_dia.btn_send.clicked(ev) and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t)
+        elif ev.type == pygame.KEYDOWN and not g.v_dia.waiting:
+            if ev.key == pygame.K_RETURN and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t)
+            elif ev.key == pygame.K_BACKSPACE: g.v_dia.input_txt = g.v_dia.input_txt[:-1]
+            elif not g.v_dia.input_txt and ev.unicode in ('1','2','3','4') and int(ev.unicode) <= len(g.v_dia.prompt_btns):
+                t, tn, _ = g.v_dia.prompt_btns[int(ev.unicode)-1]
+                if t == 'EXIT_CHAT': g.mode = 'EXP'
+                else: g.state.record_tone(tn); send_ai(g, t)
+            elif ev.unicode and len(g.v_dia.input_txt) < 220: g.v_dia.input_txt += ev.unicode
+    else:
+        handle_modal_event(g, ev)

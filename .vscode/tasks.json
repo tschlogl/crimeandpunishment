@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"Build EXE (PyInstaller)","type":"shell","command":"cmd.exe","args":["/c","build.bat"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]},{"label":"Run Game (Dev)","type":"shell","command":"cmd.exe","args":["/c","run.bat"],"group":"test","problemMatcher":[]}]}

@@ -1,0 +1,11 @@
+﻿# Patch Notes - Crime and Punishment
+
+## Patch 021 (Estabilidade LLM, Manuscrito Literário, Dossiê 3 Abas, Mapa de São Petersburgo & Lupa Point & Click)
+* **LM Studio (`src/lm_studio.py`):** Correção do erro HTTP 500 usando `'model': 'local-model'` com fallback automático de `reasoning_effort`, limpeza completa de tags XML (`<raiva>`, `<preocupado>`, `<think>`), injeção dos 5 traços psicológicos, vínculo/suspeita individual e trava estrita anti-spoiler da linha do tempo (`met_npcs`).
+* **Manuscrito & Contos Registrados (`src/manuscript.py`, `src/books_view.py`, `src/journal_view.py`):** Persistência completa de toda a narrativa e diálogos em `state.chronicle`, prosa literária intercalada por epígrafes originais de Dostoiévski, estante de **Contos Registrados** acessível no Menu Principal, **Epílogo interativo** ao final da partida e exportação em livro HTML estilizado (`saves/Crime_and_Punishment_Conto_*.html`).
+* **Dossiê de Raskólnikov com 3 Abas (`src/profile_view.py`, `src/dossier_rel.py`):** Visual sobre pergaminho imperial (`ui/bg_dossie.png`) com moldura de veludo à esquerda e 3 abas à direita (**Psique** com prisma pentagonal de 5 espectros, **Pessoas** com familiaridade/suspeita individual e biografias localizadas, e **Locais** com lugares descobertos).
+* **Mapa de São Petersburgo & Lupa Point & Click (`src/map_view.py`, `src/search_view.py`):** Mapa cartográfico histórico (`cenarios/mapa_sao_petersburgo.png`) com desbloqueio progressivo de distritos, visualização em tempo real do cenário selecionado e mini-game de investigação Point & Click / Hidden Object com lupa de proximidade (frio/morno/quente) e pistas riscáveis.
+* **Arquitetura Modular & i18n (`<= 120 linhas` por módulo):** Fatoração de eventos em `src/modal_events.py`, sincronização completa de `i18n/en.json` e `i18n/pt.json` sem mistura de idiomas, e arte dedicada para Mochila (`ui/bg_mochila.png`), Dossiê (`ui/bg_dossie.png`) e Livro Aberto (`ui/bg_livro_aberto.png`).
+
+## Patch 020 (Prisma Psicológico, Diário em Pergaminho & Visual Cinematográfico)
+* Prisma pentagonal de 5 espectros (`pride`, `rationalism`, `empathy`, `guilt`, `paranoia`), retratos sem chapéu em `ProfileView` e `JournalView`, layout de diálogo sem caixas pretas com degradês atmosféricos e indicador animado de pensamento da LLM.

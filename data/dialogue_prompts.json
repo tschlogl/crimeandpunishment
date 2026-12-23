@@ -1,0 +1,172 @@
+{
+  "Razumikhin": {
+    "en": [
+      "Leave me alone, brother... I am ill and want no one.",
+      "Why do you look at me like that? Did someone send you?",
+      "I have no need of charity or doctors!"
+    ],
+    "pt": [
+      "Deixe-me em paz, irmão... Estou doente e não quero ninguém.",
+      "Por que me olha assim? Alguém mandou você aqui?",
+      "Não preciso de caridade nem de médicos!"
+    ],
+    "tones": [
+      "HOSTILE",
+      "PARANOID",
+      "DEFIANT"
+    ]
+  },
+  "Sonya": {
+    "en": [
+      "Can one really pray to God for everything, Sonya?",
+      "We are both accursed, so we must go together.",
+      "Read me the raising of Lazarus..."
+    ],
+    "pt": [
+      "Pode-se mesmo rezar a Deus por tudo, Sônia?",
+      "Somos ambos amaldiçoados, por isso devemos ir juntos.",
+      "Leia para mim a ressurreição de Lázaro..."
+    ],
+    "tones": [
+      "PLEADING",
+      "FATALISTIC",
+      "EMPATHIC"
+    ]
+  },
+  "Porfiry": {
+    "en": [
+      "If you suspect me, Porfiry Petrovich, arrest me openly!",
+      "An extraordinary man has the right to step over certain obstacles.",
+      "I came merely about my pawned watch, nothing more."
+    ],
+    "pt": [
+      "Se suspeita de mim, Porfíri Petróvitch, prenda-me às claras!",
+      "Um homem extraordinário tem o direito de transpor certos obstáculos.",
+      "Vim apenas tratar do meu relógio penhorado, nada mais."
+    ],
+    "tones": [
+      "DEFIANT",
+      "RATIONAL",
+      "EVASIVE"
+    ]
+  },
+  "default": {
+    "en": [
+      "What are people saying in the streets today?",
+      "My head is burning... I can scarcely think straight.",
+      "Tell me the truth, what do you know?"
+    ],
+    "pt": [
+      "O que o povo anda dizendo pelas ruas hoje?",
+      "Minha cabeça arde... mal consigo pensar direito.",
+      "Diga-me a verdade, o que você sabe?"
+    ],
+    "tones": [
+      "CAUTIOUS",
+      "DELIRIOUS",
+      "DIRECT"
+    ]
+  },
+  "Dunya": {
+    "en": [
+      "You shall not sacrifice yourself for me by marrying Luzhin!",
+      "Tell me the truth, Dunya—are you happy with this engagement?",
+      "Forget me and save yourself, before it is too late."
+    ],
+    "pt": [
+      "Você não vai se sacrificar por mim casando-se com Lújin!",
+      "Diga a verdade, Dúnia — você está feliz com esse noivado?",
+      "Esqueça-me e salve a si mesma, antes que seja tarde."
+    ],
+    "tones": [
+      "PROTECTIVE",
+      "PARANOID",
+      "DESPERATE"
+    ]
+  },
+  "Pulcheria": {
+    "en": [
+      "Mother, forgive me... I am ill and cannot bear tearful scenes.",
+      "Please leave me alone for today; we will speak tomorrow.",
+      "Have you enough money to live here in Petersburg?"
+    ],
+    "pt": [
+      "Mãe, perdoe-me... Estou doente e não suporto cenas de lágrimas.",
+      "Por favor, deixe-me só por hoje; conversaremos amanhã.",
+      "Vocês têm dinheiro suficiente para viver aqui em Petersburgo?"
+    ],
+    "tones": [
+      "GUILTY",
+      "HOSTILE",
+      "CONCERNED"
+    ]
+  },
+  "Katerina": {
+    "en": [
+      "Take these few rubles for the children and the funeral...",
+      "Why do you torment yourself with past nobility, Katerina Ivanovna?",
+      "Where is Sonya? Has she returned yet?"
+    ],
+    "pt": [
+      "Pegue estes poucos rublos para as crianças e o enterro...",
+      "Por que se atormenta com a nobreza passada, Katerina Ivanovna?",
+      "Onde está Sônia? Ela já voltou?"
+    ],
+    "tones": [
+      "EMPATHIC",
+      "RATIONAL",
+      "CONCERNED"
+    ]
+  },
+  "Svidrigailov": {
+    "en": [
+      "What do you want from me, Svidrigailov? Stay away from Dunya!",
+      "You were eavesdropping behind the wall, weren't you?",
+      "Is eternity to you nothing more than a bathhouse with spiders?"
+    ],
+    "pt": [
+      "O que quer de mim, Svidrigáilov? Fique longe de Dúnia!",
+      "Você estava escutando atrás da parede, não estava?",
+      "A eternidade para você não passa de uma casa de banhos com aranhas?"
+    ],
+    "tones": [
+      "HOSTILE",
+      "ACCUSATORY",
+      "PHILOSOPHICAL"
+    ]
+  },
+  "Ilya": {
+    "en": [
+      "I received a police summons regarding my landlady's debt.",
+      "Why is the air in this bureau so stifling?",
+      "Am I free to sign the paper and leave?"
+    ],
+    "pt": [
+      "Recebi uma intimação policial sobre a dívida da minha senhoria.",
+      "Por que o ar nesta delegacia é tão sufocante?",
+      "Posso assinar o documento e ir embora?"
+    ],
+    "tones": [
+      "FORMAL",
+      "ANXIOUS",
+      "EVASIVE"
+    ]
+  },
+  "Volkov": {
+    "en": [
+      "Good day, officer. Have there been disturbances in this district?",
+      "I was merely walking by the canal to clear my head.",
+      "Is there any news about the old pawnbroker's apartment?"
+    ],
+    "pt": [
+      "Bom dia, oficial. Houve alguma ocorrência neste distrito?",
+      "Eu estava apenas caminhando pelo canal para refrescar a cabeça.",
+      "Há alguma novidade sobre o apartamento da velha usurária?"
+    ],
+    "tones": [
+      "POLITE",
+      "EVASIVE",
+      "CAUTIOUS"
+    ]
+  }
+}
