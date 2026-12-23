@@ -1,6 +1,6 @@
 ﻿import sys, pygame
 from game_state import GameState
-from save_system import save_game, load_game
+from save_system import has_save, save_game, load_game
 from telemetry import log_event
 from manuscript import export_book
 from game_actions import apply_display, refresh_env, send_ai, switch_lang
@@ -36,8 +36,10 @@ def handle_modal_event(g, ev):
                 elif act == 'EXPORT_BOOK': g.res.play_sfx('sfx_pena'); g.notify(f'Livro salvo: {export_book(g.last_book or g.state)}')
                 elif act == 'MENU': g.state = None; g.res.play_music('main_theme'); g.mode = 'MENU'
     elif g.mode == 'MENU':
-        if g.v_menu.btn_cont and g.v_menu.btn_cont.clicked(ev): g.state = GameState(g.i18n.lang); load_game(g.state); g.i18n.load(g.state.lang); refresh_env(g, True); g.res.play_music('st_petersburg_ambience'); g.mode = 'EXP'
-        elif g.v_menu.btn_start and g.v_menu.btn_start.clicked(ev): g.state = GameState(g.i18n.lang); g.state.razumikhin_visited = True; g.v_intro.start(); g.mode = 'INTRO'; log_event('NEW_GAME')
+        if g.v_menu.btn_cont and g.v_menu.btn_cont.clicked(ev):
+            if has_save(): g.state = GameState(g.i18n.lang); load_game(g.state); g.i18n.load(g.state.lang); refresh_env(g, True); g.res.play_music('st_petersburg_ambience'); g.mode = 'EXP'
+            else: g.notify('Nenhum jogo salvo encontrado.' if g.i18n.lang == 'pt' else 'No saved game found.')
+        elif g.v_menu.btn_start and g.v_menu.btn_start.clicked(ev): g.state = GameState(g.i18n.lang); g.state.razumikhin_visited = True; save_game(g.state); g.v_intro.start(); g.mode = 'INTRO'; log_event('NEW_GAME')
         elif g.v_menu.btn_books and g.v_menu.btn_books.clicked(ev): g.res.play_sfx('sfx_pena'); g.books_return = 'MENU'; g.v_books.open(); g.mode = 'BOOKS'
         elif g.v_menu.btn_opt and g.v_menu.btn_opt.clicked(ev): g.opt_return = 'MENU'; g.mode = 'OPT'
         elif g.v_menu.btn_quit and g.v_menu.btn_quit.clicked(ev): pygame.quit(); sys.exit()
@@ -60,7 +62,7 @@ def handle_modal_event(g, ev):
         elif g.v_jrn.btn_close and g.v_jrn.btn_close.clicked(ev): g.mode = g.sub_return
     elif g.mode == 'MOVE':
         if g.v_map.btn_close and g.v_map.btn_close.clicked(ev): g.mode = 'EXP'
-        elif g.v_map.btn_go and g.v_map.btn_go.clicked(ev): g.res.play_sfx('sfx_passos'); g.fade_ts, g.fade_next = pygame.time.get_ticks(), g.v_map.sel_loc; g.mode = 'EXP'
+        elif g.v_map.btn_go and g.v_map.btn_go.clicked(ev): g.res.play_sfx('sfx_passos'); g.fade_ts, g.fade_next = pygame.time.get_ticks(), g.v_map.sel_loc; g.mode = 'EXP'; save_game(g.state)
         for lname, r in g.v_map.pins:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_map.sel_loc = lname
     elif g.mode == 'ITEMS':
@@ -72,7 +74,7 @@ def handle_modal_event(g, ev):
                     g.res.play_sfx('sfx_item'); axe_k = [x for x in g.state.items if 'axe' in x][0]
                     if k == 'AXE_HIDE': g.state.inventory.append(axe_k); g.state.suspicion = min(100, g.state.suspicion+10); g.state.add_log('Found the hidden axe under the sofa.'); g.notify('Found the axe (+10% Suspicion).')
                     else: g.state.inventory.append(k); g.state.locs[g.state.location]['items_present'] = [x for x in g.state.locs[g.state.location]['items_present'] if x['name']!=k]; g.state.add_log(f'Picked up {k}.'); g.notify(f'Picked up: {k}')
-                    g.mode = 'EXP'; break
+                    save_game(g.state); g.mode = 'EXP'; break
     elif g.mode == 'PAUSE':
         for k, b in g.v_mod.buttons:
             if b.clicked(ev):
@@ -91,4 +93,4 @@ def handle_modal_event(g, ev):
         if g.v_inv.btn_action and g.v_inv.btn_action.clicked(ev):
             it = g.v_inv.selected
             if g.v_inv.npc_mode: g.mode = 'DIA'; desc = g.state.items.get(it,{}).get('description',''); send_ai(g, f'*Rodion Raskolnikov shows you: {it} ({desc}).*')
-            else: g.notify(g.state.use_item(it)); g.mode = 'EXP'
+            else: g.notify(g.state.use_item(it)); save_game(g.state); g.mode = 'EXP'
