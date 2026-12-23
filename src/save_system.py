@@ -1,18 +1,23 @@
 ﻿import json
 from pathlib import Path
 from telemetry import log_event
-SAVE_FILE = Path(__file__).resolve().parent.parent / 'saves' / 'slot1.json'
-def has_save(): return SAVE_FILE.exists()
+SAVE_PATH = Path(__file__).resolve().parent.parent / 'saves' / 'slot1.json'
+def has_save(): return SAVE_PATH.exists()
 def save_game(state):
-    SAVE_FILE.parent.mkdir(exist_ok=True)
-    data = {'lang':state.lang,'day':state.day,'turn_idx':state.turn_idx,'location':state.location,'known_locs':list(state.known_locs),'suspicion':state.suspicion,'redemption':state.redemption,'stage':state.stage,'razumikhin_visited':state.razumikhin_visited,'inventory':state.inventory,'traits':state.traits,'met_npcs':state.met_npcs,'relations':state.relations,'journal':state.journal,'chronicle':state.chronicle}
-    SAVE_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
-    log_event('GAME_SAVED', location=state.location, day=state.day, turn=state.turn_idx)
+    SAVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    d = {k: getattr(state, k) for k in ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','inventory','journal','chronicle','traits','met_npcs','relations')}
+    d['known_locs'] = list(getattr(state, 'known_locs', {state.location}))
+    d['departed_npcs'] = list(getattr(state, 'departed_npcs', set()))
+    d['collected_items'] = list(getattr(state, 'collected_items', set()))
+    d['used_items'] = list(getattr(state, 'used_items', set()))
+    SAVE_PATH.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding='utf-8')
+    log_event('SAVE_GAME', day=state.day, location=state.location)
 def load_game(state):
-    d = json.loads(SAVE_FILE.read_text(encoding='utf-8'))
-    state.load_lang(d['lang']); state.day = d.get('day', 1); state.turn_idx, state.location = d['turn_idx'], d['location']
-    state.known_locs = set(d.get('known_locs', [state.location]))
-    state.suspicion, state.redemption, state.stage = d['suspicion'], d['redemption'], d['stage']
-    state.razumikhin_visited, state.inventory = d['razumikhin_visited'], d['inventory']
-    state.traits = d.get('traits', state.traits); state.met_npcs = d.get('met_npcs', state.met_npcs); state.relations = d.get('relations', state.relations); state.journal = d.get('journal', state.journal); state.chronicle = d.get('chronicle', state.chronicle)
-    log_event('GAME_LOADED', location=state.location, day=state.day)
+    if not SAVE_PATH.exists(): return False
+    d = json.loads(SAVE_PATH.read_text(encoding='utf-8'))
+    state.load_lang(d.get('lang', state.lang))
+    for k in ('day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','inventory','journal','chronicle','traits','met_npcs','relations'):
+        if k in d: setattr(state, k, d[k])
+    for sk in ('known_locs', 'departed_npcs', 'collected_items', 'used_items'):
+        if sk in d: setattr(state, sk, set(d[sk]))
+    log_event('LOAD_GAME', day=state.day, location=state.location); return True

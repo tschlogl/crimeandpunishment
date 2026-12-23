@@ -9,7 +9,7 @@ def render_frame(g, mpos):
     sc = g.screen
     if g.mode == 'MENU': g.v_menu.draw(sc, mpos, has_save())
     elif g.mode == 'BOOKS' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_books.draw(sc, mpos)
-    elif g.mode == 'INTRO': g.v_intro.draw(sc)
+    elif g.mode == 'INTRO': g.v_intro.draw(sc, mpos)
     elif g.mode == 'OPT' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_opt.draw(sc, g.cfg, mpos)
     elif g.mode in ('END', 'BOOKS'):
         sc.fill((12, 10, 10)); conf = (g.state.stage == 'public_confession'); pt = (g.state.lang == 'pt')
@@ -41,7 +41,7 @@ def render_frame(g, mpos):
         elif g.mode == 'TALK': g.v_mod.draw(sc, g.i18n.t('modal.talk'), [(p,p,C_TEXT) for p in g.state.npcs_here()], mpos)
     if g.fade_ts:
         dt = pygame.time.get_ticks() - g.fade_ts
-        if dt >= 200 and g.fade_next: g.state.location = g.fade_next; g.fade_next = None; g.state.known_locs.add(g.state.location); g.state.add_log(f'Arrived at {g.state.location}.'); refresh_env(g, True)
+        if dt >= 200 and g.fade_next: g.state.location = g.fade_next; g.fade_next = None; g.state.known_locs.add(g.state.location); g.state.known_locs.update(g.state.locs[g.state.location].get(chr(101)+chr(120)+chr(105)+chr(116)+chr(115), dict()).keys()); g.state.add_log(f'Arrived at {g.state.location}.'); refresh_env(g, True)
         if dt < 400:
             fs = pygame.Surface((W, H)); fs.fill((0, 0, 0)); fs.set_alpha(int(255 * (1 - abs(dt - 200) / 200.0))); sc.blit(fs, (0, 0))
         else: g.fade_ts = 0

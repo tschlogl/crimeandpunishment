@@ -2,6 +2,8 @@
 from game_actions import apply_display, map_pos, refresh_env, send_ai, switch_lang
 from modal_events import handle_modal_event
 
+DEAD_KEYS = {'~', '´', '`', '^', '¨'}
+
 def handle_event(g, ev, mpos):
     if hasattr(ev, 'pos'): ev.pos = map_pos(g.win_surf, ev.pos)
     if ev.type == pygame.QUIT: pygame.quit(); sys.exit()
@@ -37,13 +39,14 @@ def handle_event(g, ev, mpos):
             if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'; refresh_env(g, False)
             else: g.state.record_tone(tn); send_ai(g, t, False)
         elif g.v_dia.btn_send and g.v_dia.btn_send.clicked(ev) and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t, True)
+        elif ev.type == pygame.TEXTINPUT and not g.v_dia.waiting:
+            if not g.v_dia.input_txt and ev.text in ('1','2','3','4') and int(ev.text) <= len(g.v_dia.prompt_btns):
+                t, tn, _ = g.v_dia.prompt_btns[int(ev.text)-1]
+                if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'; refresh_env(g, False)
+                else: g.state.record_tone(tn); send_ai(g, t, False)
+            elif ev.text not in DEAD_KEYS and len(g.v_dia.input_txt) < 220: g.v_dia.input_txt += ev.text
         elif ev.type == pygame.KEYDOWN and not g.v_dia.waiting:
             if ev.key == pygame.K_RETURN and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t, True)
             elif ev.key == pygame.K_BACKSPACE: g.v_dia.input_txt = g.v_dia.input_txt[:-1]
-            elif not g.v_dia.input_txt and ev.unicode in ('1','2','3','4') and int(ev.unicode) <= len(g.v_dia.prompt_btns):
-                t, tn, _ = g.v_dia.prompt_btns[int(ev.unicode)-1]
-                if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'; refresh_env(g, False)
-                else: g.state.record_tone(tn); send_ai(g, t, False)
-            elif ev.unicode and len(g.v_dia.input_txt) < 220: g.v_dia.input_txt += ev.unicode
     else:
         handle_modal_event(g, ev)

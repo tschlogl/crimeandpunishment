@@ -14,7 +14,7 @@ def spot_pos(key, idx, rect):
 
 class SearchView:
     def __init__(self, res, i18n):
-        self.res, self.i18n, self.btn_close, self.btn_hint, self.spots, self.hint_until, self.scene_r = res, i18n, None, None, [], 0, pygame.Rect(0,0,1,1)
+        self.res, self.i18n, self.btn_close, self.btn_hint, self.spots, self.hint_until, self.scene_r = res, i18n, None, None, list(), 0, pygame.Rect(0,0,1,1)
     def draw(self, surf, state, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0))
         mx, my, mw, mh = 60, 72, w - 120, h - 102; draw_panel(surf, (mx,my,mw,mh), (20,17,15,248))
@@ -25,11 +25,11 @@ class SearchView:
         sc_img = self.res.image(f"cenarios/{match_asset(SCENES, state.location, 'bg_garret.png')}", (self.scene_r.w, self.scene_r.h))
         if sc_img: surf.blit(sc_img, self.scene_r.topleft)
         pygame.draw.rect(surf, (115, 94, 52), self.scene_r, 2, border_radius=8)
-        entries = [(i['name'], i['name'], i.get('description','')) for i in state.locs[state.location].get('items_present',[])]
-        if 'Garret' in state.location and 'axe' not in ' '.join(state.inventory):
+        entries = [(i['name'], i['name'], i.get('description','')) for i in state.available_items()]
+        if 'Garret' in state.location and 'axe' not in ' '.join(state.inventory).lower() and 'axe' not in ' '.join(state.collected_items):
             axe_k = [x for x in state.items if 'axe' in x][0]
-            entries.append(('AXE_HIDE', self.i18n.t('modal.search_sofa'), state.items.get(axe_k,{}).get('description','')))
-        self.spots = []; min_dist = 999
+            entries.append(('AXE_HIDE', self.i18n.t('modal.search_sofa'), state.items.get(axe_k,dict()).get('description','')))
+        self.spots = list(); min_dist = 999
         for idx, (key, lbl, desc) in enumerate(entries):
             px, py = spot_pos(key, idx, self.scene_r); hit = pygame.Rect(px - 28, py - 28, 56, 56)
             self.spots.append((key, lbl, hit)); d = math.hypot(mpos[0] - px, mpos[1] - py); min_dist = min(min_dist, d)

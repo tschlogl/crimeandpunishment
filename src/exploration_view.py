@@ -43,8 +43,8 @@ class ExplorationView:
         yt = py + 68
         for line in wrap_text(self.txt[:self.chars], self.res.f_text, pw-56)[:12]:
             surf.blit(self.res.f_text.render(line, True, C_TEXT), (px+28, yt)); yt += 25
-        npcs = state.npcs_here(); items = state.locs[state.location].get('items_present', [])
-        ic = len(items) + (1 if 'Garret' in state.location and 'axe' not in ' '.join(state.inventory) else 0)
+        npcs = state.npcs_here(); items = state.available_items()
+        ic = len(items) + (1 if 'Garret' in state.location and 'axe' not in ' '.join(state.inventory).lower() and 'axe' not in ' '.join(state.collected_items) else 0)
         t_act = ('SLEEP', self.i18n.t('exp.sleep'), 0) if state.turn_idx == 3 else ('WAIT', self.i18n.t('exp.wait'), 0)
         acts = [('TALK', self.i18n.t('exp.talk'), len(npcs)), ('ITEMS', self.i18n.t('exp.search'), ic), ('MOVE', self.i18n.t('exp.map'), 0), t_act]
         self.buttons = list(); yb = py + ph - 216
