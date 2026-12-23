@@ -46,9 +46,9 @@ class MenuView:
         pt = (self.i18n.lang == 'pt'); bx, bw, bh, yb = cx + 44, cw - 88, 46, top + 114
         load_base = 'CARREGAR JOGO' if pt else 'LOAD GAME'
         load_lbl = (load_base + save_summary(pt)) if can_continue else (f'{load_base} (Vazio)' if pt else f'{load_base} (Empty)')
-        self.btn_cont = Button((bx, yb, bw, bh), load_lbl, self.res.f_ui_sm if can_continue else self.res.f_ui, fg=C_GOLD if can_continue else C_MUTED, align='center')
-        self.btn_start = Button((bx, yb + 58, bw, bh), self.i18n.t('menu.start'), self.res.f_ui, fg=C_TEXT if can_continue else C_GOLD, align='center')
+        self.btn_start = Button((bx, yb, bw, bh), self.i18n.t('menu.start'), self.res.f_ui, fg=C_GOLD, align='center')
+        self.btn_cont = Button((bx, yb + 58, bw, bh), load_lbl, self.res.f_ui_sm if can_continue else self.res.f_ui, fg=C_TEXT if can_continue else C_MUTED, align='center')
         self.btn_books = Button((bx, yb + 116, bw, bh), self.i18n.t('menu.books'), self.res.f_ui, fg=C_GOLD, align='center')
         self.btn_opt = Button((bx, yb + 174, bw, bh), self.i18n.t('menu.options'), self.res.f_ui, align='center')
         self.btn_quit = Button((bx, yb + 232, bw, bh), self.i18n.t('menu.quit'), self.res.f_ui, fg=C_SUSP, align='center')
-        for btn in (self.btn_cont, self.btn_start, self.btn_books, self.btn_opt, self.btn_quit): btn.draw(surf, mpos)
+        for btn in (self.btn_start, self.btn_cont, self.btn_books, self.btn_opt, self.btn_quit): btn.draw(surf, mpos)
