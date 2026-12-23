@@ -1,6 +1,7 @@
 ﻿import json, sys, pygame
 from pathlib import Path
-from game_state import CHARS_DIR, match_asset
+from game_state import CHARS_DIR, match_asset, GameState
+from rpg_checks import check_chance
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text
 
 BASE = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
@@ -25,10 +26,13 @@ class DialogueView:
     def start(self, npc, greeting):
         self.npc, self.emotion, self.history, self.last_line, self.input_txt = npc, 'neutro', [{'role':'assistant','content':greeting}], greeting, ''
         self.waiting = self.ended = False; self.enter_ts = pygame.time.get_ticks(); self.scroll = 0; self.turns_used, self.max_turns = 0, 4; self.dyn_opts, self.dyn_tones = list(), list()
-    def get_opts(self):
+    def get_opts(self, day=1):
         if len(self.dyn_opts) >= 2: return self.dyn_opts[:3], self.dyn_tones[:3]
         for k, v in self.prompts.items():
-            if k in (self.npc or ''): return v.get(self.i18n.lang, list()), v.get('tones', list())
+            if k in (self.npc or ''):
+                if k == 'Sonya' and day <= 2 and 'early_en' in v:
+                    return v.get('early_' + self.i18n.lang, list()), v.get('early_tones', list())
+                return v.get(self.i18n.lang, list()), v.get('tones', list())
         d = self.prompts.get('default', dict()); return d.get(self.i18n.lang, list()), d.get('tones', list())
     def draw(self, surf, mpos):
         folder = match_asset(CHARS_DIR, self.npc or '', 'razumikhin'); spr = None
@@ -43,7 +47,7 @@ class DialogueView:
         emo_lbl = self.i18n.t(f'emo.{self.emotion}') if f'emo.{self.emotion}' in self.i18n.strings else self.emotion.upper()
         draw_pill(surf, self.res.f_ui_sm, emo_lbl, tx + 16 + ns.get_width(), ty + 5, PILL_COLS.get(emo_lbl, (218, 190, 115)))
         pt = (self.i18n.lang == 'pt')
-        tlbl = self.res.f_ui_sm.render(f"{'Rodada' if pt else 'Beat'}: {self.turns_used}/{self.max_turns}  |  {'+1 turno a cada 2 falas' if pt else '+1 time turn every 2 replies'}", True, C_MUTED)
+        tlbl = self.res.f_ui_sm.render(f"{'Rodada' if pt else 'Beat'}: {self.turns_used}/{self.max_turns}", True, C_MUTED)
         surf.blit(tlbl, (tx + tw - tlbl.get_width(), ty + 8))
         all_lines = list()
         for msg in self.history:
@@ -64,12 +68,16 @@ class DialogueView:
             surf.blit(self.res.f_sub.render(el, True, (255,235,175) if hov else C_GOLD), (cx + 16, H - 115))
             self.prompt_btns.append(('NPC_LEFT', 'EXIT', r_end)); return
         if not self.waiting and getattr(self, 'show_hints', True):
-            opts, tones = self.get_opts(); yo = H - 196
+            opts, tones = self.get_opts(state.day if state else 1); yo = H - 196
             for i, txt in enumerate(opts[:3]):
                 r = pygame.Rect(cx, yo, cw, 28); hov = r.collidepoint(mpos); ox = cx + (8 if hov else 0)
                 s_opt = self.res.f_sub.render(f'{i+1}. {txt}', True, (255,235,175) if hov else C_GOLD); surf.blit(s_opt, (ox, yo + 3))
                 tn = tones[i] if i < len(tones) else 'NEUTRAL'
-                if getattr(self, 'show_tags', True): draw_pill(surf, self.res.f_ui_sm, tn, ox + s_opt.get_width() + 12, yo + 1, PILL_COLS.get(tn, C_GOLD))
+                if getattr(self, 'show_tags', True):
+                    tk, tv = GameState.tone_info(None, tn)
+                    tname = self.i18n.t(f'prof.{tk}').split('&')[0].strip().title()
+                    pct = check_chance(state, self.npc, tn) if state else 60
+                    draw_pill(surf, self.res.f_ui_sm, f'{tn} (+{tv}% {tname} | {pct}%)', ox + s_opt.get_width() + 12, yo + 1, PILL_COLS.get(tn, C_GOLD))
                 self.prompt_btns.append((txt, tn, r)); yo += 31
             r4 = pygame.Rect(cx, yo, cw, 28); hov4 = r4.collidepoint(mpos); ox4 = cx + (8 if hov4 else 0)
             surf.blit(self.res.f_sub.render(f"4. {'Encerrar conversa' if pt else 'End conversation'}", True, (245,145,135) if hov4 else C_SUSP), (ox4, yo + 3))
@@ -78,5 +86,9 @@ class DialogueView:
         pygame.draw.rect(surf, C_GOLD if not self.waiting else C_MUTED, (ix,iy,iw,ih), 1, border_radius=8)
         cur = '|' if (not self.waiting and (pygame.time.get_ticks()//500)%2==0) else ''
         txt = (self.input_txt + cur) if self.input_txt else (cur + ' ' + self.i18n.t('chat.placeholder') if not self.waiting else self.i18n.t('chat.thinking'))
-        surf.blit(self.res.f_sub.render(txt[-95:], True, C_TEXT if self.input_txt else C_MUTED), (ix+14, iy+7))
+        surf.blit(self.res.f_sub.render(txt[-72:], True, C_TEXT if self.input_txt else C_MUTED), (ix+14, iy+7))
+        if getattr(self, 'show_tags', True) and not self.waiting:
+            albl = 'AUTORAL: +15% Psique | 1.5x Impacto' if pt else 'AUTHORIAL: +15% Psyche | 1.5x Impact'
+            aw = self.res.f_ui_sm.size(albl)[0] + 18
+            draw_pill(surf, self.res.f_ui_sm, albl, ix + iw - aw - 8, iy + 6, C_GOLD)
         self.btn_send = Button((ix+iw+12, iy, 108, ih), self.i18n.t('btn.send'), self.res.f_ui, fg=C_GOLD, align='center'); self.btn_send.draw(surf, mpos)

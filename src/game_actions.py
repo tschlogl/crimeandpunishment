@@ -1,4 +1,4 @@
-﻿import os, pygame
+import os, pygame
 from lm_studio import query_npc_async
 from manuscript import archive_book
 
@@ -33,33 +33,47 @@ def refresh_env(g, reset=True):
 
 def send_ai(g, txt, typed=False):
     if g.v_dia.waiting or g.v_dia.ended or not txt.strip(): return
+    tr = g.state.traits
+    if tr.get('rationalism', 0) >= 80 and g.v_dia.max_turns < 8: g.v_dia.max_turns += 1
     g.v_dia.turns_used += 1
+    if getattr(g.state, 'tea_bonus', False): g.state.tea_bonus = False; g.v_dia.max_turns += 1
     if typed and g.v_dia.max_turns < 7: g.v_dia.max_turns += 1
-    time_shifted = (g.v_dia.turns_used % 2 == 0)
-    if time_shifted:
-        g.state.next_turn()
-        g.state.add_log(f'Conversation continued into {g.state.turns[g.state.turn_idx]}.')
     g.v_dia.history.append({'role': 'user', 'content': txt}); g.state.add_story('Rodion Raskolnikov', txt)
     g.v_dia.waiting = True; g.v_dia.last_line = g.i18n.t('chat.thinking')
-    sched_out = time_shifted and (g.v_dia.npc not in g.state.npcs_here())
-    final_beat = (g.v_dia.turns_used >= g.v_dia.max_turns) or sched_out
-    t_info = f"{g.v_dia.turns_used}/{g.v_dia.max_turns}" + (" (FINAL TURN: time passed and you must leave now)" if final_beat else "")
-    def _cb(emo, resp, ds, dr, st, opts, tones, leave):
+    final_beat = (g.v_dia.turns_used >= g.v_dia.max_turns)
+    t_info = f"{g.v_dia.turns_used}/{g.v_dia.max_turns}" + (" (FINAL TURN: wrap up the conversation now)" if final_beat else "")
+    def _cb(emo, resp, ds, dr, p_tone, st, opts, tones, leave):
+        npc = g.v_dia.npc; is_law = any(k in npc for k in ('Porfiry', 'Ilya'))
+        if typed:
+            g.state.record_tone(p_tone); g.state.record_tone(p_tone)
+            ds = int(round(ds * 1.5)) if ds != 0 else 0
+            dr = int(round(dr * 1.5)) if dr != 0 else 0
+        if ds > 0:
+            if tr.get('pride', 0) >= 80: ds = (ds + 2) if is_law else 0
+            if tr.get('rationalism', 0) >= 80 and is_law: ds = max(1, ds // 2)
+            if tr.get('paranoia', 0) >= 80: ds = max(0, ds - 3)
+            if g.state.redemption >= 70: ds = max(0, ds - 3)
+        if tr.get('guilt', 0) >= 80: dr += 4
+        dfam = (15 if tr.get('empathy', 0) >= 80 else 8) + (4 if typed else 0)
         g.v_dia.emotion, g.v_dia.last_line = emo, resp
-        g.v_dia.history.append({'role': 'assistant', 'content': resp}); g.state.add_story(g.v_dia.npc, resp)
-        g.state.update_relation(g.v_dia.npc, 8, max(0, ds), emo)
+        g.v_dia.history.append({'role': 'assistant', 'content': resp}); g.state.add_story(npc, resp)
+        g.state.update_relation(npc, dfam, max(0, ds), emo)
         if opts: g.v_dia.dyn_opts, g.v_dia.dyn_tones = opts, tones
-        g.v_dia.scroll = 0
+        g.v_dia.scroll = 0; prev_red = g.state.redemption
         g.state.suspicion = max(0, min(100, g.state.suspicion + ds))
         g.state.redemption = max(0, min(100, g.state.redemption + dr))
-        if time_shifted: g.notify(f"{g.state.date_str()}")
+        if prev_red < 100 and g.state.redemption >= 100:
+            g.state.suspicion = max(0, g.state.suspicion - 15)
+            g.notify(g.i18n.t('msg.redemption_max'))
         if st and st != 'manter': g.state.stage = st; g.notify(f'Milestone: {st}')
         if ds > 0: g.notify(f'Suspicion +{ds}%')
         elif dr > 0: g.notify(f'Redemption +{dr}%')
         g.v_dia.waiting = False
-        if final_beat or leave or g.state.relations.get(g.v_dia.npc, {}).get('susp', 0) >= 85:
-            g.v_dia.ended = True; g.state.departed_npcs.add(g.v_dia.npc)
-            g.state.add_log(f'{g.v_dia.npc} ended the conversation and left.')
+        ally_hold = (tr.get('empathy', 0) >= 80 and g.state.relations.get(npc, {}).get('fam', 0) >= 50)
+        if final_beat or (leave and not ally_hold) or (not ally_hold and g.state.relations.get(npc, {}).get('susp', 0) >= 85):
+            g.v_dia.ended = True; g.state.departed_npcs.add(npc)
+            if tr.get('paranoia', 0) >= 80 and g.v_dia.turns_used >= 4: g.state.next_turn()
+            g.state.add_log(f'{npc} ended the conversation and left.')
         if g.state.stage == 'public_confession' or g.state.suspicion >= 100: trigger_ending(g)
     query_npc_async(g.state, g.v_dia.npc, list(g.v_dia.history), t_info, _cb)
 

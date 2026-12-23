@@ -1,11 +1,11 @@
-﻿# Passagem de Bastão - Estado Atual & Próximo Passo (Patch 024)
+# Passagem de Bastão - Estado Atual & Próximo Passo (Patch 025)
 
-## Estado Atual (Patch 023 Concluído, Comitado e Sincronizado no GitHub)
-* **Menu Principal & Efeitos:** Degradê lateral cinematográfico sem caixa preta, `NOVO JOGO` no topo, `CARREGAR JOGO` com auto-save, chuva fina, brilho de lampião e reflexos suaves na água (`src/water_fx.py`).
-* **Introdução & Cronologia:** Escolha na porta entre abrir para Razumikhin ou manter trancada (`src/intro_view.py`); Pulchéria e Dúnia chegam em `Pulcheria's Lodging` a partir do Dia 2; janela dramática de 7 dias (`Aguardar próximo período` vs `Dormir até amanhã`).
-* **Mecânicas Refinadas:** Itens únicos (`collected_items` + `used_items` contra duplicação e farm infinito), lupa Point & Click (`src/search_view.py`), viagem direta por distância no mapa (`src/map_view.py`) e suporte limpo a acentos ABNT2 (`pygame.TEXTINPUT`).
+## Estado Atual (Patch 024 Concluído, Comitado e Sincronizado no GitHub)
+* **Arquitetura Modular (`src/` com 31 arquivos, todos <= 120 linhas):** Máximo atual de 94 linhas (`dialogue_view.py`), compilado limpo com `py_compile`.
+* **Diálogos, Sônia & Estabilidade de Cena:** Opções sugeridas estritamente na voz de Raskólnikov; NPCs presentes na sala permanecem estáveis durante conversas; Sônia segue a cronologia canônica (Dias 1–2, 3–4, 5–7).
+* **RPG Psicológico, Testes de Perícia & Rublos:** Testes de perícia ativos nos diálogos (`src/rpg_checks.py`), bônus para falas autorais (`+15% Psique | 1.5x Impacto`), bônus mecânicos nos 5 espectros em `>= 80%` documentados no Dossiê, Redenção `100%` liberando Confissão Voluntária, carteira de `15 Rublos` na mochila (`Dar Esmola` e `Chá & Remédio`) e eventos automáticos dos Dias 2 a 7 (`src/day_events.py`).
 
-## Próximos Passos Sugeridos para a Nova Conversa (Patch 024)
-1. **Expression Sheets Secundários (`katerina`, `svidrigailov`, `ilya`, `volkov`):** Expandir sprites expressivos para os personagens secundários.
-2. **Eventos Narrativos Específicos por Dia (Dias 2 a 7):** Disparar eventos dramáticos automáticos ao amanhecer de cada dia (ex.: intimação da delegacia no Dia 3, encontro decisivo com Sônia no Dia 4, ultimato de Porfíri no Dia 6).
-3. **Empacotamento Final (`build.bat`):** Gerar e testar o executável standalone `dist\CrimeAndPunishment\CrimeAndPunishment.exe`.
+## Próximos Passos Sugeridos para a Nova Conversa (Patch 025)
+1. **Empacotamento Final (`build.bat`):** Gerar e testar o executável standalone `dist\CrimeAndPunishment\CrimeAndPunishment.exe` com PyInstaller, garantindo inclusão de `assets/`, `data/` e `i18n/`.
+2. **Expression Sheets Secundários (`katerina`, `svidrigailov`, `ilya`, `volkov`):** Expandir sprites expressivos 2x2 para os personagens secundários caso deseje enriquecer ainda mais os diálogos.
+3. **Playtest Completo & Polimento Final:** Rodar uma partida completa até o desfecho (Confissão Pública e Captura) no `.exe` final e validar exportação HTML do conto.

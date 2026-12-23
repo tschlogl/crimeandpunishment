@@ -13,7 +13,7 @@ def match_asset(table, key, default):
 class GameState:
     def __init__(self, lang='en'):
         self.lang, self.turns, self.turn_idx, self.day = lang, ['Morning','Afternoon','Evening','Night'], 0, 1
-        self.suspicion, self.redemption, self.stage, self.razumikhin_visited = 15, 10, 'initial_turmoil', False
+        self.suspicion, self.redemption, self.stage, self.razumikhin_visited, self.rubles, self.tea_bonus = 15, 10, 'initial_turmoil', False, 15, False
         self.traits = {'pride': 40, 'rationalism': 50, 'empathy': 20, 'guilt': 30, 'paranoia': 35}
         self.met_npcs = ['Dmitri Razumikhin', 'Pulcheria Raskolnikova', 'Avdotya (Dunya) Raskolnikova']
         self.relations = {'Dmitri Razumikhin': {'fam': 65, 'susp': 5, 'emo': 'preocupado'}, 'Pulcheria Raskolnikova': {'fam': 85, 'susp': 0, 'emo': 'neutro'}, 'Avdotya (Dunya) Raskolnikova': {'fam': 85, 'susp': 0, 'emo': 'neutro'}}
@@ -43,6 +43,8 @@ class GameState:
         r = self.relations.setdefault(npc, {'fam': 15, 'susp': 0, 'emo': 'neutro'})
         r['fam'] = max(0, min(100, r['fam'] + dfam)); r['susp'] = max(0, min(100, r['susp'] + dsusp))
         if emo: r['emo'] = emo
+    def can_confess(self):
+        return self.traits.get('pride', 0) <= 85 and (self.redemption >= 100 or (self.redemption >= 75 and self.traits.get('guilt', 0) >= 80))
     def load_lang(self, lang):
         self.lang = lang; sfx = '_pt' if lang == 'pt' else ''
         self.chars = json.loads((DATA / f'characters{sfx}.json').read_text(encoding='utf-8'))
@@ -67,9 +69,11 @@ class GameState:
     def npcs_here(self):
         t = self.turns[self.turn_idx]
         return [n for n, d in self.chars.items() if n != 'Rodion Raskolnikov' and n not in self.departed_npcs and self.day >= d.get('min_day', 1) and d.get('schedule',dict()).get(t) == self.location]
-    def record_tone(self, tone):
+    def tone_info(self, tone):
         m = {'HOSTILE':('pride',10),'DEFIANT':('pride',10),'PARANOID':('paranoia',12),'ANXIOUS':('paranoia',10),'GUILTY':('guilt',12),'PLEADING':('guilt',9),'EMPATHIC':('empathy',12),'CONCERNED':('empathy',8),'RATIONAL':('rationalism',10),'PHILOSOPHICAL':('rationalism',10)}
-        k, v = m.get(tone, ('rationalism', 4)); self.traits[k] = min(100, self.traits[k] + v)
+        return m.get(tone, ('rationalism', 4))
+    def record_tone(self, tone):
+        k, v = self.tone_info(tone); self.traits[k] = min(100, self.traits[k] + v)
     def use_item(self, name):
         eff = self.items.get(name,dict()).get('use_effect_player',''); desc = self.items.get(name,dict()).get('description','')
         log_event('ITEM_USE', item=name, effect=eff)

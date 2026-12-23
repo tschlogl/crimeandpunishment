@@ -55,6 +55,17 @@ def handle_modal_event(g, ev):
             if b.clicked(ev): gr = g.state.chars.get(k,dict()).get('greeting','...'); g.v_dia.start(k, gr); g.state.add_log(f'Spoke with {k}.'); g.state.add_story(k, gr); g.mode = 'DIA'
         if g.v_mod.btn_back and g.v_mod.btn_back.clicked(ev): g.mode = 'EXP'
     elif g.mode == 'INV':
+        if g.v_inv.btn_alms and g.v_inv.btn_alms.clicked(ev):
+            if getattr(g.state, 'rubles', 0) >= 5:
+                g.state.rubles -= 5; g.state.redemption = min(100, g.state.redemption + 12); g.state.traits['empathy'] = min(100, g.state.traits.get('empathy', 0) + 10)
+                if g.v_inv.npc_mode and g.v_dia.npc: g.state.update_relation(g.v_dia.npc, 15, -3)
+                g.notify('Esmola entregue: +12% Redencao, +10% Empatia (-5 Rublos)' if g.state.lang=='pt' else 'Alms given: +12% Redemption, +10% Empathy (-5 Rubles)')
+            return
+        if g.v_inv.btn_tea and g.v_inv.btn_tea.clicked(ev):
+            if getattr(g.state, 'rubles', 0) >= 2:
+                g.state.rubles -= 2; g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - 8); g.state.suspicion = max(0, g.state.suspicion - 4); g.state.tea_bonus = True
+                g.notify('Cha quente alivia a febre: -8% Paranoia, +1 turno no dialogo (-2 Rublos)' if g.state.lang=='pt' else 'Hot tea eases fever: -8% Paranoia, +1 dialogue beat (-2 Rubles)')
+            return
         if g.v_inv.btn_close and g.v_inv.btn_close.clicked(ev): g.mode = 'DIA' if g.v_inv.npc_mode else 'EXP'
         for k, r in g.v_inv.slots:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_inv.selected = k

@@ -25,3 +25,10 @@
     else:
         verdict = 'Destino Alternativo em Sao Petersburgo' if pt else 'Alternate Fate in St. Petersburg'
     return score, verdict, hits
+
+def sonya_arc_rule(state):
+    if state.day <= 2:
+        return "SONYA TIMELINE (Days 1-2): You barely know Raskolnikov—only as a poor student who pitied the Marmeladov family. Be shy, speak only of Katerina Ivanovna, the children, and hardship. You DO NOT know about any murder, DO NOT mention Lazarus, and DO NOT ask him to confess."
+    if state.day <= 4:
+        return "SONYA TIMELINE (Days 3-4): You are grateful for his kindness to your family and sense his deep inner torment. You may speak of faith or Lazarus ONLY if he brings it up, but you STILL DO NOT know he committed murder unless he explicitly confesses to you right now."
+    return "SONYA TIMELINE (Days 5-7): Raskolnikov's torment has reached a crisis. If he reveals his crime or seeks salvation, urge him gently toward repentance, taking up his cross, and public confession."

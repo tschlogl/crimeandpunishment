@@ -31,6 +31,21 @@
       "PLEADING",
       "FATALISTIC",
       "EMPATHIC"
+    ],
+    "early_en": [
+      "How are Katerina Ivanovna and the children managing today?",
+      "Forgive me for intruding in your room, Sonya Semyonovna.",
+      "Why do you bear such a heavy burden alone for your family?"
+    ],
+    "early_pt": [
+      "Como estão Katerina Ivanovna e as crianças hoje?",
+      "Perdoe-me por incomodá-la em seu quarto, Sônia Semiónovna.",
+      "Por que carrega sozinha um fardo tão pesado pela sua família?"
+    ],
+    "early_tones": [
+      "CONCERNED",
+      "POLITE",
+      "EMPATHIC"
     ]
   },
   "Porfiry": {
