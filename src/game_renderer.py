@@ -46,7 +46,9 @@ def render_frame(g, mpos):
             fs = pygame.Surface((W, H)); fs.fill((0, 0, 0)); fs.set_alpha(int(255 * (1 - abs(dt - 200) / 200.0))); sc.blit(fs, (0, 0))
         else: g.fade_ts = 0
     if g.toast and pygame.time.get_ticks() < g.toast_until:
-        ln = wrap_text(g.toast, g.res.f_sub, 680); nh = 24 + len(ln) * 22; draw_panel(sc, (20, H - nh - 20, 720, nh), (20, 18, 16, 245))
-        pygame.draw.rect(sc, C_GOLD, (20, H - nh - 20, 720, nh), 1, border_radius=6); yn = H - nh - 10
-        for l in ln: sc.blit(g.res.f_sub.render(l, True, C_GOLD), (36, yn)); yn += 22
+        tw = 590; tx = W - tw - 24; ln = wrap_text(g.toast, g.res.f_sub, tw - 32); nh = 24 + len(ln) * 22
+        ty = 76 if g.mode == 'DIA' else (H - nh - 24)
+        draw_panel(sc, (tx, ty, tw, nh), (20, 18, 16, 245))
+        pygame.draw.rect(sc, C_GOLD, (tx, ty, tw, nh), 1, border_radius=6); yn = ty + 10
+        for l in ln: sc.blit(g.res.f_sub.render(l, True, C_GOLD), (tx + 16, yn)); yn += 22
     ox, oy, fw, fh = fit_rect(g.win_surf); g.win_surf.fill((0, 0, 0)); g.win_surf.blit(pygame.transform.smoothscale(sc, (fw, fh)), (ox, oy)); pygame.display.flip()
