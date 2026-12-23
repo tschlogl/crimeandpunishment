@@ -24,13 +24,17 @@ def handle_event(g, ev, mpos):
                 if act == 'WAIT':
                     g.res.play_sfx('sfx_relogio'); g.state.next_turn()
                     g.state.add_log(f'Waited until {g.state.turns[g.state.turn_idx]}.'); refresh_env(g, True)
+                elif act == 'SLEEP':
+                    g.res.play_sfx('sfx_relogio'); g.state.sleep_next_day()
+                    msg = g.i18n.t('msg.day2_arrival') if g.state.day == 2 else g.i18n.t('msg.day_adv', day=g.state.day)
+                    g.state.add_log(msg); g.notify(msg); refresh_env(g, True)
                 elif act == 'INV': g.v_inv.open(g.state.inventory, False); g.mode = 'INV'
                 else: g.mode = act
     elif g.mode == 'DIA':
         if ev.type == pygame.MOUSEWHEEL: g.v_dia.scroll += ev.y
         elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and any(r.collidepoint(ev.pos) for _, _, r in g.v_dia.prompt_btns):
             t, tn, _ = [x for x in g.v_dia.prompt_btns if x[2].collidepoint(ev.pos)][0]
-            if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'
+            if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'; refresh_env(g, False)
             else: g.state.record_tone(tn); send_ai(g, t, False)
         elif g.v_dia.btn_send and g.v_dia.btn_send.clicked(ev) and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t, True)
         elif ev.type == pygame.KEYDOWN and not g.v_dia.waiting:
@@ -38,7 +42,7 @@ def handle_event(g, ev, mpos):
             elif ev.key == pygame.K_BACKSPACE: g.v_dia.input_txt = g.v_dia.input_txt[:-1]
             elif not g.v_dia.input_txt and ev.unicode in ('1','2','3','4') and int(ev.unicode) <= len(g.v_dia.prompt_btns):
                 t, tn, _ = g.v_dia.prompt_btns[int(ev.unicode)-1]
-                if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'
+                if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'; refresh_env(g, False)
                 else: g.state.record_tone(tn); send_ai(g, t, False)
             elif ev.unicode and len(g.v_dia.input_txt) < 220: g.v_dia.input_txt += ev.unicode
     else:

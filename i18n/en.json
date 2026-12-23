@@ -122,8 +122,11 @@
     "exp.talk": "Speak with someone",
     "exp.search": "Search surroundings",
     "exp.map": "City Map",
-    "exp.wait": "Let time pass",
+    "exp.wait": "Wait until next period",
     "emo.raiva": "ANGRY",
     "emo.aliviado": "RELIEVED",
-    "emo.corpo": "CALM"
+    "emo.corpo": "CALM",
+    "exp.sleep": "Sleep until morning",
+    "msg.day_adv": "Dawn of Day {day}/7: Porfiry tightens the net (+8% Suspicion).",
+    "msg.day2_arrival": "Dawn of Day 2/7: Pulcheria and Dunya have arrived at their lodging!"
 }

@@ -18,8 +18,8 @@ class ExplorationView:
         draw_panel(surf, (0, 0, W, 60), (14, 12, 11, 238)); pygame.draw.line(surf, (125, 102, 44), (0, 60), (W, 60), 1)
         t = state.turns[state.turn_idx]; ico, icol, hr, pt_t, en_t, tmp = ATM.get(t, ('sun',C_GOLD,'08:30','MANHA','MORNING','+28°C'))
         draw_hud_icon(surf, ico, 22, 21, icol); pt = (state.lang == 'pt')
-        dt_lbl = f"{6 + state.day} Julho, 1866" if pt else f"July {6 + state.day}, 1866"
-        surf.blit(self.res.f_ui_sm.render(f'{dt_lbl} - {hr}', True, C_TEXT), (38, 11))
+        dt_lbl = f"Dia {state.day}/7 - {hr}" if pt else f"Day {state.day}/7 - {hr}"
+        surf.blit(self.res.f_ui_sm.render(dt_lbl, True, C_TEXT), (38, 11))
         surf.blit(self.res.f_ui_sm.render(f'{pt_t if pt else en_t} | {tmp}', True, icol), (38, 33))
         pygame.draw.line(surf, (60, 52, 42), (242, 12), (242, 48), 1); surf.blit(self.res.f_title.render(state.location, True, C_GOLD), (256, 15))
         for lbl, val, col, bx, ik in [(self.i18n.t('hud.suspicion'), state.suspicion, C_SUSP, 535, 'eye'), (self.i18n.t('hud.redemption'), state.redemption, C_REDEMP, 695, 'cross')]:
@@ -45,7 +45,8 @@ class ExplorationView:
             surf.blit(self.res.f_text.render(line, True, C_TEXT), (px+28, yt)); yt += 25
         npcs = state.npcs_here(); items = state.locs[state.location].get('items_present', [])
         ic = len(items) + (1 if 'Garret' in state.location and 'axe' not in ' '.join(state.inventory) else 0)
-        acts = [('TALK', self.i18n.t('exp.talk'), len(npcs)), ('ITEMS', self.i18n.t('exp.search'), ic), ('MOVE', self.i18n.t('exp.map'), 0), ('WAIT', self.i18n.t('exp.wait'), 0)]
+        t_act = ('SLEEP', self.i18n.t('exp.sleep'), 0) if state.turn_idx == 3 else ('WAIT', self.i18n.t('exp.wait'), 0)
+        acts = [('TALK', self.i18n.t('exp.talk'), len(npcs)), ('ITEMS', self.i18n.t('exp.search'), ic), ('MOVE', self.i18n.t('exp.map'), 0), t_act]
         self.buttons = list(); yb = py + ph - 216
         for act, lbl, cnt in acts:
             b = Button((px+28, yb, pw-56, 42), lbl, self.res.f_ui); b.draw(surf, mpos)

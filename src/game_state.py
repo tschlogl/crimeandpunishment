@@ -47,12 +47,16 @@ class GameState:
         self.locs = json.loads((DATA / f'locations{sfx}.json').read_text(encoding='utf-8'))
         self.items = json.loads((DATA / f'items{sfx}.json').read_text(encoding='utf-8'))
     def next_turn(self):
-        if self.turn_idx == 3: self.day += 1
-        self.turn_idx = (self.turn_idx + 1) % 4; self.departed_npcs.clear()
+        if self.turn_idx < 3: self.turn_idx += 1; self.departed_npcs.clear()
         log_event('TURN_NEXT', day=self.day, turn=self.turns[self.turn_idx])
+    def sleep_next_day(self):
+        self.day += 1; self.turn_idx = 0; self.departed_npcs.clear()
+        self.suspicion = min(100, self.suspicion + 8)
+        if self.day > 7 and self.stage != 'public_confession': self.suspicion = 100
+        log_event('SLEEP_DAY', day=self.day, suspicion=self.suspicion)
     def npcs_here(self):
         t = self.turns[self.turn_idx]
-        return [n for n, d in self.chars.items() if n != 'Rodion Raskolnikov' and n not in self.departed_npcs and d.get('schedule',{}).get(t) == self.location]
+        return [n for n, d in self.chars.items() if n != 'Rodion Raskolnikov' and n not in self.departed_npcs and self.day >= d.get('min_day', 1) and d.get('schedule',{}).get(t) == self.location]
     def record_tone(self, tone):
         m = {'HOSTILE':('pride',10),'DEFIANT':('pride',10),'PARANOID':('paranoia',12),'ANXIOUS':('paranoia',10),'GUILTY':('guilt',12),'PLEADING':('guilt',9),'EMPATHIC':('empathy',12),'CONCERNED':('empathy',8),'RATIONAL':('rationalism',10),'PHILOSOPHICAL':('rationalism',10)}
         k, v = m.get(tone, ('rationalism', 4)); self.traits[k] = min(100, self.traits[k] + v)

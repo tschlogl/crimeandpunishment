@@ -122,8 +122,11 @@
     "exp.talk": "Conversar",
     "exp.search": "Vasculhar o local",
     "exp.map": "Mapa da Cidade",
-    "exp.wait": "Passar o tempo",
+    "exp.wait": "Aguardar proximo periodo",
     "emo.raiva": "IRRITADO",
     "emo.aliviado": "ALIVIADO",
-    "emo.corpo": "CALMO"
+    "emo.corpo": "CALMO",
+    "exp.sleep": "Dormir ate amanha",
+    "msg.day_adv": "Amanhecer do Dia {day}/7: O cerco de Porfiri aperta (+8% Suspeita).",
+    "msg.day2_arrival": "Amanhecer do Dia 2/7: Pulcheria e Dunia chegaram a pensao na cidade!"
 }
