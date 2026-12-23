@@ -1,6 +1,7 @@
 ﻿import json, math, random, pygame
 from pathlib import Path
 from ui_widgets import C_BG, C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, draw_panel
+from water_fx import CanalWaterFX
 
 SAVE_P = Path(__file__).resolve().parent.parent / 'saves' / 'slot1.json'
 
@@ -14,7 +15,7 @@ def save_summary(pt):
 
 class MenuView:
     def __init__(self, res, i18n):
-        self.res, self.i18n = res, i18n
+        self.res, self.i18n, self.water_fx = res, i18n, None
         self.btn_cont = self.btn_start = self.btn_books = self.btn_opt = self.btn_quit = None
         self.drops = [[random.randint(0, 1280), random.randint(0, 720), random.randint(10, 18), random.uniform(6.0, 10.5)] for _ in range(95)]
     def draw_fx(self, surf, t):
@@ -34,7 +35,11 @@ class MenuView:
     def draw(self, surf, mpos, can_continue=False):
         w, h = surf.get_size(); t_sec = pygame.time.get_ticks() / 1000.0
         bg = self.res.image('cenarios/bg_menu_principal.png', (w + 12, h + 8))
-        if bg: surf.blit(bg, (-6 + int(4 * math.sin(t_sec * 0.35)), -4))
+        ox = -6 + int(4 * math.sin(t_sec * 0.35))
+        if bg:
+            surf.blit(bg, (ox, -4))
+            if self.water_fx is None: self.water_fx = CanalWaterFX(bg)
+            self.water_fx.draw(surf, t_sec, ox)
         else: surf.fill(C_BG)
         self.draw_fx(surf, t_sec)
         cw, ch = 460, 468; cx = w - cw - 70; top = (h - ch) // 2; mid = cx + cw // 2
