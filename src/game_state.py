@@ -17,6 +17,7 @@ class GameState:
         self.traits = {'pride': 40, 'rationalism': 50, 'empathy': 20, 'guilt': 30, 'paranoia': 35}
         self.met_npcs = ['Dmitri Razumikhin', 'Pulcheria Raskolnikova', 'Avdotya (Dunya) Raskolnikova']
         self.relations = {'Dmitri Razumikhin': {'fam': 65, 'susp': 5, 'emo': 'preocupado'}, 'Pulcheria Raskolnikova': {'fam': 85, 'susp': 0, 'emo': 'neutro'}, 'Avdotya (Dunya) Raskolnikova': {'fam': 85, 'susp': 0, 'emo': 'neutro'}}
+        self.departed_npcs = set()
         self.journal = ['July 7, 1866 - Morning: Awoke feverish in the garret under the roof.']
         self.chronicle = [{'day': 1, 'turn': 'Morning', 'who': 'NARRATOR', 'txt': 'Awoke feverish in the garret under the roof.'}]
         self.load_lang(lang)
@@ -47,10 +48,11 @@ class GameState:
         self.items = json.loads((DATA / f'items{sfx}.json').read_text(encoding='utf-8'))
     def next_turn(self):
         if self.turn_idx == 3: self.day += 1
-        self.turn_idx = (self.turn_idx + 1) % 4; log_event('TURN_NEXT', day=self.day, turn=self.turns[self.turn_idx])
+        self.turn_idx = (self.turn_idx + 1) % 4; self.departed_npcs.clear()
+        log_event('TURN_NEXT', day=self.day, turn=self.turns[self.turn_idx])
     def npcs_here(self):
         t = self.turns[self.turn_idx]
-        return [n for n, d in self.chars.items() if n != 'Rodion Raskolnikov' and d.get('schedule',{}).get(t) == self.location]
+        return [n for n, d in self.chars.items() if n != 'Rodion Raskolnikov' and n not in self.departed_npcs and d.get('schedule',{}).get(t) == self.location]
     def record_tone(self, tone):
         m = {'HOSTILE':('pride',10),'DEFIANT':('pride',10),'PARANOID':('paranoia',12),'ANXIOUS':('paranoia',10),'GUILTY':('guilt',12),'PLEADING':('guilt',9),'EMPATHIC':('empathy',12),'CONCERNED':('empathy',8),'RATIONAL':('rationalism',10),'PHILOSOPHICAL':('rationalism',10)}
         k, v = m.get(tone, ('rationalism', 4)); self.traits[k] = min(100, self.traits[k] + v)

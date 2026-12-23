@@ -30,16 +30,16 @@ def handle_event(g, ev, mpos):
         if ev.type == pygame.MOUSEWHEEL: g.v_dia.scroll += ev.y
         elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and any(r.collidepoint(ev.pos) for _, _, r in g.v_dia.prompt_btns):
             t, tn, _ = [x for x in g.v_dia.prompt_btns if x[2].collidepoint(ev.pos)][0]
-            if t == 'EXIT_CHAT': g.mode = 'EXP'
-            else: g.state.record_tone(tn); send_ai(g, t)
-        elif g.v_dia.btn_send and g.v_dia.btn_send.clicked(ev) and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t)
+            if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'
+            else: g.state.record_tone(tn); send_ai(g, t, False)
+        elif g.v_dia.btn_send and g.v_dia.btn_send.clicked(ev) and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t, True)
         elif ev.type == pygame.KEYDOWN and not g.v_dia.waiting:
-            if ev.key == pygame.K_RETURN and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t)
+            if ev.key == pygame.K_RETURN and g.v_dia.input_txt.strip(): t = g.v_dia.input_txt.strip(); g.v_dia.input_txt = ''; send_ai(g, t, True)
             elif ev.key == pygame.K_BACKSPACE: g.v_dia.input_txt = g.v_dia.input_txt[:-1]
             elif not g.v_dia.input_txt and ev.unicode in ('1','2','3','4') and int(ev.unicode) <= len(g.v_dia.prompt_btns):
                 t, tn, _ = g.v_dia.prompt_btns[int(ev.unicode)-1]
-                if t == 'EXIT_CHAT': g.mode = 'EXP'
-                else: g.state.record_tone(tn); send_ai(g, t)
+                if t in ('EXIT_CHAT', 'NPC_LEFT'): g.mode = 'EXP'
+                else: g.state.record_tone(tn); send_ai(g, t, False)
             elif ev.unicode and len(g.v_dia.input_txt) < 220: g.v_dia.input_txt += ev.unicode
     else:
         handle_modal_event(g, ev)

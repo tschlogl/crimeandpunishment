@@ -26,4 +26,4 @@ class MenuView:
         self.btn_opt = Button((bx, yb + 116, bw, bh), self.i18n.t('menu.options'), self.res.f_ui, align='center')
         self.btn_quit = Button((bx, yb + 174, bw, bh), self.i18n.t('menu.quit'), self.res.f_ui, fg=C_SUSP, align='center')
         for btn in (self.btn_start, self.btn_books, self.btn_opt, self.btn_quit): btn.draw(surf, mpos)
-        ver = self.res.f_ui_sm.render('v0.21 | St. Petersburg, 1866', True, C_MUTED); surf.blit(ver, (w - ver.get_width() - 24, h - 28))
+        ver = self.res.f_ui_sm.render('v0.22 | St. Petersburg, 1866', True, C_MUTED); surf.blit(ver, (w - ver.get_width() - 24, h - 28))

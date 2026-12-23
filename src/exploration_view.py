@@ -2,7 +2,7 @@
 from game_state import SCENES, match_asset
 from ui_widgets import C_BG, C_GOLD, C_TEXT, C_MUTED, C_SUSP, C_REDEMP, Button, wrap_text, draw_panel, draw_hud_icon
 W, H = 1280, 720
-ATM = {'Morning':('sun',(240,200,90),'+27°C'),'Afternoon':('sun',(245,165,65),'+32°C'),'Evening':('rain',(145,185,225),'+24°C'),'Night':('moon',(180,195,230),'+19°C')}
+ATM = {'Morning':('sun',(240,200,90),'08:30','MANHA','MORNING','+27°C'),'Afternoon':('sun',(245,165,65),'14:15','TARDE','AFTERNOON','+32°C'),'Evening':('rain',(145,185,225),'19:40','ENTARDECER','EVENING','+24°C'),'Night':('moon',(180,195,230),'23:50','NOITE','NIGHT','+19°C')}
 class ExplorationView:
     def __init__(self, res, i18n):
         self.res, self.i18n, self.txt, self.chars, self.last_tick, self.char_tick, self.buttons = res, i18n, '', 0, 0, 0, list()
@@ -16,10 +16,11 @@ class ExplorationView:
         if bg: ox = int(6 * math.sin(pygame.time.get_ticks() / 3200.0)); surf.blit(bg, (-8 + ox, -5))
         else: surf.fill(C_BG)
         draw_panel(surf, (0, 0, W, 60), (14, 12, 11, 238)); pygame.draw.line(surf, (125, 102, 44), (0, 60), (W, 60), 1)
-        t = state.turns[state.turn_idx]; ico, icol, tmp = ATM.get(t, ('sun',C_GOLD,'+28°C')); draw_hud_icon(surf, ico, 22, 21, icol)
-        dt_txt = state.date_str().replace(chr(8226), '-') if hasattr(state,'date_str') else f'July 7, 1866 - {t}'
-        surf.blit(self.res.f_ui_sm.render(dt_txt, True, C_TEXT), (38, 11))
-        surf.blit(self.res.f_ui_sm.render(f'{t.upper()} - {tmp}', True, C_MUTED), (38, 33))
+        t = state.turns[state.turn_idx]; ico, icol, hr, pt_t, en_t, tmp = ATM.get(t, ('sun',C_GOLD,'08:30','MANHA','MORNING','+28°C'))
+        draw_hud_icon(surf, ico, 22, 21, icol); pt = (state.lang == 'pt')
+        dt_lbl = f"{6 + state.day} Julho, 1866" if pt else f"July {6 + state.day}, 1866"
+        surf.blit(self.res.f_ui_sm.render(f'{dt_lbl} - {hr}', True, C_TEXT), (38, 11))
+        surf.blit(self.res.f_ui_sm.render(f'{pt_t if pt else en_t} | {tmp}', True, icol), (38, 33))
         pygame.draw.line(surf, (60, 52, 42), (242, 12), (242, 48), 1); surf.blit(self.res.f_title.render(state.location, True, C_GOLD), (256, 15))
         for lbl, val, col, bx, ik in [(self.i18n.t('hud.suspicion'), state.suspicion, C_SUSP, 535, 'eye'), (self.i18n.t('hud.redemption'), state.redemption, C_REDEMP, 695, 'cross')]:
             draw_hud_icon(surf, ik, bx + 8, 18, col); surf.blit(self.res.f_ui_sm.render(f'{lbl}: {val}%', True, col), (bx + 22, 11))

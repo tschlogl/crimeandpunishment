@@ -2,6 +2,7 @@
 from save_system import has_save
 from game_actions import W, H, fit_rect, refresh_env
 from manuscript import epilogue_prose
+from canon_tracker import canon_report
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, C_RED, Button, wrap_text, draw_panel
 
 def render_frame(g, mpos):
@@ -15,7 +16,9 @@ def render_frame(g, mpos):
         draw_panel(sc, (170, 86, 940, 548), (20, 17, 15, 245)); pygame.draw.rect(sc, C_GOLD, (170, 86, 940, 548), 1, border_radius=10)
         hdr = g.res.f_ui_sm.render('FIM DA JORNADA  -  CONTO REGISTRADO' if pt else 'JOURNEY COMPLETE  -  TALE RECORDED', True, C_GOLD); sc.blit(hdr, hdr.get_rect(center=(W // 2, 120)))
         s = g.res.f_title.render(g.i18n.t('end.confession' if conf else 'end.captured'), True, C_RED if conf else C_SUSP); sc.blit(s, s.get_rect(center=(W // 2, 160)))
-        dom = max(g.state.traits, key=g.state.traits.get); ar = g.res.f_italic.render(g.i18n.t(f'prof.arch_{dom}'), True, C_GOLD); sc.blit(ar, ar.get_rect(center=(W // 2, 202)))
+        dom = max(g.state.traits, key=g.state.traits.get); c_sc, c_verd, _ = canon_report(g.state)
+        sub_end = f"{g.i18n.t('prof.arch_'+dom)}  |  {'Fidelidade ao Romance' if pt else 'Canon Alignment'}: {c_sc}% ({c_verd})"
+        ar = g.res.f_italic.render(sub_end, True, C_GOLD); sc.blit(ar, ar.get_rect(center=(W // 2, 202)))
         yt = 236
         for l in wrap_text(epilogue_prose('public_confession' if conf else 'captured', pt), g.res.f_italic, 820)[:4]:
             sl = g.res.f_italic.render(l, True, C_TEXT); sc.blit(sl, sl.get_rect(center=(W // 2, yt))); yt += 28
