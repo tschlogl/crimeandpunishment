@@ -1,3 +1,8 @@
+## Patch 031 (2026-12-23) - Trilha Classica Dinamica, Dialogo Limpo & Exploracao Recompensadora
+* **Trilha Sonora Classica Dinamica (src/dynamic_audio.py, ssets/audio/*.ogg):** 7 composicoes classicas em dominio publico (Chopin, Mussorgsky, Beethoven, Tchaikovsky e Bach) alternando com crossfade conforme cena, turno e tensao.
+* **Dialogos & Retratos (src/lm_studio.py, src/dialogue_view.py):** Limpeza total de tags internas na resposta da IA, preservacao da saudacao inicial, opcoes na voz de Raskolnikov e suavizacao das bordas dos retratos.
+* **Investigacao Recompensadora (src/search_clues.py, src/search_view.py, src/modal_events.py, src/achievements.py):** Remocao da penalidade ao clicar no vazio, rublos e pistas em todos os 14 cenarios, dicas direcionais, bonus de rapidez (15s) e 2 novas conquistas (Olhar Agucado e Arquivo de Petersburgo).
+
 # Patch Notes - Crime and Punishment
 
 ## Patch 024 (RPG Psicológico, Testes de Perícia, Carteira de Rublos, Cronologia da Sônia & Eventos por Dia)

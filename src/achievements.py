@@ -2,6 +2,7 @@ import sys, json
 from datetime import datetime
 from pathlib import Path
 from canon_tracker import canon_report
+from search_clues import total_clues_count
 
 APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
 ACH_FILE = APP_DIR / 'saves' / 'achievements.json'
@@ -17,6 +18,8 @@ CATALOG = [
     ('item_axe', False, 'Ferro Frio', 'Cold Iron', 'Encontrou o machado escondido sob o sofa da agua-furtada.', 'Found the hidden axe beneath the garret sofa.', 'Vasculhe o quarto de Raskolnikov com atencao.', 'Search Raskolnikov garret carefully.'),
     ('act_alms', False, 'Mao Estendida', 'Outstretched Hand', 'Ajudou os necessitados de Sao Petersburgo com esmolas.', 'Helped the needy of St. Petersburg with alms.', 'Use rublos para dar esmolas pela Mochila.', 'Use rubles to give alms via Inventory.'),
     ('canon_master', False, 'Cronista de Petersburgo', 'Petersburg Chronicler', 'Concluiu uma jornada com >=75% de fidelidade ao romance.', 'Completed a journey with >=75% fidelity to the novel.', 'Siga os passos tragicos da obra de Dostoievski.', 'Follow the tragic footsteps of Dostoevsky novel.'),
+    ('search_5', False, 'Olhar Aguçado', 'Keen Eye', 'Descobriu 5 vestigios ocultos pelos cenarios de Sao Petersburgo.', 'Discovered 5 hidden traces across St. Petersburg scenes.', 'Investigue os cenarios com a lupa para encontrar pistas.', 'Investigate scenes with the lens to find clues.'),
+    ('search_all', False, 'Arquivo de Petersburgo', 'Petersburg Archive', 'Coletou todos os vestigios ocultos espalhados pela cidade.', 'Collected every hidden trace scattered across the city.', 'Complete a colecao de vestigios em todos os 14 locais.', 'Complete the trace collection across all 14 locations.'),
 ]
 
 def load_unlocked():
@@ -55,5 +58,8 @@ def check_achievements(state, ending=None):
     if state.rel_stat('Porfiry', 'fam', 0) >= 75: hit.append('bond_porfiry')
     if state.rel_stat('Razumikhin', 'fam', 0) >= 70: hit.append('bond_razumikhin')
     if any('axe' in i.lower() for i in getattr(state, 'inventory', [])): hit.append('item_axe')
+    found_n = len(set(getattr(state, 'searched_clues', [])))
+    if found_n >= 5: hit.append('search_5')
+    if found_n >= total_clues_count(): hit.append('search_all')
     if ending and canon_report(state)[0] >= 75: hit.append('canon_master')
     return unlock_many(hit, state.lang == 'pt')

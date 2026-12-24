@@ -6,6 +6,7 @@ from canon_tracker import canon_report
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, C_RED, Button, wrap_text, draw_panel
 
 def render_frame(g, mpos):
+    g.res.audio.sync(g)
     sc = g.screen
     if g.mode == 'MENU': g.v_menu.draw(sc, mpos, has_save())
     elif g.mode == 'BOOKS' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_books.draw(sc, mpos)

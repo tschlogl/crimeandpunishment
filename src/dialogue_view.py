@@ -27,7 +27,14 @@ class DialogueView:
         self.npc, self.emotion, self.history, self.last_line, self.input_txt = npc, 'neutro', [{'role':'assistant','content':greeting}], greeting, ''
         self.waiting = self.ended = False; self.enter_ts = pygame.time.get_ticks(); self.scroll = 0; self.turns_used, self.max_turns = 0, 4; self.dyn_opts, self.dyn_tones = list(), list()
     def get_opts(self, day=1):
-        if len(self.dyn_opts) >= 2: return self.dyn_opts[:3], self.dyn_tones[:3]
+        if self.turns_used >= 1:
+            pt = (self.i18n.lang == 'pt')
+            pool = [('Explique melhor o que quer dizer com isso.' if pt else 'Explain more clearly what you mean by that.', 'RATIONAL'),
+                    ('Perdoe-me, estou febril e falando sem pensar.' if pt else 'Forgive me, I am feverish and speaking without thought.', 'GUILTY'),
+                    ('Nao tente me sondar — diga logo o que pretende!' if pt else 'Do not try to probe me — say plainly what you want!', 'HOSTILE'),
+                    ('Talvez voce tenha razao... mas nada disso importa agora.' if pt else 'Perhaps you are right... yet none of it matters now.', 'SAD')]
+            sh = self.turns_used % len(pool); rot = pool[sh:] + pool[:sh]
+            return [x[0] for x in rot[:3]], [x[1] for x in rot[:3]]
         for k, v in self.prompts.items():
             if k in (self.npc or ''):
                 if k == 'Sonya' and day <= 2 and 'early_en' in v:
@@ -46,7 +53,20 @@ class DialogueView:
                 spr = spr.copy(); spr.fill(tints[self.emotion], special_flags=pygame.BLEND_RGBA_MULT)
         if spr:
             t = min(1.0, (pygame.time.get_ticks() - self.enter_ts) / 400.0); ease = 1.0 - (1.0 - t) ** 3
-            surf.blit(spr, spr.get_rect(midbottom=(W//2, H + 12 + int(42*(1-ease)))))
+            spr = spr.copy(); sw, sh = spr.get_size(); mask = pygame.Surface((sw, sh), pygame.SRCALPHA); mask.fill((255,255,255,255))
+            for b in range(18):
+                a = int(255 * (b / 18.0))
+                pygame.draw.line(mask, (255,255,255,a), (0,b), (sw,b))
+                pygame.draw.line(mask, (255,255,255,a), (b,0), (b,sh))
+                pygame.draw.line(mask, (255,255,255,a), (sw-1-b,0), (sw-1-b,sh))
+            spr.blit(mask, (0,0), special_flags=pygame.BLEND_RGBA_MULT)
+            spr = spr.copy(); sw, sh = spr.get_size()
+            for b in range(16):
+                a = int(255 * (b / 16.0))
+                pygame.draw.line(spr, (255,255,255,a), (0,b), (sw,b))
+                pygame.draw.line(spr, (255,255,255,a), (b,0), (b,sh))
+                pygame.draw.line(spr, (255,255,255,a), (sw-1-b,0), (sw-1-b,sh))
+            spr=spr.copy(); sw,sh=spr.get_size(); mk=pygame.Surface((sw,sh),pygame.SRCALPHA); mk.fill((255,255,255,255)); [pygame.draw.line(mk,(255,255,255,int(255*b/18)),(0,b),(sw,b)) or pygame.draw.line(mk,(255,255,255,int(255*b/18)),(b,0),(b,sh)) or pygame.draw.line(mk,(255,255,255,int(255*b/18)),(sw-1-b,0),(sw-1-b,sh)) for b in range(18)]; spr.blit(mk,(0,0),special_flags=pygame.BLEND_RGBA_MULT); surf.blit(spr, spr.get_rect(midbottom=(W//2, H + 12 + int(42*(1-ease)))))
         surf.blit(self.top_grad, (0, 60)); tx, ty, tw = 80, 74, 1120
         ns = self.res.f_title.render(self.npc or '', True, C_GOLD); surf.blit(ns, (tx, ty))
         emo_lbl = self.i18n.t(f'emo.{self.emotion}') if f'emo.{self.emotion}' in self.i18n.strings else self.emotion.upper()

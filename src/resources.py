@@ -1,9 +1,11 @@
+from dynamic_audio import DynamicAudioManager
 import sys, pygame
 from pathlib import Path
 BASE = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
 ASSETS = BASE / 'assets'
 class ResourceManager:
     def __init__(self):
+        self.audio = DynamicAudioManager(ASSETS / Path(chr(97)+chr(117)+chr(100)+chr(105)+chr(111)))
         self.img_cache, self.sounds = {}, {}
         fp, fi = ASSETS / 'fonts' / 'EBGaramond.ttf', ASSETS / 'fonts' / 'EBGaramond-Italic.ttf'
         self.f_title = pygame.font.Font(str(fp), 30) if fp.exists() else pygame.font.SysFont('georgia', 28, bold=True)

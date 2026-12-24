@@ -20,7 +20,7 @@ class SettingsManager:
         if save_now: self.save()
     def char_delay(self): return {'slow':65,'norm':38,'fast':0}.get(self.text_speed,38)
     def apply(self, res):
-        pygame.mixer.music.set_volume(self.music_vol)
+        res.audio.set_volume(self.music_vol)
         for k, s in res.sounds.items(): s.set_volume(self.sfx_vol * (0.35 if k=='sfx_pena' else 1.0))
     def save(self):
         CFG_FILE.parent.mkdir(exist_ok=True)

@@ -11,18 +11,20 @@ def parse_emotion(raw):
     m = re.match(rf'^\s*[\[\(<]({EMOS})[\]\)>]\s*(.*)', t, flags=re.I|re.S)
     if m: emo, t = m.group(1).lower(), m.group(2)
     t = re.sub(rf'</?({EMOS})>', '', t, flags=re.I)
-    return emo, re.sub(r'^\s*[\[\(<][^\[\]\(\)<>]{1,25}[\]\)>]\s*', '', t).strip()
+    t = re.split(r'\n+\s*(?:Rodion|Rask[oó]lnikov)\b', t, maxsplit=1, flags=re.I)[0]
+    t = re.sub(r'[\[\(<][A-Za-zÀ-ÿ_]{2,20}[\]\)>]', '', t)
+    return emo, re.sub(r'\s+', ' ', t).strip()
 
 def parse_opts(raw):
     opts, tones = list(), list()
-    m = re.search(r'<<OPTS:(.*?)>>', raw, flags=re.S)
+    m = re.search(r'(?:<<|<)?OPTS:(.*?)(?:>>|>|$)', raw, flags=re.S)
     if m:
         for part in m.group(1).split('|')[:3]:
             pm = re.match(r'^\s*(.*?)\s*[\[\(]([^\[\]\(\)]+)[\]\)]\s*$', part.strip())
             txt = pm.group(1).strip() if pm else re.sub(r'[\[\(].*?[\]\)]', '', part).strip()
             txt = re.sub(r'^(Rask[oó]lnikov|Rodion|Eu|I|Player|Jogador)\s*:\s*', '', txt, flags=re.I).strip(' "' + chr(39))
             tn = pm.group(2).strip().upper() if pm else 'RATIONAL'
-            if txt and not re.match(r'^(reply|fala|option|opcao)\s*\d*$', txt, flags=re.I):
+            if txt and not re.search(r'\b(rodion|raskolnikov)\b', txt, re.I) and not re.match(r'^(reply|fala|option|opcao)\s*\d*$', txt, flags=re.I):
                 opts.append(txt[:72]); tones.append(tn)
     return opts, tones
 
@@ -42,11 +44,10 @@ def query_npc_async(state, npc, history, turn_info, cb):
             f'Bond: familiarity={rel.get("fam",15)}%, personal_suspicion={rel.get("susp",0)}%. Psyche: [{psy}]. Recent: [{jrn}]. Greeting: {g}.\n'
             f'{sonya_r}STRICT TIMELINE RULE: Raskolnikov has NOT met: [{", ".join(unknown)}]. If asked about them or unoccurred novel events, say you do not know them.\n'
             f'Start with [neutro], [preocupado], [raiva], [triste], [aliviado] or [desconfiado]. Max 3 short sentences spoken by {npc} in {lang_str}, no XML tags.\n'
-            f'CRITICAL REPLY RULE: Inside <<OPTS:...>>, write 3 short first-person lines spoken BY RODION RASKOLNIKOV answering {npc} above (NEVER write lines in {npc} voice!). Format with English tone tag like {ex_opts}\n'
             f'PACING RULE: Keep SUSPEITA gradual between -5 and +8 per turn, and REDENCAO between -5 and +10. Classify the player last line tone as HOSTILE, PARANOID, GUILTY, EMPATHIC or RATIONAL. End with <<SUSPEITA:+0|REDENCAO:+0|TOM:RATIONAL|ESTAGIO:manter|SAIR:nao>>'
         )
         trim = history[-12:]
-        while trim and trim[0]['role'] != 'user': trim.pop(0)
+        pass
         msgs = [{'role': 'system', 'content': sys_p}] + trim; last_err = ''
         for extra in ({'reasoning_effort': 'none'}, dict()):
             payload = {'model': 'local-model', 'messages': msgs, 'temperature': 0.75, 'max_tokens': 520, **extra}
@@ -55,15 +56,15 @@ def query_npc_async(state, npc, history, turn_info, cb):
                 with urllib.request.urlopen(req, timeout=45) as r:
                     msg = json.loads(r.read().decode('utf-8'))['choices'][0]['message']
                     bruto = (msg.get('content') or msg.get('reasoning_content') or '').strip()
-                    opts, tones = parse_opts(bruto); bruto = re.sub(r'<<OPTS:.*?>>', '', bruto, flags=re.S)
+                    opts, tones = list(), list(); bruto = re.sub(r'<<OPTS:.*?>>', '', bruto, flags=re.S)
                     ds, dr, p_tone, st, leave = 0, 0, 'RATIONAL', 'manter', False
-                    m = re.search(r'<<SUSPEITA:([+-]?\d+)\|REDENCAO:([+-]?\d+)(?:\|TOM:([A-Z_]+))?\|ESTAGIO:([a-zA-Z0-9_]+)(?:\|SAIR:(sim|nao))?>>', bruto, flags=re.I)
+                    m = re.search(r'(?:<<|<)?SUSPEITA:([+-]?\d+)\|REDENCAO:([+-]?\d+)(?:\|TOM:([A-Z_]+))?\|ESTAGIO:([a-zA-Z0-9_]+)(?:\|SAIR:(sim|nao))?(?:>>|>)?', bruto, flags=re.I)
                     if m:
                         ds = max(-8, min(8, int(m.group(1))))
                         dr = max(-6, min(12, int(m.group(2))))
                         p_tone = (m.group(3) or 'RATIONAL').upper()
                         st = m.group(4); leave = (m.group(5) or 'nao').lower() == 'sim'
-                        bruto = re.sub(r'<<SUSPEITA:.*?>>', '', bruto).strip()
+                        bruto = re.sub(r'(?:<<|<)?SUSPEITA:.*$', '', bruto).strip()
                     emo, txt = parse_emotion(bruto); cb(emo, txt or '...', ds, dr, p_tone, st, opts, tones, leave); return
             except urllib.error.HTTPError as e: last_err = f'HTTP {e.code}: ' + e.read().decode('utf-8', errors='ignore')[:120]
             except Exception as e: last_err = str(e); break

@@ -27,7 +27,7 @@ class Game:
         self.screen = pygame.Surface((W, H)); pygame.display.set_caption('Crime and Punishment')
         self.win_surf.fill((20, 18, 16)); pygame.display.flip(); pygame.event.pump()
         self.clock = pygame.time.Clock(); self.i18n = I18n(self.cfg.lang)
-        self.res = ResourceManager(); self.res.play_music('main_theme')
+        self.res = ResourceManager()
         self.cfg.apply(self.res); self.state = None
         self.v_exp = ExplorationView(self.res, self.i18n); self.v_dia = DialogueView(self.res, self.i18n)
         self.v_inv = InventoryView(self.res, self.i18n); self.v_menu = MenuView(self.res, self.i18n)

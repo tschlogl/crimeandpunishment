@@ -31,7 +31,7 @@ def handle_modal_event(g, ev):
         for lname, r in g.v_map.pins:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_map.sel_loc = lname
     elif g.mode == 'ITEMS':
-        if g.v_srch.btn_close and g.v_srch.btn_close.clicked(ev): g.mode = 'EXP'
+        if g.v_srch.btn_close and g.v_srch.btn_close.clicked(ev): g.v_srch.open_ts = 0; g.mode = 'EXP'
         elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and g.v_srch.scene_r.collidepoint(ev.pos):
             hit = False
             for kind, k, lbl, r, extra in g.v_srch.spots:
@@ -47,12 +47,16 @@ def handle_modal_event(g, ev):
                         if not hasattr(g.state, 'searched_clues'): g.state.searched_clues = list()
                         g.state.searched_clues.append(k); desc_c, stat, val = extra; g.state.add_log(desc_c); g.notify(desc_c)
                         if stat == 'susp': g.state.suspicion = min(100, g.state.suspicion + val)
+                        elif stat == 'rubles': g.state.rubles = getattr(g.state, 'rubles', 0) + val
+                        elif stat == 'calm': g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - val)
                         elif stat in g.state.traits: g.state.traits[stat] = min(100, g.state.traits.get(stat, 0) + val)
+                    if kind != 'trap' and g.v_srch.bonus_left() > 0:
+                        g.state.rubles = getattr(g.state, 'rubles', 0) + 1; g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - 2)
+                        g.notify(('Bonus Rapidez: +1 R e -2% Paranoia!' if g.state.lang=='pt' else 'Speed Bonus: +1 R & -2% Paranoia!'))
                     for a in check_achievements(g.state): g.notify(('Conquista: ' if g.state.lang=='pt' else 'Achievement: ') + a)
                     save_game(g.state); break
             if not hit:
-                g.state.traits['paranoia'] = min(100, g.state.traits.get('paranoia', 0) + 2)
-                g.notify('Nada ali... suas maos tremem na busca (+2% Paranoia).' if g.state.lang=='pt' else 'Nothing there... your hands tremble (+2% Paranoia).')
+                g.notify('Apenas poeira antiga e sombras.' if g.state.lang=='pt' else 'Only old dust and shadows.')
     elif g.mode == 'PAUSE':
         for k, b in g.v_mod.buttons:
             if b.clicked(ev):

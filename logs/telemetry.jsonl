@@ -423,3 +423,103 @@
 {"ts": 1798065607.428, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
 {"ts": 1798066042.373, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
 {"ts": 1798066042.375, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798067158.47, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798067158.471, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798068054.871, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798068054.872, "event": "SAVE_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798068054.872, "event": "NEW_GAME"}
+{"ts": 1798068367.3, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798068367.302, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798068619.96, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798068619.962, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798068774.427, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798068774.429, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798068889.127, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798068889.128, "event": "LOAD_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798069163.071, "event": "SAVE_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798069173.535, "event": "SAVE_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798069191.984, "event": "ITEM_USE", "item": "mother's letter", "effect": "reread_letter_and_feel_familial_pressure"}
+{"ts": 1798069191.985, "event": "SAVE_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798069220.324, "event": "SAVE_GAME", "day": 1, "location": "Raskolnikov's Garret"}
+{"ts": 1798069244.092, "event": "SAVE_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798069340.708, "event": "SAVE_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798069361.705, "event": "TURN_NEXT", "day": 1, "turn": "Afternoon"}
+{"ts": 1798069879.205, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798069879.207, "event": "LOAD_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070057.866, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798070057.868, "event": "LOAD_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070096.286, "event": "STATE_INIT", "location": "Raskolnikov's Garret", "inv_count": 2}
+{"ts": 1798070096.287, "event": "LOAD_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070249.064, "event": "SAVE_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070266.748, "event": "SAVE_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070330.446, "event": "SAVE_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070400.953, "event": "SAVE_GAME", "day": 1, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798070408.523, "event": "SAVE_GAME", "day": 1, "location": "Quiet Courtyard"}
+{"ts": 1798070435.289, "event": "SAVE_GAME", "day": 1, "location": "Quiet Courtyard"}
+{"ts": 1798070458.105, "event": "SAVE_GAME", "day": 1, "location": "Quiet Courtyard"}
+{"ts": 1798070468.532, "event": "SAVE_GAME", "day": 1, "location": "Haymarket Square"}
+{"ts": 1798070477.781, "event": "SAVE_GAME", "day": 1, "location": "Haymarket Square"}
+{"ts": 1798070489.038, "event": "TURN_NEXT", "day": 1, "turn": "Afternoon"}
+{"ts": 1798071135.052, "event": "SAVE_GAME", "day": 1, "location": "Haymarket Square"}
+{"ts": 1798071193.058, "event": "SAVE_GAME", "day": 1, "location": "Tavern"}
+{"ts": 1798071242.383, "event": "SAVE_GAME", "day": 1, "location": "Tavern"}
+{"ts": 1798071246.53, "event": "SAVE_GAME", "day": 1, "location": "Tavern"}
+{"ts": 1798071267.337, "event": "SAVE_GAME", "day": 1, "location": "Tavern"}
+{"ts": 1798071516.805, "event": "TURN_NEXT", "day": 1, "turn": "Evening"}
+{"ts": 1798071532.647, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798071532.648, "event": "SAVE_GAME", "day": 1, "location": "Tavern"}
+{"ts": 1798071663.881, "event": "SAVE_GAME", "day": 1, "location": "Katerina Ivanovna's Apartment"}
+{"ts": 1798071757.08, "event": "SAVE_GAME", "day": 1, "location": "Katerina Ivanovna's Apartment"}
+{"ts": 1798071881.817, "event": "SAVE_GAME", "day": 1, "location": "Katerina Ivanovna's Apartment"}
+{"ts": 1798071904.92, "event": "SAVE_GAME", "day": 1, "location": "Sonya's Room"}
+{"ts": 1798072164.217, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072164.218, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072164.22, "event": "SAVE_GAME", "day": 1, "location": "Sonya's Room"}
+{"ts": 1798072195.64, "event": "SAVE_GAME", "day": 1, "location": "Pawnbroker's Apartment Building"}
+{"ts": 1798072234.205, "event": "SAVE_GAME", "day": 1, "location": "Pawnbroker's Apartment Building"}
+{"ts": 1798072265.812, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072265.814, "event": "SAVE_GAME", "day": 1, "location": "Pawnbroker's Apartment Building"}
+{"ts": 1798072293.231, "event": "SAVE_GAME", "day": 1, "location": "Voznesensky Bridge"}
+{"ts": 1798072302.426, "event": "SAVE_GAME", "day": 1, "location": "Voznesensky Bridge"}
+{"ts": 1798072408.0, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072408.002, "event": "SAVE_GAME", "day": 1, "location": "Voznesensky Bridge"}
+{"ts": 1798072414.564, "event": "SAVE_GAME", "day": 1, "location": "Police Station (General Area)"}
+{"ts": 1798072467.737, "event": "SAVE_GAME", "day": 1, "location": "Police Station (General Area)"}
+{"ts": 1798072584.572, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072599.458, "event": "SAVE_GAME", "day": 1, "location": "Police Station (General Area)"}
+{"ts": 1798072626.803, "event": "SAVE_GAME", "day": 1, "location": "Porfiry's Office"}
+{"ts": 1798072636.005, "event": "SAVE_GAME", "day": 1, "location": "Porfiry's Office"}
+{"ts": 1798072844.101, "event": "ITEM_USE", "item": "Raskolnikov's axe", "effect": "grip_axe_and_reminisce_horror"}
+{"ts": 1798072844.103, "event": "SAVE_GAME", "day": 1, "location": "Porfiry's Office"}
+{"ts": 1798072848.749, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072880.476, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072880.48, "event": "SAVE_GAME", "day": 1, "location": "Porfiry's Office"}
+{"ts": 1798072976.936, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072976.936, "event": "TURN_NEXT", "day": 1, "turn": "Night"}
+{"ts": 1798072976.939, "event": "SAVE_GAME", "day": 1, "location": "Sonya's Room"}
+{"ts": 1798072978.658, "event": "SLEEP_DAY", "day": 2, "suspicion": 74}
+{"ts": 1798073207.875, "event": "TURN_NEXT", "day": 2, "turn": "Afternoon"}
+{"ts": 1798073211.25, "event": "TURN_NEXT", "day": 2, "turn": "Evening"}
+{"ts": 1798073213.375, "event": "TURN_NEXT", "day": 2, "turn": "Night"}
+{"ts": 1798073215.238, "event": "SLEEP_DAY", "day": 3, "suspicion": 82}
+{"ts": 1798073223.478, "event": "TURN_NEXT", "day": 3, "turn": "Afternoon"}
+{"ts": 1798073223.48, "event": "SAVE_GAME", "day": 3, "location": "Raskolnikov's Garret"}
+{"ts": 1798073235.154, "event": "SAVE_GAME", "day": 3, "location": "Pawnbroker's Apartment"}
+{"ts": 1798073248.852, "event": "ITEM_USE", "item": "Lizaveta's bundle", "effect": "examine_bundle_and_face_guilt_for_Lizaveta"}
+{"ts": 1798073248.855, "event": "SAVE_GAME", "day": 3, "location": "Pawnbroker's Apartment"}
+{"ts": 1798073287.832, "event": "TURN_NEXT", "day": 3, "turn": "Evening"}
+{"ts": 1798073287.834, "event": "SAVE_GAME", "day": 3, "location": "Pawnbroker's Apartment"}
+{"ts": 1798073291.75, "event": "TURN_NEXT", "day": 3, "turn": "Night"}
+{"ts": 1798073297.959, "event": "TURN_NEXT", "day": 3, "turn": "Night"}
+{"ts": 1798073297.959, "event": "TURN_NEXT", "day": 3, "turn": "Night"}
+{"ts": 1798073297.962, "event": "SAVE_GAME", "day": 3, "location": "Stairwell (Outside Raskolnikov's Garret)"}
+{"ts": 1798073301.727, "event": "SLEEP_DAY", "day": 4, "suspicion": 90}
+{"ts": 1798073328.134, "event": "TURN_NEXT", "day": 4, "turn": "Afternoon"}
+{"ts": 1798073328.136, "event": "SAVE_GAME", "day": 4, "location": "Voznesensky Bridge"}
+{"ts": 1798073411.724, "event": "TURN_NEXT", "day": 4, "turn": "Evening"}
+{"ts": 1798073412.794, "event": "TURN_NEXT", "day": 4, "turn": "Night"}
+{"ts": 1798073415.022, "event": "SLEEP_DAY", "day": 5, "suspicion": 98}
+{"ts": 1798073462.792, "event": "TURN_NEXT", "day": 5, "turn": "Afternoon"}
+{"ts": 1798073465.399, "event": "TURN_NEXT", "day": 5, "turn": "Evening"}
+{"ts": 1798073467.075, "event": "TURN_NEXT", "day": 5, "turn": "Night"}
+{"ts": 1798073468.722, "event": "SLEEP_DAY", "day": 6, "suspicion": 100}
