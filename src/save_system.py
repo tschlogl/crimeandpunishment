@@ -1,24 +1,46 @@
-import sys
+import sys, time
 import json
 from pathlib import Path
 from telemetry import log_event
+from search_clues import legacy_clues
 SAVE_PATH = (Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent) / 'saves' / 'slot1.json'
 def has_save(): return SAVE_PATH.exists()
+BACKUP = SAVE_PATH.with_name('slot1_anterior.json')
+FIELDS = ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations','searched_clues','truth_told','talk_used','talk_count')
+OLD_NAMES = {'Pulcheria Raskolnikova':'Pulcheria Alexandrovna Raskolnikova','Avdotya (Dunya) Raskolnikova':'Dunya Raskolnikova'}
+def read_save():
+    try: return json.loads(SAVE_PATH.read_text(encoding='utf-8'))
+    except (OSError, ValueError): return None
+def backup_save():
+    if SAVE_PATH.exists(): BACKUP.write_bytes(SAVE_PATH.read_bytes())
+def write_safe(txt):
+    """Grava num arquivo temporario e troca. Antivirus e indexador do Windows as vezes seguram o arquivo: insiste antes de desistir."""
+    tmp = SAVE_PATH.with_suffix('.tmp')
+    for _ in range(12):
+        try: tmp.write_text(txt, encoding='utf-8'); tmp.replace(SAVE_PATH); return True
+        except OSError: time.sleep(0.02)
+    log_event('SAVE_FAIL'); return False
 def save_game(state):
     SAVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    d = {k: getattr(state, k) for k in ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations')}
+    d = {k: getattr(state, k) for k in FIELDS}
     d['known_locs'] = list(getattr(state, 'known_locs', {state.location}))
     d['departed_npcs'] = list(getattr(state, 'departed_npcs', set()))
     d['collected_items'] = list(getattr(state, 'collected_items', set()))
     d['used_items'] = list(getattr(state, 'used_items', set()))
-    SAVE_PATH.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding='utf-8')
+    write_safe(json.dumps(d, indent=2, ensure_ascii=False))
     log_event('SAVE_GAME', day=state.day, location=state.location)
 def load_game(state):
-    if not SAVE_PATH.exists(): return False
-    d = json.loads(SAVE_PATH.read_text(encoding='utf-8'))
+    d = read_save()
+    if not isinstance(d, dict): return False
     state.load_lang(d.get('lang', state.lang))
-    for k in ('day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations'):
+    for k in FIELDS[1:]:
         if k in d: setattr(state, k, d[k])
+    for old, new in OLD_NAMES.items():
+        r = state.relations.pop(old, None)
+        if r and new not in state.relations: state.relations[new] = r
+    state.met_npcs = [n for n in dict.fromkeys(OLD_NAMES.get(n, n) for n in state.met_npcs) if n in state.chars]
+    if 'searched_clues' not in d:
+        logged = {c.get('txt') for c in state.chronicle}; state.searched_clues = [c[0] for c in legacy_clues() if c[1] in logged]
     for sk in ('known_locs', 'departed_npcs', 'collected_items', 'used_items'):
         if sk in d: setattr(state, sk, set(d[sk]))
     log_event('LOAD_GAME', day=state.day, location=state.location); return True

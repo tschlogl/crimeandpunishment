@@ -106,12 +106,12 @@
     "bio.razumikhin": "Loyal former university friend, warm-hearted and fiercely protective of Rodion.",
     "bio.sonya": "Compassionate young woman forced into hardship to feed her family; a beacon of faith.",
     "bio.porfiry": "Shrewd investigating magistrate whose psychological cat-and-mouse games probe Rodion.",
-    "bio.dunya": "Rodion proud and devoted sister, willing to sacrifice herself for her family.",
-    "bio.pulcheria": "Rodion anxious, loving mother whose letters carry heavy familial expectations.",
+    "bio.dunya": "Rodion's proud and devoted sister, willing to sacrifice herself for her family.",
+    "bio.pulcheria": "Rodion's anxious, loving mother whose letters carry heavy familial expectations.",
     "bio.svidrigailov": "Wealthy, cynical nobleman haunted by dark past deeds and obsessed with Dunya.",
     "bio.katerina": "Proud, consumptive widow clinging desperately to memories of noble dignity.",
-    "bio.ilya": "Loud, quick-tempered police lieutenant who suspects nothing beneath the surface.",
-    "bio.volkov": "Observant townsman wandering the stifling streets and taverns of St. Petersburg.",
+    "bio.ilya": "Overworked clerk at the district station, more attentive to papers than to souls.",
+    "bio.volkov": "Weathered officer who patrols the square and the station and never forgets a face.",
     "map.title": "MAP OF ST. PETERSBURG (1866)",
     "map.travel": "TRAVEL HERE",
     "map.here": "Current location",
@@ -128,5 +128,9 @@
     "emo.corpo": "CALM",
     "exp.sleep": "Sleep until morning",
     "msg.day_adv": "Dawn of Day {day}/7: Porfiry tightens the net (+8% Suspicion).",
-    "msg.day2_arrival": "Dawn of Day 2/7: Pulcheria and Dunya have arrived at their lodging!"
+    "msg.day2_arrival": "Dawn of Day 2/7: Pulcheria and Dunya have arrived at their lodging!",
+    "msg.redemption_max": "Full redemption: the truth no longer frightens you (-15% Suspicion).",
+    "end.pact": "THE SILENT PACT",
+    "exp.confess": "Confess the crime",
+    "modal.nobody": "There is no one here at this moment."
 }

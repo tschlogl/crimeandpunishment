@@ -1,7 +1,9 @@
 import pygame
 from save_system import save_game
 from manuscript import export_book
-from game_actions import send_ai
+from dialogue_flow import send_ai, tell_truth, start_talk
+from inventory_view import item_label
+from item_effects import is_used
 from menu_events import handle_menu_group
 from achievements import check_achievements, unlock_many
 
@@ -24,16 +26,13 @@ def handle_modal_event(g, ev):
     elif g.mode == 'MOVE':
         if g.v_map.btn_close and g.v_map.btn_close.clicked(ev): g.mode = 'EXP'
         elif g.v_map.btn_go and g.v_map.btn_go.clicked(ev):
-            g.res.play_sfx('sfx_passos'); cost = getattr(g.v_map, 'sel_cost', 0)
-            for _ in range(cost): g.state.next_turn()
-            if cost > 0: g.notify(f"Deslocamento pela cidade (+{cost} periodo{'s' if cost>1 else ''})." if g.state.lang == 'pt' else f"Cross-city travel (+{cost} period{'s' if cost>1 else ''}).")
-            g.fade_ts, g.fade_next = pygame.time.get_ticks(), g.v_map.sel_loc; g.mode = 'EXP'; save_game(g.state)
+            g.travel(g.v_map.sel_loc, g.v_map.sel_cost); return
         for lname, r in g.v_map.pins:
-            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_map.sel_loc = lname
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_map.sel_loc = g.v_map.pinned = lname
     elif g.mode == 'ITEMS':
         if g.v_srch.btn_close and g.v_srch.btn_close.clicked(ev): g.v_srch.open_ts = 0; g.mode = 'EXP'
         elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and g.v_srch.scene_r.collidepoint(ev.pos):
-            hit = False
+            hit = False; g.v_srch.ping = (ev.pos, pygame.time.get_ticks())
             for kind, k, lbl, r, extra in g.v_srch.spots:
                 if r.collidepoint(ev.pos):
                     hit = True; g.res.play_sfx('sfx_item'); axe_k = [x for x in g.state.items if 'axe' in x][0]
@@ -44,7 +43,6 @@ def handle_modal_event(g, ev):
                         if k not in g.state.inventory: g.state.inventory.append(k)
                         g.state.collected_items.add(k.lower()); g.state.add_log(f'Picked up {k}.'); g.notify(('Recolheu: ' if g.state.lang=='pt' else 'Picked up: ') + lbl); g.mode = 'EXP'
                     else:
-                        if not hasattr(g.state, 'searched_clues'): g.state.searched_clues = list()
                         g.state.searched_clues.append(k); desc_c, stat, val = extra; g.state.add_log(desc_c); g.notify(desc_c)
                         if stat == 'susp': g.state.suspicion = min(100, g.state.suspicion + val)
                         elif stat == 'rubles': g.state.rubles = getattr(g.state, 'rubles', 0) + val
@@ -52,7 +50,7 @@ def handle_modal_event(g, ev):
                         elif stat in g.state.traits: g.state.traits[stat] = min(100, g.state.traits.get(stat, 0) + val)
                     if kind != 'trap' and g.v_srch.bonus_left() > 0:
                         g.state.rubles = getattr(g.state, 'rubles', 0) + 1; g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - 2)
-                        g.notify(('Bonus Rapidez: +1 R e -2% Paranoia!' if g.state.lang=='pt' else 'Speed Bonus: +1 R & -2% Paranoia!'))
+                        g.notify(('Bônus Rapidez: +1 R e -2% Paranoia!' if g.state.lang=='pt' else 'Speed Bonus: +1 R & -2% Paranoia!'))
                     for a in check_achievements(g.state): g.notify(('Conquista: ' if g.state.lang=='pt' else 'Achievement: ') + a)
                     save_game(g.state); break
             if not hit:
@@ -63,10 +61,10 @@ def handle_modal_event(g, ev):
                 if k == 'RESUME': g.mode = 'EXP'
                 elif k == 'SAVE': save_game(g.state); g.notify(g.i18n.t('msg.saved')); g.mode = 'EXP'
                 elif k == 'OPT': g.opt_return = 'PAUSE'; g.mode = 'OPT'
-                elif k == 'MENU': g.state = None; g.res.play_music('main_theme'); g.mode = 'MENU'
+                elif k == 'MENU': save_game(g.state); g.state = None; g.mode = 'MENU'
     elif g.mode == 'TALK':
         for k, b in g.v_mod.buttons:
-            if b.clicked(ev): gr = g.state.chars.get(k,dict()).get('greeting','...'); g.v_dia.start(k, gr); g.state.add_log(f'Spoke with {k}.'); g.state.add_story(k, gr); g.mode = 'DIA'
+            if b.clicked(ev): start_talk(g, k); return
         if g.v_mod.btn_back and g.v_mod.btn_back.clicked(ev): g.mode = 'EXP'
     elif g.mode == 'INV':
         if g.v_inv.btn_alms and g.v_inv.btn_alms.clicked(ev):
@@ -74,31 +72,32 @@ def handle_modal_event(g, ev):
                 g.state.rubles -= 5; g.state.redemption = min(100, g.state.redemption + 12); g.state.traits['empathy'] = min(100, g.state.traits.get('empathy', 0) + 10)
                 if g.v_inv.npc_mode and g.v_dia.npc: g.state.update_relation(g.v_dia.npc, 15, -3)
                 for a in unlock_many(['act_alms'], g.state.lang=='pt'): g.notify(('Conquista: ' if g.state.lang=='pt' else 'Achievement: ') + a)
-                g.notify('Esmola entregue: +12% Redencao, +10% Empatia (-5 Rublos)' if g.state.lang=='pt' else 'Alms given: +12% Redemption, +10% Empathy (-5 Rubles)')
+                g.notify('Esmola entregue: +12% Redenção, +10% Empatia (-5 Rublos)' if g.state.lang=='pt' else 'Alms given: +12% Redemption, +10% Empathy (-5 Rubles)')
             return
         if g.v_inv.btn_tea and g.v_inv.btn_tea.clicked(ev):
             if getattr(g.state, 'rubles', 0) >= 2:
                 g.state.rubles -= 2; g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - 8); g.state.suspicion = max(0, g.state.suspicion - 4); g.state.tea_bonus = True
-                g.notify('Cha quente alivia a febre: -8% Paranoia, +1 turno no dialogo (-2 Rublos)' if g.state.lang=='pt' else 'Hot tea eases fever: -8% Paranoia, +1 dialogue beat (-2 Rubles)')
+                g.notify('Chá quente alivia a febre: -8% Paranoia, +1 turno no diálogo (-2 Rublos)' if g.state.lang=='pt' else 'Hot tea eases fever: -8% Paranoia, +1 dialogue beat (-2 Rubles)')
             return
         if g.v_inv.btn_close and g.v_inv.btn_close.clicked(ev): g.mode = 'DIA' if g.v_inv.npc_mode else 'EXP'
         for k, r in g.v_inv.slots:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_inv.selected = k
         if g.v_inv.btn_show and g.v_inv.btn_show.clicked(ev):
-            it = g.v_inv.selected; desc = g.state.items.get(it,dict()).get('description','')
+            it = g.v_inv.selected; desc = g.state.items.get(it,dict()).get('description',''); pt = g.state.lang == 'pt'
             if g.v_inv.npc_mode:
                 g.mode = 'DIA'; npc = g.v_dia.npc
+                if g.v_dia.waiting or g.v_dia.ended: return
                 if 'axe' in it.lower():
-                    if 'Sonya' in npc: g.state.update_relation(npc, 25, 0, 'triste'); g.state.traits['guilt'] = min(100, g.state.traits.get('guilt',0)+20); g.state.redemption = min(100, g.state.redemption+15)
-                    elif 'Porfiry' in npc and g.state.porfiry_pact_ready(): g.state.inventory.remove(it); g.state.stage = 'porfiry_pact'
-                    elif any(k in npc for k in ('Porfiry', 'Ilya')): g.state.stage = 'public_confession'
-                send_ai(g, f'*Rodion Raskolnikov reveals the object: {it} ({desc}).*')
-            else: g.notify(desc[:130] + ('...' if len(desc) > 130 else ''))
+                    if 'Sonya' in npc and npc not in g.state.truth_told: desc += ' ' + tell_truth(g, npc)
+                    elif 'Porfiry' in npc and g.state.porfiry_pact_ready(): g.ask_end('porfiry_pact'); return
+                    elif any(k in npc for k in ('Porfiry', 'Ilya', 'Volkov')): g.ask_end('public_confession'); return
+                send_ai(g, f'(mostra: {item_label(it, True)})' if pt else f'(shows: {it})', llm=f'*Without a word, Rodion shows you an object: {it}. {desc}*')
+            else: g.res.play_sfx('sfx_pena'); g.v_inv.zoom = it if g.v_inv.zoom != it else None
         if g.v_inv.btn_use and g.v_inv.btn_use.clicked(ev):
-            it = g.v_inv.selected; used = getattr(g.state, 'used_items', set())
-            if it in used: g.notify('Este objeto ja foi utilizado.' if g.state.lang == 'pt' else 'This item has already been used.')
+            it = g.v_inv.selected
+            if g.v_inv.npc_mode and (g.v_dia.waiting or g.v_dia.ended): return
+            if is_used(g.state, it): g.notify('Este objeto já foi utilizado.' if g.state.lang == 'pt' else 'This item has already been used.')
             else:
-                if not hasattr(g.state, 'used_items'): g.state.used_items = set()
-                g.state.used_items.add(it); res_msg = g.state.use_item(it); save_game(g.state)
-                if g.v_inv.npc_mode: g.mode = 'DIA'; send_ai(g, f'*Rodion Raskolnikov uses: {it} ({res_msg}).*')
-                else: g.notify(res_msg); g.mode = 'EXP'
+                res_msg = g.state.use_item(it); save_game(g.state); g.notify(res_msg); g.mode = 'DIA' if g.v_inv.npc_mode else 'EXP'
+                if g.v_inv.npc_mode: send_ai(g, f'(usa: {item_label(it, True)})' if g.state.lang == 'pt' else f'(uses: {it})', llm=f'*In front of you, Rodion uses an object: {it}. {g.state.items[it]["description"]}*')
+                elif g.state.suspicion >= 100: g.finish('captured')

@@ -1,0 +1,45 @@
+{
+ "Stairwell": [
+  {"id":"lore_s1","kind":"lore","pos":[0.76,0.43],"pt":"Lampião apagado","en":"Unlit lantern","d_pt":"Sem luz, qualquer um subiria estes degraus sem ser visto. Você sabe bem disso.","d_en":"Without light, anyone could climb these steps unseen. You know that well.","stat":"rationalism","val":5},
+  {"id":"coin_s1","kind":"coin","pos":[0.32,0.72],"pt":"Troco caído no degrau","en":"Dropped change on the step","d_pt":"Recolheu 2 rublos esquecidos no degrau gasto.","d_en":"Picked up 2 rubles forgotten on the worn step.","stat":"rubles","val":2}],
+ "Garret": [
+  {"id":"lore_g1","kind":"lore","pos":[0.36,0.38],"pt":"Vidraça suja da janela","en":"Dirty window pane","d_pt":"O calor de julho entra pela vidraça. Lá fora, a cidade segue como se nada tivesse acontecido.","d_en":"July heat seeps through the pane. Outside, the city goes on as if nothing had happened.","stat":"rationalism","val":5},
+  {"id":"lore_g2","kind":"lore","pos":[0.12,0.63],"pt":"Livros empilhados na mesa","en":"Books stacked on the table","d_pt":"Entre os volumes de direito está o rascunho do seu artigo sobre os homens extraordinários.","d_en":"Among the law books lies the draft of your article on extraordinary men.","stat":"pride","val":5},
+  {"id":"coin_g1","kind":"coin","pos":[0.44,0.86],"pt":"Fresta no assoalho","en":"Gap in the floorboards","d_pt":"Encontrou 2 rublos esquecidos na fresta do assoalho!","d_en":"Found 2 rubles forgotten in a gap of the floorboards!","stat":"rubles","val":2}],
+ "Courtyard": [
+  {"id":"lore_c1","kind":"lore","pos":[0.80,0.83],"pt":"Pedra solta junto ao degrau","en":"Loose stone by the doorstep","d_pt":"Debaixo de uma pedra como esta, ninguém procuraria coisa alguma.","d_en":"Beneath a stone like this, nobody would ever look for anything.","stat":"rationalism","val":5},
+  {"id":"coin_c1","kind":"coin","pos":[0.39,0.71],"pt":"Barril encostado na parede","en":"Barrel against the wall","d_pt":"Achou uma bolsa rasgada com 3 rublos atrás do barril!","d_en":"Found a torn pouch with 3 rubles behind the barrel!","stat":"rubles","val":3}],
+ "Haymarket": [
+  {"id":"lore_h1","kind":"lore","pos":[0.32,0.37],"pt":"Cúpulas da igreja","en":"Church domes","d_pt":"Os sinos soam sobre a praça poeirenta, como se chamassem alguém pelo nome.","d_en":"Bells ring over the dusty square, as if calling someone by name.","stat":"guilt","val":6},
+  {"id":"coin_h1","kind":"coin","pos":[0.92,0.89],"pt":"Barris ao lado da banca","en":"Barrels beside the stall","d_pt":"Recolheu 3 rublos caídos entre os barris do feirante.","d_en":"Picked up 3 rubles dropped between the vendor's barrels.","stat":"rubles","val":3}],
+ "Tavern": [
+  {"id":"lore_t1","kind":"lore","pos":[0.20,0.62],"pt":"Mesa com copos vazios","en":"Table with empty glasses","d_pt":"Foi nesta mesa que Marmeládov chorou a filha que se sacrificou por todos.","d_en":"At this table Marmeladov wept for the daughter who sacrificed herself for them all.","stat":"empathy","val":6},
+  {"id":"coin_t1","kind":"coin","pos":[0.80,0.84],"pt":"Banco de madeira à direita","en":"Wooden bench on the right","d_pt":"Alguém deixou 3 rublos numa carteira sob o banco.","d_en":"Someone left 3 rubles in a purse beneath the bench.","stat":"rubles","val":3}],
+ "Bridge": [
+  {"id":"lore_b1","kind":"lore","pos":[0.18,0.77],"pt":"Água escura do canal","en":"Dark canal water","d_pt":"A água turva acalma a febre por um instante.","d_en":"The murky water calms your fever for a moment.","stat":"calm","val":5},
+  {"id":"coin_b1","kind":"coin","pos":[0.61,0.85],"pt":"Pilar de pedra da grade","en":"Stone post of the railing","d_pt":"Encontrou 2 rublos presos entre as pedras do pilar.","d_en":"Found 2 rubles wedged between the stones of the post.","stat":"rubles","val":2}],
+ "Building": [
+  {"id":"lore_ab1","kind":"lore","pos":[0.17,0.46],"pt":"Reboco arrancado da parede","en":"Torn plaster on the wall","d_pt":"Os pintores Nikolai e Mitka trabalhavam aqui naquele dia. Um deles pagará pelo que você fez?","d_en":"The painters Nikolai and Mitka were working here that day. Will one of them pay for what you did?","stat":"guilt","val":5},
+  {"id":"trap_ab1","kind":"trap","pos":[0.92,0.68],"pt":"Puxador da porta","en":"Door handle","d_pt":"A porta range alto e o zelador ergue a cabeça (+3% Suspeita).","d_en":"The door creaks loudly and the caretaker looks up (+3% Suspicion).","stat":"susp","val":3}],
+ "Pawnbroker": [
+  {"id":"lore_p1","kind":"lore","pos":[0.86,0.72],"pt":"Cômoda dos penhores","en":"Chest of pledges","d_pt":"Nas gavetas, relógios e anéis de gente pobre guardam a avareza de Aliona.","d_en":"In the drawers, the watches and rings of poor folk preserve Alyona's greed.","stat":"guilt","val":6},
+  {"id":"trap_p1","kind":"trap","pos":[0.51,0.57],"pt":"Caixinha sobre a mesa","en":"Small box on the table","d_pt":"A tampa estala no silêncio. Alguém para de andar no andar de baixo (+4% Suspeita).","d_en":"The lid snaps in the silence. Someone stops walking downstairs (+4% Suspicion).","stat":"susp","val":4}],
+ "Sonya": [
+  {"id":"lore_so1","kind":"lore","pos":[0.535,0.58],"pt":"Vela no castiçal torto","en":"Candle in a crooked holder","d_pt":"A chama ilumina um livro gasto, marcado na história de Lázaro.","d_en":"The flame lights a worn book, marked at the story of Lazarus.","stat":"empathy","val":6},
+  {"id":"lore_so2","kind":"lore","pos":[0.20,0.38],"pt":"Parede fina atrás da cama","en":"Thin wall behind the bed","d_pt":"Você percebe uma respiração do outro lado. Alguém escuta no quarto vizinho.","d_en":"You notice breathing on the other side. Someone is listening in the next room.","stat":"paranoia","val":4}],
+ "Katerina": [
+  {"id":"lore_k1","kind":"lore","pos":[0.53,0.68],"pt":"Baú debaixo da janela","en":"Trunk beneath the window","d_pt":"No fundo do baú está o diploma do colégio, o último orgulho de Katerina Ivánovna.","d_en":"At the bottom of the trunk lies the school diploma, Katerina Ivanovna's last pride.","stat":"empathy","val":6},
+  {"id":"lore_k2","kind":"lore","pos":[0.08,0.42],"pt":"Roupas penduradas no cabide","en":"Clothes on the wall hooks","d_pt":"Remendos sobre remendos, costurados madrugada adentro para as crianças.","d_en":"Patches upon patches, sewn deep into the night for the children.","stat":"empathy","val":5}],
+ "Porfiry": [
+  {"id":"lore_po1","kind":"lore","pos":[0.33,0.78],"pt":"Papéis espalhados na mesa","en":"Papers spread on the desk","d_pt":"Trechos do seu artigo, sublinhados com paciência pela mão de Porfíri.","d_en":"Passages of your article, patiently underlined by Porfiry's hand.","stat":"paranoia","val":5},
+  {"id":"trap_po1","kind":"trap","pos":[0.32,0.92],"pt":"Gavetas da escrivaninha","en":"Desk drawers","d_pt":"A gaveta está trancada, e o puxão faz a mesa inteira tremer (+4% Suspeita).","d_en":"The drawer is locked, and the tug shakes the whole desk (+4% Suspicion).","stat":"susp","val":4}],
+ "Police Station": [
+  {"id":"lore_ps1","kind":"lore","pos":[0.84,0.74],"pt":"Livro de registros aberto","en":"Open police ledger","d_pt":"Seu nome está na página, ao lado de uma dívida de cento e quinze rublos.","d_en":"Your name is on the page, next to a debt of one hundred and fifteen rubles.","stat":"rationalism","val":5},
+  {"id":"trap_ps1","kind":"trap","pos":[0.73,0.70],"pt":"Tinteiro do escrivão","en":"Clerk's inkwell","d_pt":"O escrivão encara as suas mãos trêmulas (+3% Suspeita).","d_en":"The clerk stares at your trembling hands (+3% Suspicion).","stat":"susp","val":3}],
+ "Pulcheria": [
+  {"id":"lore_pu1","kind":"lore","pos":[0.675,0.48],"pt":"Samovar morno","en":"Warm samovar","d_pt":"O chá que sua mãe deixou pronto acalma a sua mente (-5% Paranoia).","d_en":"The tea your mother left ready calms your mind (-5% Paranoia).","stat":"calm","val":5},
+  {"id":"coin_pu1","kind":"coin","pos":[0.12,0.59],"pt":"Pratos sobre o aparador","en":"Plates on the sideboard","d_pt":"Sob os pratos há um envelope com o seu nome e 4 rublos dobrados.","d_en":"Beneath the plates is an envelope with your name and 4 folded rubles.","stat":"rubles","val":4}],
+ "Lodging": [
+  {"id":"lore_lo1","kind":"lore","pos":[0.11,0.65],"pt":"Cadeira encostada na porta","en":"Chair set by the door","d_pt":"Desta cadeira se ouve cada palavra dita no quarto de Sônia. Ele sabe de tudo.","d_en":"From this chair every word spoken in Sonya's room can be heard. He knows everything.","stat":"paranoia","val":6},
+  {"id":"coin_lo1","kind":"coin","pos":[0.80,0.65],"pt":"Mesa junto ao lampião","en":"Table by the lamp","d_pt":"Quatro rublos à vista, deixados como quem não precisa deles.","d_en":"Four rubles in plain sight, left as if by someone who has no need of them.","stat":"rubles","val":4}]
+}

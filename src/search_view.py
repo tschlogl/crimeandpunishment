@@ -3,21 +3,11 @@ from game_state import SCENES, match_asset
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, wrap_text, draw_panel
 from profile_view import CloseSeal
 from inventory_view import item_label
-from search_clues import get_scene_clues, total_clues_count
-
-SPOTS = {'AXE_HIDE': (0.76, 0.73), 'newspaper': (0.21, 0.56), 'coin': (0.48, 0.68), 'bottle': (0.31, 0.62), 'letter': (0.26, 0.54), 'rag': (0.82, 0.78), 'Cross': (0.58, 0.48), 'Testament': (0.36, 0.58)}
-
-def spot_pos(key, idx, rect, rel=None):
-    if rel: return (int(rect.x + rect.w * rel[0]), int(rect.y + rect.h * rel[1]))
-    for k, (rx, ry) in SPOTS.items():
-        if k in key: return (int(rect.x + rect.w * rx), int(rect.y + rect.h * ry))
-    pts = [(0.28, 0.62), (0.65, 0.58), (0.45, 0.74), (0.74, 0.46)]
-    rx, ry = pts[idx % len(pts)]
-    return (int(rect.x + rect.w * rx), int(rect.y + rect.h * ry))
+from search_clues import get_scene_clues, total_clues_count, item_spot
 
 class SearchView:
     def __init__(self, res, i18n):
-        self.res, self.i18n, self.btn_close, self.spots, self.scene_r = res, i18n, None, list(), pygame.Rect(0,0,1,1); self.open_ts, self.last_loc = 0, ""
+        self.res, self.i18n, self.btn_close, self.spots, self.scene_r = res, i18n, None, list(), pygame.Rect(0,0,1,1); self.open_ts, self.last_loc, self.ping, self.big = 0, "", None, None
     def bonus_left(self): return max(0.0, 15.0 - (pygame.time.get_ticks() - self.open_ts) / 1000.0)
     def draw(self, surf, state, mpos):
         if state.location != self.last_loc or not self.open_ts: self.last_loc, self.open_ts = state.location, pygame.time.get_ticks()
@@ -31,37 +21,48 @@ class SearchView:
         if sc_img: surf.blit(sc_img, self.scene_r.topleft)
         pygame.draw.rect(surf, (115, 94, 52), self.scene_r, 2, border_radius=8)
         done = set(getattr(state, 'searched_clues', list()))
-        entries = [('ITEM', i['name'], item_label(i['name'], pt), None, '') for i in state.available_items()]
+        def spot(n, i): x, y, h_pt, h_en = item_spot(state.location, n, i); return [x, y], (h_pt if pt else h_en)
+        entries = [('ITEM', i['name'], item_label(i['name'], pt), *spot(i['name'], n)) for n, i in enumerate(state.available_items())]
         if 'Garret' in state.location and 'axe' not in ' '.join(state.inventory).lower() and 'axe' not in ' '.join(state.collected_items):
-            entries.append(('AXE_HIDE', 'AXE_HIDE', 'Machado sob o sofa' if pt else 'Axe under sofa', None, ''))
+            entries.append(('AXE_HIDE', 'AXE_HIDE', 'Algo pesado' if pt else 'Something heavy', *spot('AXE_HIDE', 0)))
         all_clues = get_scene_clues(state.location)
-        for cid, kind, rel, t_pt, t_en, d_pt, d_en, stat, val in all_clues:
-            if cid not in done: entries.append((kind, cid, t_pt if pt else t_en, rel, (d_pt if pt else d_en, stat, val)))
+        for c in all_clues:
+            if c['id'] not in done: entries.append((c['kind'], c['id'], c['pt' if pt else 'en'], c['pos'], (c['d_pt' if pt else 'd_en'], c['stat'], c['val'])))
         self.spots = list()
         for idx, (kind, key, lbl, rel, extra) in enumerate(entries):
-            px, py = spot_pos(key, idx, self.scene_r, rel)
-            self.spots.append((kind, key, lbl, pygame.Rect(px - 28, py - 28, 56, 56), extra))
+            px, py = int(self.scene_r.x + self.scene_r.w * rel[0]), int(self.scene_r.y + self.scene_r.h * rel[1])
+            self.spots.append((kind, key, lbl, pygame.Rect(px - 34, py - 34, 68, 68), extra))
         ix, iw = mx + 784, mw - 816; draw_panel(surf, (ix, my+76, iw, mh-108), (15, 14, 13, 242)); pygame.draw.rect(surf, (82, 68, 44), (ix, my+76, iw, mh-108), 1, border_radius=8)
-        surf.blit(self.res.f_sub.render('INVESTIGACAO OCULTA' if pt else 'BLIND INVESTIGATION', True, C_GOLD), (ix + 18, my + 92))
-        prog = f"Colecao: {len(done)}/{total_clues_count()}" if pt else f"Collection: {len(done)}/{total_clues_count()}"; surf.blit(self.res.f_ui_sm.render(prog, True, (145,210,155)), (ix+18, my+122))
-        rem_txt = (f"Vestigios ocultos aqui: {len(entries)}" if pt else f"Hidden traces here: {len(entries)}") if entries else self.i18n.t('search.empty')
+        surf.blit(self.res.f_sub.render('INVESTIGAÇÃO OCULTA' if pt else 'BLIND INVESTIGATION', True, C_GOLD), (ix + 18, my + 92))
+        prog = f"Coleção: {len(done)}/{total_clues_count()}" if pt else f"Collection: {len(done)}/{total_clues_count()}"; surf.blit(self.res.f_ui_sm.render(prog, True, (145,210,155)), (ix+18, my+122))
+        rem_txt = (f"Vestígios ocultos aqui: {len(entries)}" if pt else f"Hidden traces here: {len(entries)}") if entries else self.i18n.t('search.empty')
         surf.blit(self.res.f_ui_sm.render(rem_txt, True, C_GOLD if entries else C_MUTED), (ix + 18, my + 146))
-        inst = 'Dica: observe pontos suspeitos. Achar antes de 15s da +1 R e -2% Paranoia!' if pt else 'Tip: inspect suspicious spots. Finding within 15s grants +1 R & -2% Paranoia!'
+        inst = 'Dica: observe pontos suspeitos. Achar antes de 15s dá +1 R e -2% Paranoia!' if pt else 'Tip: inspect suspicious spots. Finding within 15s grants +1 R & -2% Paranoia!'
         bl = self.bonus_left(); yk = my + 170
         if entries and bl > 0:
-            bt = f"Bonus Rapidez: {bl:.1f}s (+1 R)" if pt else f"Speed Bonus: {bl:.1f}s (+1 R)"
+            bt = f"Bônus Rapidez: {bl:.1f}s (+1 R)" if pt else f"Speed Bonus: {bl:.1f}s (+1 R)"
             surf.blit(self.res.f_ui_sm.render(bt, True, (245, 205, 105)), (ix + 18, yk)); yk += 22
         if self.spots:
-            sd = ("esquerda" if self.spots[0][3].x < self.scene_r.centerx else "direita") if pt else ("left" if self.spots[0][3].x < self.scene_r.centerx else "right")
-            ht = f"Intuicao: vestigio a {sd} ({self.spots[0][2].lower()})." if pt else f"Intuition: trace to the {sd} ({self.spots[0][2].lower()})."
-            for l in wrap_text(ht, self.res.f_ui_sm, iw - 36)[:2]: surf.blit(self.res.f_ui_sm.render(l, True, (215, 195, 145)), (ix + 18, yk)); yk += 20
+            f = self.spots[0]; sd = ("esquerda" if self.spots[0][3].x < self.scene_r.centerx else "direita") if pt else ("left" if self.spots[0][3].x < self.scene_r.centerx else "right")
+            where = f'{f[2].lower()}, {f[4]}' if f[0] in ('ITEM', 'AXE_HIDE') else f[2].lower()
+            ht = f"Intuição: algo à {sd} ({where})." if pt else f"Intuition: something to the {sd} ({where})."
+            for l in wrap_text(ht, self.res.f_ui_sm, iw - 36)[:3]: surf.blit(self.res.f_ui_sm.render(l, True, (215, 195, 145)), (ix + 18, yk)); yk += 20
         yk += 4
         for l in wrap_text(inst, self.res.f_italic, iw - 36)[:4]: surf.blit(self.res.f_italic.render(l, True, C_TEXT), (ix + 18, yk)); yk += 22
-        found_lbls = [t_pt if pt else t_en for cid, _, _, t_pt, t_en, _, _, _, _ in all_clues if cid in done]
+        found_lbls = [c['pt' if pt else 'en'] for c in all_clues if c['id'] in done]
         if found_lbls:
-            yk += 12; surf.blit(self.res.f_ui_sm.render('JA EXAMINADO AQUI:' if pt else 'EXAMINED HERE:', True, C_GOLD), (ix + 18, yk)); yk += 22
+            yk += 12; surf.blit(self.res.f_ui_sm.render('JÁ EXAMINADO AQUI:' if pt else 'EXAMINED HERE:', True, C_GOLD), (ix + 18, yk)); yk += 22
             for fl in found_lbls[:5]:
-                for l in wrap_text('v ' + fl, self.res.f_ui_sm, iw - 36)[:2]: surf.blit(self.res.f_ui_sm.render(l, True, (130, 200, 140)), (ix + 18, yk)); yk += 20
+                for l in wrap_text('- ' + fl, self.res.f_ui_sm, iw - 36)[:2]: surf.blit(self.res.f_ui_sm.render(l, True, (130, 200, 140)), (ix + 18, yk)); yk += 20
         if self.scene_r.collidepoint(mpos):
-            pygame.draw.circle(surf, (195, 175, 130), mpos, 20, 2)
-            pygame.draw.line(surf, (195, 175, 130), (mpos[0] + 14, mpos[1] + 14), (mpos[0] + 25, mpos[1] + 25), 3)
+            self._lens(surf, state, mpos)
+        if self.ping and pygame.time.get_ticks() - self.ping[1] < 450:
+            k = (pygame.time.get_ticks() - self.ping[1]) / 450.0; pygame.draw.circle(surf, (225, 200, 140), self.ping[0], int(12 + 46 * k), max(1, int(4 * (1 - k))))
+    def _lens(self, surf, state, mpos, r=62, z=1.8):
+        """Lupa de verdade: amplia o trecho da pintura sob o cursor."""
+        f = match_asset(SCENES, state.location, 'bg_garret.png'); sw, sh = int(self.scene_r.w * z), int(self.scene_r.h * z)
+        if not self.big or self.big[0] != f: self.big = (f, pygame.transform.smoothscale(pygame.image.load(str(self.res.path('cenarios/' + f))).convert(), (sw, sh)))
+        cx, cy = int((mpos[0] - self.scene_r.x) * z), int((mpos[1] - self.scene_r.y) * z); g = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)
+        g.blit(self.big[1], (0, 0), (cx - r, cy - r, r * 2, r * 2)); m = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA); pygame.draw.circle(m, (255, 255, 255, 255), (r, r), r); g.blit(m, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+        pygame.draw.line(surf, (58, 40, 24), (mpos[0] + 44, mpos[1] + 44), (mpos[0] + 84, mpos[1] + 84), 11); surf.blit(g, (mpos[0] - r, mpos[1] - r))
+        pygame.draw.circle(surf, (60, 46, 26), mpos, r + 3, 5); pygame.draw.circle(surf, (205, 172, 100), mpos, r + 1, 2)

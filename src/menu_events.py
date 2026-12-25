@@ -1,6 +1,7 @@
 import sys, pygame
 from game_state import GameState
-from save_system import has_save, save_game, load_game
+from save_system import has_save, save_game, load_game, backup_save
+from dialogue_flow import start_talk
 from telemetry import log_event
 from manuscript import export_book
 from game_actions import apply_display, refresh_env, switch_lang
@@ -21,13 +22,15 @@ def handle_opt(g, ev):
             elif k == 'TAGS': g.cfg.show_tags=not g.cfg.show_tags; g.cfg.save()
             elif k == 'RESET': g.cfg.reset(True); g.cfg.apply(g.res); g.i18n.load(g.cfg.lang); g.win_surf=apply_display(g.cfg)
 
+def new_game(g):
+    backup_save(); g.state = GameState(g.i18n.lang); save_game(g.state); g.v_intro.start(); g.mode = 'INTRO'; log_event('NEW_GAME')
+
 def handle_intro_choice(g, res_ch):
-    refresh_env(g, True); g.res.play_music('st_petersburg_ambience')
+    refresh_env(g, True)
     raz = [k for k in g.state.chars if 'Razumikhin' in k][0]
     if res_ch == 'OPEN':
         g.state.razumikhin_visited = True; g.state.traits['empathy'] = min(100, g.state.traits['empathy'] + 10)
-        gr = g.state.chars[raz]['greeting']; g.v_dia.start(raz, gr)
-        g.state.add_log(f'Opened the door to {raz}.'); g.state.add_story(raz, gr); g.mode = 'DIA'
+        g.state.add_log(f'Opened the door to {raz}.'); start_talk(g, raz)
     else:
         g.state.departed_npcs.add(raz); g.state.traits['paranoia'] = min(100, g.state.traits['paranoia'] + 12); g.state.traits['pride'] = min(100, g.state.traits['pride'] + 10)
         g.state.add_log('Kept the garret door locked in silence until Razumikhin left.')
@@ -47,17 +50,23 @@ def handle_menu_group(g, ev):
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_books.sel_idx, g.v_books.scroll = idx, 0
         return True
     if g.mode == 'END':
-        for act, b in getattr(g, 'end_btns', list()):
+        for act, b in list(g.v_story.btns):
             if b.clicked(ev):
                 if act == 'READ_BOOK': g.res.play_sfx('sfx_pena'); g.books_return = 'END'; g.v_books.open(g.last_book); g.mode = 'BOOKS'
                 elif act == 'EXPORT_BOOK': g.res.play_sfx('sfx_pena'); g.notify(f'Livro salvo: {export_book(g.last_book or g.state)}')
-                elif act == 'MENU': g.state = None; g.res.play_music('main_theme'); g.mode = 'MENU'
+                elif act == 'MENU': g.state = None; g.mode = 'MENU'
         return True
     if g.mode == 'MENU':
         if g.v_menu.btn_cont and g.v_menu.btn_cont.clicked(ev):
-            if has_save(): g.state = GameState(g.i18n.lang); load_game(g.state); g.i18n.load(g.state.lang); refresh_env(g, True); g.res.play_music('st_petersburg_ambience'); g.mode = 'EXP'
+            if has_save():
+                st = GameState(g.i18n.lang)
+                if load_game(st): g.state = st; st.load_lang(g.i18n.lang); g.mode = 'EXP'; refresh_env(g, True)
+                else: g.notify('O arquivo salvo está danificado.' if g.i18n.lang == 'pt' else 'The save file is damaged.')
             else: g.notify('Nenhum jogo salvo encontrado.' if g.i18n.lang == 'pt' else 'No saved game found.')
-        elif g.v_menu.btn_start and g.v_menu.btn_start.clicked(ev): g.state = GameState(g.i18n.lang); save_game(g.state); g.v_intro.start(); g.mode = 'INTRO'; log_event('NEW_GAME')
+        elif g.v_menu.btn_start and g.v_menu.btn_start.clicked(ev):
+            pt = g.i18n.lang == 'pt'
+            if has_save(): g.ask('Começar de novo?' if pt else 'Start over?', 'A jornada salva será substituída. Uma cópia fica guardada na pasta saves.' if pt else 'The saved journey will be replaced. A copy is kept in the saves folder.', 'NOVO JOGO' if pt else 'NEW GAME', lambda: new_game(g))
+            else: new_game(g)
         elif g.v_menu.btn_books and g.v_menu.btn_books.clicked(ev): g.res.play_sfx('sfx_pena'); g.books_return = 'MENU'; g.v_books.open(); g.mode = 'BOOKS'
         elif g.v_menu.btn_ach and g.v_menu.btn_ach.clicked(ev): g.res.play_sfx('sfx_pena'); g.mode = 'ACH'
         elif g.v_menu.btn_opt and g.v_menu.btn_opt.clicked(ev): g.opt_return = 'MENU'; g.mode = 'OPT'

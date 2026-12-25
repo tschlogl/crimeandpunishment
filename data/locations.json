@@ -50,7 +50,8 @@
         "description": "Sonya Marmeladova's room at the Kapernaumovs' is surprisingly large, though the ceiling is oppressively low, giving it a barn-like feeling. It's an irregularly shaped space, with a sharp angle cutting into one wall. Furnishings are meager: a plain wooden bed with a thin blanket, a simple table, a few mismatched chairs, and a small, battered chest of drawers. On the table, a well-worn copy of the New Testament is often visible, a testament to her deep faith. Despite its bareness and poverty, there's a sense of desperate tidiness, a quiet battle against encroaching squalor. The room is filled with a palpable atmosphere of sorrow, faith, and profound suffering.",
         "exits": {
             "Haymarket Square": "Leave the quiet sorrow of the room and return to the jarring noise of Haymarket Square.",
-            "Katerina Ivanovna's Apartment": "A short, grim walk takes you to the even more chaotic dwelling of Katerina Ivanovna."
+            "Katerina Ivanovna's Apartment": "A short, grim walk takes you to the even more chaotic dwelling of Katerina Ivanovna.",
+            "Svidrigaïlov's Lodging": "The neighbouring door, along the same corridor."
         },
         "items_present": [],
         "time_effects": {

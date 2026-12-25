@@ -1,3 +1,14 @@
+## Patch 032 (2026-12-25) - Partida Jogavel do Comeco ao Fim, Retratos Vivos & Tres Finais
+* **Personagens:** Dunia e Pulqueria usam os proprios retratos (antes aparecia o de Rodion), so entram a partir do dia 2, e o vinculo delas voltou a contar. Nomes em portugues na interface. Recorte limpo em todos os retratos: sem moldura branca, sem furos no xale e sem o fundo branco do oficial Volkov (portrait_cut.py).
+* **Dialogo (dialogue_flow.py, dialogue_view.py, data/dialogue_beats.json):** opcoes sempre presentes e sem repetir na mesma conversa, saudacoes que variam, falas escritas por personagem quando a IA falha ou se repete, resposta da IA aplicada so na thread principal.
+* **IA (lm_studio.py):** escolhe sozinha o modelo (o que ja estiver carregado, senao o menor instalado), resposta em formato fixo, deteccao de repeticao com nova tentativa, e tom duro so quando o texto tem sinal disso.
+* **Peso das falas (impact.py):** diante de Porfiri, Ilia e Volkov a redencao so sobe com culpa ou suplica. Vinculo sobe cada vez mais devagar e cai com hostilidade. Fala digitada vale 1,5x. Tracos acima de 80% mudam as contas. Confissao digitada tem consequencia.
+* **Finais:** confissao publica (praca, delegacia ou com Sonia, a partir do dia 3), pacto com Porfiri e captura, todos com confirmacao e tela propria (story_view.py).
+* **Exploracao:** pistas e objetos reposicionados onde a pintura e a dica dizem (data/clues.json, data/item_spots.json), lupa que amplia, predio da usuraria com cenario proprio, quarto de Svidrigailov acessivel.
+* **Tempo e viagem:** viajar de madrugada vira o dia, o mapa avisa antes, e os eventos dos dias 2 a 7 foram refeitos em data/day_events.json (o modulo day_events.py nao existia mais).
+* **Imersao (scene_fx.py, portrait_fx.py, hud_fx.py):** luz por periodo, velas tremulas, poeira, chuva, neblina, fumaca, febre com batimento, respiracao e troca de emocao nos retratos, passagem entre lugares e cartela do amanhecer.
+* **Save:** guarda pistas e conversas, copia o jogo anterior em slot1_anterior.json ao comecar outro, migra saves antigos e nao quebra com arquivo danificado ou ocupado. build.bat preserva os saves do executavel.
+
 ## Patch 031 (2026-12-23) - Trilha Classica Dinamica, Dialogo Limpo & Exploracao Recompensadora
 * **Trilha Sonora Classica Dinamica (src/dynamic_audio.py, ssets/audio/*.ogg):** 7 composicoes classicas em dominio publico (Chopin, Mussorgsky, Beethoven, Tchaikovsky e Bach) alternando com crossfade conforme cena, turno e tensao.
 * **Dialogos & Retratos (src/lm_studio.py, src/dialogue_view.py):** Limpeza total de tags internas na resposta da IA, preservacao da saudacao inicial, opcoes na voz de Raskolnikov e suavizacao das bordas dos retratos.

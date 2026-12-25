@@ -10,15 +10,16 @@ class SettingsManager:
     def __init__(self):
         self.reset(save_now=False)
         if CFG_FILE.exists():
-            d = json.loads(CFG_FILE.read_text(encoding='utf-8'))
+            try: d = json.loads(CFG_FILE.read_text(encoding='utf-8'))
+            except ValueError: d = {}
             self.music_vol, self.sfx_vol = d.get('music_vol',0.35), d.get('sfx_vol',0.70)
             self.display_mode = 'borderless' if d.get('display_mode') in ('borderless','full') else 'win'
             self.res_wh = tuple(d.get('res_wh', list(detect_win_res())))
-            self.lang, self.text_speed, self.show_hints = d.get('lang','en'), d.get('text_speed','norm'), d.get('show_hints',True)
+            self.lang, self.text_speed, self.show_hints, self.show_tags = d.get('lang','en'), d.get('text_speed','norm'), d.get('show_hints',True), d.get('show_tags',True)
     def reset(self, save_now=True):
         self.music_vol, self.sfx_vol, self.display_mode, self.res_wh, self.lang, self.text_speed, self.show_hints, self.show_tags = 0.35, 0.70, 'borderless', detect_win_res(), 'en', 'norm', True, True
         if save_now: self.save()
-    def char_delay(self): return {'slow':65,'norm':38,'fast':0}.get(self.text_speed,38)
+    def char_delay(self): return {'slow':48,'norm':24,'fast':0}.get(self.text_speed,24)
     def apply(self, res):
         res.audio.set_volume(self.music_vol)
         for k, s in res.sounds.items(): s.set_volume(self.sfx_vol * (0.35 if k=='sfx_pena' else 1.0))

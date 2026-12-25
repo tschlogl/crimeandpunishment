@@ -1,35 +1,28 @@
 import random
 
 TONE_MAP = {
-    'HOSTILE': ('pride', 'Persuasion'), 'DEFIANT': ('pride', 'Persuasion'),
-    'RATIONAL': ('rationalism', 'Academia'), 'PHILOSOPHICAL': ('rationalism', 'Academia'),
-    'EMPATHIC': ('empathy', 'Persuasion'), 'CONCERNED': ('empathy', 'Persuasion'),
-    'GUILTY': ('guilt', 'Observation'), 'PLEADING': ('guilt', 'Observation'),
-    'PARANOID': ('paranoia', 'Streetwise'), 'ANXIOUS': ('paranoia', 'Streetwise'),
+    'HOSTILE': ('pride', 'Persuasion'), 'DEFIANT': ('pride', 'Persuasion'), 'ACCUSATORY': ('pride', 'Observation'), 'DIRECT': ('pride', 'Persuasion'),
+    'RATIONAL': ('rationalism', 'Academia'), 'PHILOSOPHICAL': ('rationalism', 'Academia'), 'FORMAL': ('rationalism', 'Academia'),
+    'EMPATHIC': ('empathy', 'Persuasion'), 'CONCERNED': ('empathy', 'Persuasion'), 'PROTECTIVE': ('empathy', 'Persuasion'), 'POLITE': ('rationalism', 'Persuasion'),
+    'GUILTY': ('guilt', 'Observation'), 'PLEADING': ('guilt', 'Observation'), 'SAD': ('guilt', 'Observation'), 'DESPERATE': ('guilt', 'Persuasion'), 'FATALISTIC': ('guilt', 'Academia'),
+    'PARANOID': ('paranoia', 'Streetwise'), 'ANXIOUS': ('paranoia', 'Streetwise'), 'EVASIVE': ('paranoia', 'Streetwise'), 'CAUTIOUS': ('paranoia', 'Observation'), 'DELIRIOUS': ('paranoia', 'Streetwise'),
 }
+TONE_PT = {'HOSTILE': 'HOSTIL', 'DEFIANT': 'DESAFIADOR', 'ACCUSATORY': 'ACUSADOR', 'DIRECT': 'DIRETO', 'RATIONAL': 'RACIONAL', 'PHILOSOPHICAL': 'FILOSÓFICO',
+           'FORMAL': 'FORMAL', 'EMPATHIC': 'EMPÁTICO', 'CONCERNED': 'ATENCIOSO', 'PROTECTIVE': 'PROTETOR', 'POLITE': 'EDUCADO', 'GUILTY': 'CULPADO', 'PLEADING': 'SUPLICANTE',
+           'SAD': 'TRISTE', 'DESPERATE': 'DESESPERADO', 'FATALISTIC': 'FATALISTA', 'PARANOID': 'PARANOICO', 'ANXIOUS': 'ANSIOSO', 'EVASIVE': 'EVASIVO', 'CAUTIOUS': 'CAUTELOSO', 'DELIRIOUS': 'DELIRANTE'}
+
+
+def tone_label(tone, pt): return TONE_PT.get(tone, tone) if pt else tone
+
 
 def check_chance(state, npc, tone):
     tr_k, sk_k = TONE_MAP.get(tone, ('rationalism', 'Academia'))
-    tr_v = state.traits.get(tr_k, 40)
     sk_v = state.chars.get('Rodion Raskolnikov', {}).get('skills', {}).get(sk_k, 1) * 8
-    diff = 70 if any(k in (npc or '') for k in ('Porfiry', 'Svidrigailov')) else (55 if any(k in (npc or '') for k in ('Ilya', 'Katerina')) else 45)
-    return max(15, min(95, 50 + (tr_v - diff) + sk_v))
+    diff = 60 if any(k in (npc or '') for k in ('Porfiry', 'Svidrigailov')) else (50 if any(k in (npc or '') for k in ('Ilya', 'Katerina', 'Volkov')) else 40)
+    bond = (state.relations.get(npc, {}).get('fam', 15) - 30) // 5
+    return max(15, min(95, 50 + (state.traits.get(tr_k, 40) - diff) + sk_v + bond))
 
-def roll_dialogue_check(g, npc, tone):
-    pct = check_chance(g.state, npc, tone)
-    ok = (random.randint(1, 100) <= pct)
-    pt = (g.state.lang == 'pt')
-    if ok:
-        if tone in ('EMPATHIC', 'CONCERNED', 'GUILTY', 'PLEADING'):
-            g.state.redemption = min(100, g.state.redemption + 3)
-        else:
-            g.state.suspicion = max(0, g.state.suspicion - 2)
-        g.state.update_relation(npc, 3, 0)
-        g.notify(f"{'Teste de Pericia SUCESSO' if pt else 'Skill Check SUCCESS'} ({pct}%)")
-    else:
-        if any(k in (npc or '') for k in ('Porfiry', 'Ilya')):
-            g.state.suspicion = min(100, g.state.suspicion + 2)
-        else:
-            g.state.traits['paranoia'] = min(100, g.state.traits.get('paranoia', 0) + 3)
-        g.notify(f"{'Teste de Pericia FALHA' if pt else 'Skill Check FAILED'} ({pct}%)")
-    return ok, pct
+
+def roll_check(state, npc, tone):
+    pct = check_chance(state, npc, tone)
+    return random.randint(1, 100) <= pct, pct

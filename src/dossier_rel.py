@@ -1,5 +1,5 @@
 import pygame
-from game_state import loc_label, CHARS_DIR, SCENES, match_asset
+from game_state import loc_label, npc_label, CHARS_DIR, SCENES, match_asset
 from ui_widgets import wrap_text
 from canon_tracker import canon_report
 
@@ -23,7 +23,7 @@ def draw_relations(view, surf, state, mx, my):
         name = npcs[idx]; kn = name in met; sel = (idx == view.sel_npc); r = pygame.Rect(px, yk, pw, 31)
         s_r = pygame.Surface((r.w, r.h), pygame.SRCALPHA); s_r.fill((165, 138, 96, 135 if sel else 55)); surf.blit(s_r, r.topleft)
         pygame.draw.rect(surf, INK_RED if sel else (150, 130, 100), r, 2 if sel else 1, border_radius=5)
-        disp = name if kn else view.i18n.t('prof.unknown')
+        disp = npc_label(name, state.lang == 'pt') if kn else view.i18n.t('prof.unknown')
         surf.blit(view.res.f_ui_sm.render(disp, True, INK_RED if (sel and kn) else INK), (r.x + 10, r.y + 6))
         if kn and rels.get(name, {}).get('susp', 0) > 0:
             st = view.res.f_ui_sm.render(f"{rels[name]['susp']}%", True, INK_RED); surf.blit(st, (r.right - st.get_width() - 10, r.y + 6))

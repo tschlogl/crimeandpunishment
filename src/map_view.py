@@ -1,9 +1,9 @@
 import math, pygame
-from game_state import SCENES, CHARS_DIR, match_asset, loc_label
+from game_state import SCENES, CHARS_DIR, match_asset, loc_label, npc_label
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 
-COORDS = {'Stairwell':(124,180),'Garret':(108,152),'Courtyard':(355,335),'Haymarket':(510,360),'Tavern':(430,455),'Bridge':(595,255),'Pawnbroker':(305,110),'Apartment Building':(395,180),'Sonya':(675,395),'Katerina':(730,470),'Porfiry':(740,120),'Police Station':(635,165),'Pulcheria':(535,490),'Lodging':(745,295)}
+COORDS = {'Stairwell':(124,180),'Garret':(108,152),'Courtyard':(355,335),'Haymarket':(510,360),'Tavern':(430,455),'Bridge':(595,255),'Apartment Building':(395,180),'Pawnbroker':(305,110),'Sonya':(675,395),'Katerina':(730,470),'Porfiry':(740,120),'Police Station':(635,165),'Pulcheria':(535,490),'Lodging':(745,295)}
 
 def loc_xy(name):
     for k, xy in COORDS.items():
@@ -37,7 +37,7 @@ def draw_avatar_badge(surf, res, npc, cx, cy, r=12):
 
 class MapView:
     def __init__(self, res, i18n):
-        self.res, self.i18n, self.btn_close, self.btn_go, self.pins, self.sel_loc, self.sel_cost = res, i18n, None, None, list(), None, 0
+        self.res, self.i18n, self.btn_close, self.btn_go, self.pins, self.sel_loc, self.sel_cost = res, i18n, None, None, list(), None, 0; self.pinned = None
     def draw(self, surf, state, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0))
         mx, my, mw, mh = 60, 72, w - 120, h - 102; draw_panel(surf, (mx,my,mw,mh), (22,19,16,252))
@@ -59,7 +59,6 @@ class MapView:
         for lname in state.locs:
             px, py = loc_xy(lname); px += mx; py += my; is_cur = (lname == state.location); is_ex = (lname in exits); is_kn = (lname in known)
             r = pygame.Rect(px - 13, py - 13, 26, 26); hov = r.collidepoint(mpos)
-            if hov and is_kn: self.sel_loc = lname
             col = C_GOLD if is_cur else ((185, 48, 42) if is_ex else ((68, 132, 92) if is_kn else (82, 74, 64)))
             rad = 11 if (hov or lname == self.sel_loc) else 8
             pygame.draw.circle(surf, (20, 16, 12), (px, py), rad + 2); pygame.draw.circle(surf, col, (px, py), rad)
@@ -76,17 +75,19 @@ class MapView:
         if sc_img: surf.blit(sc_img, (ix + 14, my + 88))
         surf.blit(self.res.f_title.render(loc_label(self.sel_loc, pt), True, C_GOLD), (ix + 16, my + 258))
         yt = my + 292
-        for l in wrap_text(state.locs[self.sel_loc].get('description', ''), self.res.f_italic, iw - 32)[:4]:
+        for l in wrap_text(state.locs[self.sel_loc].get('description', ''), self.res.f_italic, iw - 32)[:9 if not known_npcs_at(state, self.sel_loc) else 7]:
             surf.blit(self.res.f_italic.render(l, True, C_TEXT), (ix + 16, yt)); yt += 22
         here_npcs = known_npcs_at(state, self.sel_loc)
         if here_npcs:
             yt += 6; surf.blit(self.res.f_ui_sm.render('Presentes neste turno:' if pt else 'Present this turn:', True, C_GOLD), (ix + 16, yt)); yt += 22
             for npc_h in here_npcs[:2]:
                 draw_avatar_badge(surf, self.res, npc_h, ix + 28, yt + 11, 11)
-                surf.blit(self.res.f_sub.render(npc_h, True, C_TEXT), (ix + 46, yt + 2)); yt += 26
+                surf.blit(self.res.f_sub.render(npc_label(npc_h, pt), True, C_TEXT), (ix + 46, yt + 2)); yt += 26
         self.btn_go = None; self.sel_cost = travel_cost(state.location, self.sel_loc, exits)
         if self.sel_loc != state.location and self.sel_loc in known:
-            c_txt = (f" (+{self.sel_cost} {'Periodo' if pt else 'Period'}{'s' if self.sel_cost>1 else ''})" if self.sel_cost > 0 else (" (Curto)" if pt else " (Nearby)"))
+            if self.sel_cost and state.turn_idx + self.sel_cost > 3:
+                surf.blit(self.res.f_ui_sm.render('Você chegará só no dia seguinte.' if pt else 'You will only arrive the next day.', True, (224, 140, 110)), (ix + 16, my + mh - 112))
+            c_txt = (f" (+{self.sel_cost} {'Período' if pt else 'Period'}{'s' if self.sel_cost>1 else ''})" if self.sel_cost > 0 else (" (Curto)" if pt else " (Nearby)"))
             self.btn_go = Button((ix + 16, my + mh - 88, iw - 32, 42), self.i18n.t('map.travel') + c_txt, self.res.f_ui_sm, fg=C_GOLD, align='center')
             self.btn_go.draw(surf, mpos)
         else:

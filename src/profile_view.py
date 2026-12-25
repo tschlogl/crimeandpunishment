@@ -4,8 +4,8 @@ from dossier_rel import INK, INK_RED, draw_relations, draw_places
 from canon_tracker import canon_report
 
 SPECS = [('pride',(175,38,38),'raiva'),('rationalism',(28,84,152),'neutro'),('empathy',(28,122,64),'aliviado'),('guilt',(115,46,148),'triste'),('paranoia',(170,92,20),'desconfiado')]
-GUIDE_PT = [('pride','Orgulho: Fala hostil/desafiadora (-2% Susp.); >85% bloqueia Confissao.'),('rationalism','Racionalismo: Fala logica/filosofica (+Academia, -2% Susp.).'),('empathy','Empatia: Fala solidaria (+Persuasao, +3% Redencao).'),('guilt','Culpa: Fala de remorso (+Observacao, +3% Red.; >=80% abre Confissao).'),('paranoia','Paranoia: Fala defensiva (+Ruas, -2% Susp.; falha eleva Paranoia).')]
-GUIDE_EN = [('pride','Pride: Hostile/defiant checks (-2% Susp.); >85% blocks Confession.'),('rationalism','Rationalism: Logical checks (+Academia, -2% Susp.).'),('empathy','Empathy: Caring checks (+Persuasion, +3% Redemption).'),('guilt','Guilt: Remorse checks (+Observation, +3% Red.; >=80% aids Confession).'),('paranoia','Paranoia: Guarded checks (+Streetwise, -2% Susp.; fail raises Paranoia).')]
+GUIDE_PT = [('pride','Orgulho: fala hostil ou desafiadora. Acima de 85%, impede a confissão.'),('rationalism','Racionalismo: fala lógica ou filosófica. Usa Academia.'),('empathy','Empatia: fala solidária. Usa Persuasão e cria vínculo.'),('guilt','Culpa: fala de remorso. Usa Observação e abre a confissão.'),('paranoia','Paranoia: fala defensiva. Usa Ruas; falhar aumenta a suspeita.')]
+GUIDE_EN = [('pride','Pride: hostile or defiant lines. Above 85% it blocks confession.'),('rationalism','Rationalism: logical lines. Uses Academia.'),('empathy','Empathy: caring lines. Uses Persuasion and builds bonds.'),('guilt','Guilt: remorseful lines. Uses Observation, opens confession.'),('paranoia','Paranoia: guarded lines. Uses Streetwise; failing raises suspicion.')]
 
 class CloseSeal:
     def __init__(self, rect, font, bg, fg):
@@ -55,10 +55,10 @@ class ProfileView:
         sk = getattr(state, 'chars', {}).get('Rodion Raskolnikov', {}).get('skills', {})
         sk_s = f"Acad {sk.get('Academia',1)} | Pers {sk.get('Persuasion',1)} | Obs {sk.get('Observation',1)} | {'Ruas' if pt else 'Street'} {sk.get('Streetwise',1)}"
         c_sc, c_vd, _ = canon_report(state); ok_c = state.can_confess() if hasattr(state, 'can_confess') else False
-        st_c = ('Confissao: PRONTA' if ok_c else 'Confissao: Bloqueada (Red>=75% & Culpa>=80%)') if pt else ('Confession: READY' if ok_c else 'Confession: Locked (Red>=75% & Guilt>=80%)')
-        for idx_s, (tx_s, cl_s) in enumerate([(f"{'Pericias (+8%/nv)' if pt else 'Skills (+8%/lv)'}: {sk_s}", (225,215,195)), (f"{'Canone' if pt else 'Canon'}: {c_sc}% ({c_vd})", C_GOLD), (st_c, (110,205,135) if ok_c else (215,120,110))]):
+        st_c = ('Confissão: PRONTA' if ok_c else 'Confissão: dia 3+, redenção 75%, culpa 80%') if pt else ('Confession: READY' if ok_c else 'Confession: day 3+, redemption 75%, guilt 80%')
+        for idx_s, (tx_s, cl_s) in enumerate([(f"{'Perícias (+8%/nv)' if pt else 'Skills (+8%/lv)'}: {sk_s}", (225,215,195)), (f"{'Cânone' if pt else 'Canon'}: {c_sc}% ({c_vd})", C_GOLD), (st_c, (110,205,135) if ok_c else (215,120,110))]):
             surf.blit(self.res.f_ui_sm.render(tx_s, True, cl_s), (mx + 196, my + 462 + idx_s * 28))
-        cx, cy, rad = mx + 744, my + 216, 66; angs = [-math.pi/2 + i * 2 * math.pi / 5 for i in range(5)]
+        cx, cy, rad = mx + 762, my + 214, 62; angs = [-math.pi/2 + i * 2 * math.pi / 5 for i in range(5)]
         for pct in (0.33, 0.66, 1.0):
             r = rad * pct; pygame.draw.polygon(surf, (150, 132, 106), [(cx+r*math.cos(a), cy+r*math.sin(a)) for a in angs], 1)
         for a in angs: pygame.draw.line(surf, (150, 132, 106), (cx, cy), (cx+rad*math.cos(a), cy+rad*math.sin(a)), 1)
@@ -69,7 +69,7 @@ class ProfileView:
         for i, (k, col, _) in enumerate(SPECS):
             px, py = int(pts[i][0]), int(pts[i][1]); ca, sa = math.cos(angs[i]), math.sin(angs[i])
             short_lbl = self.i18n.t(f'prof.{k}').split('&')[0].strip()
-            lb = self.res.f_ui_sm.render(f'{short_lbl} {traits.get(k,0)}%', True, col)
+            lb = self.res.f_ui_sm.render(f'{short_lbl} {traits.get(k,0)}%', True, tuple(int(c * 0.7) for c in col))
             lx = cx + (rad + 10) * ca - (lb.get_width()//2 if abs(ca)<0.2 else (lb.get_width() if ca<0 else 0))
             ly = cy + (rad + 10) * sa - (18 if sa < -0.5 else (2 if sa > 0.5 else 8))
             hit = pygame.Rect(lx - 4, ly - 3, lb.get_width() + 8, lb.get_height() + 6)
@@ -77,6 +77,6 @@ class ProfileView:
             pygame.draw.circle(surf, col, (px, py), 6 if hov_k==k else 4); surf.blit(lb, (lx, ly))
         yt = my + 326; c_map = dict((k, col) for k, col, _ in SPECS)
         for gk, gtxt in (GUIDE_PT if pt else GUIDE_EN):
-            for l in wrap_text(gtxt, self.res.f_ui_sm, 344)[:2]:
-                surf.blit(self.res.f_ui_sm.render(l, True, c_map[gk] if hov_k in (None, gk) else (130,118,102)), (mx + 602, yt)); yt += 21
+            for l in wrap_text(gtxt, self.res.f_ui_sm, 318)[:2]:
+                surf.blit(self.res.f_ui_sm.render(l, True, tuple(int(c * 0.62) for c in c_map[gk]) if hov_k in (None, gk) else (130,118,102)), (mx + 616, yt)); yt += 21
             yt += 4
