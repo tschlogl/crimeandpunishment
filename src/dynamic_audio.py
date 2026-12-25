@@ -4,7 +4,12 @@ from mind import feeling, level
 
 INDOOR = ('Garret', 'Sonya', 'Katerina', 'Pulcheria', 'Lodging', 'Porfiry', 'Pawnbroker', 'Stairwell', 'Police')
 PLACES = (('Sonya', 'sonia'), ('Katerina', 'familia'), ('Pulcheria', 'familia'), ('Pawnbroker', 'usuraria'), ('Building', 'usuraria'), ('Haymarket', 'praca'), ('Bridge', 'praca'), ('Lodging', 'svidrigailov'))
-LAYERS = ('st_petersburg_ambience', 'amb_chuva', 'amb_vento', 'amb_zumbido')
+LAYERS = ('st_petersburg_ambience', 'amb_chuva', 'amb_vento', 'amb_zumbido', 'amb_multidao')
+
+
+def crowd(st):
+    """Vozerio: cheio na praca e na taberna, quase nada de madrugada na praca, zero nos outros lugares."""
+    k = next((v for n, v in (('Haymarket', (0.6, 0.75, 0.5, 0.12)), ('Tavern', (0.2, 0.32, 0.42, 0.5))) if n in st.location), None); return k[st.turn_idx] if k else 0.0
 
 
 class DynamicAudioManager:
@@ -44,12 +49,12 @@ class DynamicAudioManager:
         except pygame.error: return
 
     def _ambience(self, g):
-        """(rua, chuva, vento, zumbido), de 0 a 1."""
-        if not g.state: return (0.35, 0.30, 0.15, 0.0)
-        if g.mode == 'NIGHT': e = g.v_night.n['emo'] if g.v_night.n else 'medo'; return (0.05, 0.0, 0.55 if e in ('medo', 'vertigem') else 0.2, 0.75 if e in ('panico', 'paranoia') else 0.3)
-        if g.mode in ('INTRO', 'END', 'DAWN'): return (0.25, 0.0, 0.2, 0.0)
+        """(rua, chuva, vento, zumbido, multidao), de 0 a 1."""
+        if not g.state: return (0.35, 0.30, 0.15, 0.0, 0.0)
+        if g.mode == 'NIGHT': e = g.v_night.n['emo'] if g.v_night.n else 'medo'; return (0.05, 0.0, 0.55 if e in ('medo', 'vertigem') else 0.2, 0.75 if e in ('panico', 'paranoia') else 0.3, 0.0)
+        if g.mode in ('INTRO', 'END', 'DAWN'): return (0.25, 0.0, 0.2, 0.0, 0.0)
         st = g.state; ind = any(k in st.location for k in INDOOR); rain = 1.0 if st.turn_idx == 2 else 0.0; hum = level(st) * (0.55 if feeling(st) in ('panico', 'vertigem') else 0.25)
-        return ((0.18 if ind else 0.8) * (0.5 if st.turn_idx == 3 else 1.0), rain * (0.22 if ind else 0.6), (0.5 if 'Bridge' in st.location else 0.15 if ind else 0.25) * (1.3 if st.turn_idx == 3 else 0.7), hum)
+        return ((0.18 if ind else 0.8) * (0.5 if st.turn_idx == 3 else 1.0), rain * (0.22 if ind else 0.6), (0.5 if 'Bridge' in st.location else 0.15 if ind else 0.25) * (1.3 if st.turn_idx == 3 else 0.7), hum, crowd(st))
 
     def sync(self, g):
         if not pygame.mixer.get_init(): return

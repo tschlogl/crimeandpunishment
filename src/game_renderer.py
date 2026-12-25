@@ -46,7 +46,7 @@ def draw_mode(g, sc, mode, mpos):
             opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('LOAD',g.i18n.t('pause.load'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
             g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False, width=370)
         elif mode == 'DIA':
-            g.v_dia.show_hints, g.v_dia.show_tags, g.v_dia.delay = g.cfg.show_hints, g.cfg.show_tags, g.cfg.char_delay()
+            g.v_dia.show_hints, g.v_dia.show_tags, g.v_dia.own_words, g.v_dia.delay = g.cfg.show_hints, g.cfg.show_tags, g.cfg.own_words, g.cfg.char_delay()
             g.v_dia.draw(sc, mpos, g.state, g.v_exp.scene.tint(g.state), special_opts(g.state, g.v_dia.npc))
         elif mode == 'INV': g.v_inv.draw(sc, g.state, g.v_dia.npc, mpos)
         elif mode == 'TALK': g.v_mod.draw(sc, g.i18n.t('modal.talk'), [(p,npc_label(p, g.state.lang == 'pt'),C_TEXT) for p in g.state.npcs_here()], mpos, empty=g.i18n.t('modal.nobody'))

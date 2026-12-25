@@ -1,5 +1,5 @@
 """Fluxo da conversa: envio, resposta da IA (sempre aplicada na thread principal), verdade, pacto e confissao."""
-import json, random
+import json, random, pygame
 from game_state import BASE
 from impact import turn_effects, apply_effects, is_confession, LAW
 from lm_studio import query_npc_async
@@ -71,11 +71,14 @@ def send_ai(g, txt, typed=False, tone=None, llm=None):
         check, pct = roll_check(s, d.npc, tone); d.show_check(check, pct)
         if check: gain(g, 'check')
         note += ' His words land convincingly on you.' if check else ' His words sound false or clumsy to you.'
-    if typed: g.res.play_sfx('sfx_pena')
+    def judge(t):
+        """Fala digitada passa pelo mesmo teste de pericia de uma fala pronta."""
+        if t in ('NEUTRAL', 'NONSENSE') or npc_truth: return None, ''
+        c = roll_check(s, d.npc, t); return c, (' His words land convincingly on you.' if c[0] else ' His words sound false or clumsy to you.')
     final = d.turns_used >= d.max_turns
     if final: note += ' This is the last exchange: end the conversation naturally in this reply.'
     d.waiting = True; d.scroll = 0; g.dia_token += 1; tok = g.dia_token
-    query_npc_async(s, d.npc, d.history, note, txt, lambda r: g.inbox.put((tok, r, typed, tone, check, final, npc_truth)))
+    query_npc_async(s, d.npc, d.history, note, txt, lambda r: g.inbox.put((tok, r, typed, tone, check, final, npc_truth)), typed and not npc_truth, judge)
     return True
 
 
@@ -96,8 +99,11 @@ def pump_inbox(g):
         tok, r, typed, tone, check, final, truth = g.inbox.get()
         if tok != g.dia_token or not g.state or not g.v_dia.waiting: continue
         d, s = g.v_dia, g.state; tone = tone or r['tone']; pt = s.lang == 'pt'; old_red = s.redemption
-        if typed: s.record_tone(tone); s.record_tone(tone, 0.5)
-        eff = turn_effects(s, d.npc, tone, typed, check, r['reaction']); txt, emo = r['txt'], r['emo']
+        if typed:
+            if r.get('check'): d.show_check(*r['check']); check = r['check'][0]; (gain(g, 'check') if check else None)
+            if tone not in ('NEUTRAL', 'NONSENSE'): s.record_tone(tone)
+            d.read = (tone, pygame.time.get_ticks())
+        eff = turn_effects(s, d.npc, tone, False, check, r['reaction']); txt, emo = r['txt'], r['emo']
         if not txt:
             txt, emo = fallback_line(g, eff, truth)
             if r['err'] != 'repeat' and not g.lm_warned: g.lm_warned = True; g.notify('LM Studio sem resposta: usando as falas escritas do jogo.' if pt else 'LM Studio is not answering: using the written lines.')

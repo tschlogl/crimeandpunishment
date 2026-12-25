@@ -1,6 +1,6 @@
 from dynamic_audio import DynamicAudioManager
 from portrait_cut import clean
-import sys, pygame
+import random, sys, pygame
 from pathlib import Path
 BASE = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
 ASSETS = BASE / 'assets'
@@ -17,12 +17,17 @@ class ResourceManager:
         self.f_ui = pygame.font.Font(str(fp), 19) if fp.exists() else pygame.font.SysFont('georgia', 16)
         self.f_ui_sm = pygame.font.Font(str(fp), 16) if fp.exists() else pygame.font.SysFont('georgia', 14)
         for p in (ASSETS / 'audio').glob('sfx_*.wav'): self.sounds[p.stem] = pygame.mixer.Sound(str(p))
-        if 'sfx_pena' in self.sounds: self.sounds['sfx_pena'].set_volume(0.25)
+        self.keys, self.key_last, self.key_gap, self.key_t = [n for n in self.sounds if n.startswith('sfx_tecla')], '', 90, 0
     def path(self, rel): return ASSETS / 'images' / rel
     def play_sfx(self, n, vol=1.0):
         if n in self.sounds:
             ch = self.sounds[n].play()
             if ch: ch.set_volume(vol)
+    def type_key(self, vol=1.0):
+        """Uma batida da maquina de escrever: nunca a mesma tecla duas vezes seguidas, com ritmo e forca irregulares."""
+        now = pygame.time.get_ticks()
+        if now - self.key_t < self.key_gap or not self.keys: return
+        self.key_t, self.key_gap = now, random.randint(78, 150); self.key_last = random.choice([k for k in self.keys if k != self.key_last]); self.play_sfx(self.key_last, vol * random.uniform(0.6, 1.0))
     def image(self, rel, size=None, keep_aspect=False):
         k = (rel, size, keep_aspect)
         if k in self.img_cache: return self.img_cache[k]

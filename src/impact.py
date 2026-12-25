@@ -8,6 +8,7 @@ TONES = {
     'FATALISTIC': (0, 1, 2), 'RATIONAL': (0, 3, -1), 'PHILOSOPHICAL': (0, 4, 1), 'POLITE': (0, 3, -2),
     'FORMAL': (0, 2, -2), 'CAUTIOUS': (0, 1, -1), 'DIRECT': (0, 1, 1), 'SAD': (1, 3, 1),
     'EMPATHIC': (3, 6, 0), 'CONCERNED': (2, 5, 0), 'PROTECTIVE': (2, 4, 0), 'GUILTY': (3, 3, 5), 'PLEADING': (2, 4, 3),
+    'NEUTRAL': (0, 1, 0), 'NONSENSE': (0, -3, 2),
 }
 LAW = ('Porfiry', 'Ilya', 'Volkov')
 SOFT = ('GUILTY', 'PLEADING', 'EMPATHIC', 'CONCERNED', 'PROTECTIVE', 'SAD', 'DESPERATE')
@@ -45,7 +46,7 @@ def fair_tone(lm_tone, txt):
 
 def is_confession(txt):
     if re.search(r"\b(n[aã]o|nunca|jamais|never|did not|didn't|not)\s+(\w+\s+)?(matei|assassinei|kill|murder|fui eu|sou)", txt, re.I): return False
-    if re.search(r'\bse eu\b|\bif i\b', txt, re.I): return False
+    if re.search(r'\bse eu\b|\bif i\b|sonh|dizem|disse(ram)? que|quem (disse|falou)|acha que|pensa que|como se|mentira|n[aã]o [eé] verdade|na hist[oó]ria|dream|they say|you think|as if|not true|\?', txt, re.I): return False
     return any(re.search(p, txt, re.I) for p in CONFESS)
 
 

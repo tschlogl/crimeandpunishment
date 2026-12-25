@@ -15,15 +15,15 @@ class SettingsManager:
             self.music_vol, self.sfx_vol = d.get('music_vol',0.35), d.get('sfx_vol',0.70)
             self.display_mode = 'borderless' if d.get('display_mode') in ('borderless','full') else 'win'
             self.res_wh = tuple(d.get('res_wh', list(detect_win_res())))
-            self.soft_fx = d.get('soft_fx', False); self.lang, self.text_speed, self.show_hints, self.show_tags = d.get('lang','en'), d.get('text_speed','norm'), d.get('show_hints',True), d.get('show_tags',True)
+            self.own_words = d.get('own_words', True); self.soft_fx = d.get('soft_fx', False); self.lang, self.text_speed, self.show_hints, self.show_tags = d.get('lang','en'), d.get('text_speed','norm'), d.get('show_hints',True), d.get('show_tags',True)
     def reset(self, save_now=True):
         self.music_vol, self.sfx_vol, self.display_mode, self.res_wh, self.lang, self.text_speed, self.show_hints, self.show_tags = 0.35, 0.70, 'borderless', detect_win_res(), 'en', 'norm', True, True
-        self.soft_fx = False
+        self.soft_fx = False; self.own_words = True
         if save_now: self.save()
     def char_delay(self): return {'slow':48,'norm':24,'fast':0}.get(self.text_speed,24)
     def apply(self, res):
         res.audio.set_volume(self.music_vol)
-        for k, s in res.sounds.items(): s.set_volume(self.sfx_vol * (0.35 if k=='sfx_pena' else 1.0))
+        for k, s in res.sounds.items(): s.set_volume(self.sfx_vol * (0.5 if k.startswith('sfx_tecla') else 1.0))
     def save(self):
         CFG_FILE.parent.mkdir(exist_ok=True)
-        CFG_FILE.write_text(json.dumps({'music_vol':round(self.music_vol,2),'sfx_vol':round(self.sfx_vol,2),'display_mode':self.display_mode,'res_wh':list(self.res_wh),'lang':self.lang,'text_speed':self.text_speed,'show_hints':self.show_hints,'show_tags':self.show_tags,'soft_fx':self.soft_fx},indent=2),encoding='utf-8')
+        CFG_FILE.write_text(json.dumps({'music_vol':round(self.music_vol,2),'sfx_vol':round(self.sfx_vol,2),'display_mode':self.display_mode,'res_wh':list(self.res_wh),'lang':self.lang,'text_speed':self.text_speed,'show_hints':self.show_hints,'show_tags':self.show_tags,'soft_fx':self.soft_fx,'own_words':self.own_words},indent=2),encoding='utf-8')

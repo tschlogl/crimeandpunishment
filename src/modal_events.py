@@ -21,8 +21,8 @@ def handle_modal_event(g, ev):
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_prof.sel_loc = idx
     elif g.mode == 'JRN':
         if ev.type == pygame.MOUSEWHEEL: g.v_jrn.scroll -= ev.y
-        elif g.v_jrn.btn_mode and g.v_jrn.btn_mode.clicked(ev): g.res.play_sfx('sfx_pena'); g.v_jrn.book_mode = not g.v_jrn.book_mode; g.v_jrn.scroll = 0
-        elif g.v_jrn.btn_export and g.v_jrn.btn_export.clicked(ev): g.res.play_sfx('sfx_pena'); g.notify(f'Livro salvo: {export_book(g.state)}')
+        elif g.v_jrn.btn_mode and g.v_jrn.btn_mode.clicked(ev): g.res.play_sfx('sfx_pagina'); g.v_jrn.book_mode = not g.v_jrn.book_mode; g.v_jrn.scroll = 0
+        elif g.v_jrn.btn_export and g.v_jrn.btn_export.clicked(ev): g.res.play_sfx('sfx_pagina'); g.notify(f'Livro salvo: {export_book(g.state)}')
         elif g.v_jrn.btn_close and g.v_jrn.btn_close.clicked(ev): g.mode = g.sub_return
     elif g.mode == 'MOVE':
         if g.v_map.trip: return
@@ -56,7 +56,7 @@ def handle_modal_event(g, ev):
                     elif 'Porfiry' in npc and g.state.porfiry_pact_ready(): g.ask_end('porfiry_pact'); return
                     elif any(k in npc for k in ('Porfiry', 'Ilya', 'Volkov')): g.ask_end('public_confession'); return
                 send_ai(g, f'(mostra: {item_label(it, True)})' if pt else f'(shows: {it})', llm=f'*Without a word, Rodion shows you an object: {it}. {desc}*')
-            else: g.res.play_sfx('sfx_pena'); g.v_inv.zoom = it if g.v_inv.zoom != it else None
+            else: g.res.play_sfx('sfx_pagina'); g.v_inv.zoom = it if g.v_inv.zoom != it else None
         if g.v_inv.btn_use and g.v_inv.btn_use.clicked(ev):
             it = g.v_inv.selected
             if g.v_inv.npc_mode and (g.v_dia.waiting or g.v_dia.ended): return

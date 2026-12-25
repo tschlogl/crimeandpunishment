@@ -1,3 +1,11 @@
+## Patch 036 (2026-12-25) - Fala Digitada Blindada, Maquina de Escrever & Mapa Arrumado
+* **Fala digitada (line_reader.py):** a IA so diz em qual traco a frase se encaixa, ou se e neutra ou sem sentido; as regras do jogo decidem o efeito, igual ao de uma fala pronta e com o mesmo teste de pericia. Ordens ao jogo, letras soltas e coisas fora de 1866 sao recebidas como delirio e nao mexem na mente. Repetir a mesma ideia nao rende. Sem a IA, uma regra por palavras assume e, na duvida, marca neutro. A tela mostra como a frase foi lida.
+* **Confissao digitada:** agora pede confirmacao. Sonho, boato, hipotese e negacao nao contam.
+* **Opcao "Escrever as Proprias Falas":** desligada, sobram so as falas prontas.
+* **Sons gravados:** maquina de escrever mecanica com nove teclas alternadas, campainha, batida na madeira, porta abrindo e fechando, pagina e vozerio na praca e na taberna. Creditos em assets/audio/CREDITOS.md.
+* **Mapa:** a escadaria fica junto do quarto, os nomes desviam dos pinos e dos retratos, e a rosa dos ventos da gravura voltou, num medalhao no canto.
+* **IA local (lm_studio.py):** modelo que gasta a resposta inteira pensando e trocado por outro.
+
 ## Patch 035 (2026-12-25) - Roteiro dos Sete Dias, Mente em Disputa, Pericias & Jornadas Salvas
 * **Roteiro (story.py, data/story.json):** cada dia tem passos a cumprir, mostrados numa faixa no alto da cena. Eles abrem lugares e pessoas aos poucos; entre um passo e outro a exploracao e livre. Passo perdido nao prende o jogo: o caminho abre no dia seguinte.
 * **Mente (psyche.py, data/voice_lines.json):** os cinco tracos disputam espaco. Subir um derruba os opostos e a soma tem teto, entao nao da mais para encher todos. O traco dominante ocupa de uma a tres das quatro falas disponiveis.

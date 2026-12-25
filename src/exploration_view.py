@@ -55,7 +55,7 @@ class ExplorationView:
         now = pygame.time.get_ticks(); full = self.paged(); total = sum(len(l) for l in full); delay = getattr(state, 'char_delay', 24)
         if self.chars < total and now - self.char_tick >= delay:
             self.chars += max(1, (now - self.char_tick) // max(1, delay)) if self.char_tick and delay else (total if not delay else 1); self.char_tick = now
-            if now - self.last_tick > 95: self.last_tick = now; self.res.play_sfx('sfx_pena')
+            self.res.type_key(0.8)
         lines, left = [], self.chars
         for l in full: lines.append(l[:max(0, left)]); left -= len(l)
         bh = 52 + len(lines) * 25; by = H - bh - 76

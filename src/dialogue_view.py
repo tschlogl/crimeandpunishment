@@ -54,7 +54,7 @@ class DialogueView:
         if self.talking():
             if self.delay <= 0: self.finish_line()
             else: self.shown += (now - self.tick) / self.delay
-            if now - self.blip > 95: self.blip = now; self.res.play_sfx('sfx_pena', 0.7)
+            self.res.type_key(0.7)
         self.tick = now
 
     def draw(self, surf, mpos, state, light=(255, 255, 255), specials=()):
@@ -80,9 +80,10 @@ class DialogueView:
             self.btn_send = None; return
         if not self.waiting and not self.talking():
             rows = [(t, t, tn, tone_col(tn) if vo else C_GOLD) for t, tn, vo in (self.get_opts(state) if getattr(self, 'show_hints', True) else [])]
-            rows += [(lbl, act, 'SPECIAL', (240, 214, 170)) for act, lbl in specials] + [('Encerrar conversa' if pt else 'End conversation', 'EXIT_CHAT', 'EXIT', C_SUSP)]; yo = H - 66 - 31 * len(rows)
+            rows += [(lbl, act, 'SPECIAL', (240, 214, 170)) for act, lbl in specials] + [('Encerrar conversa' if pt else 'End conversation', 'EXIT_CHAT', 'EXIT', C_SUSP)]; yo = H - (66 if getattr(self, 'own_words', True) else 26) - 31 * len(rows)
             for i, (lbl, act, tn, col) in enumerate(rows): self._row(surf, mpos, i + 1, yo, lbl, act, tn, col, state); yo += 31
-        self._input(surf, mpos, pt, now)
+        self.btn_send = None
+        if getattr(self, 'own_words', True): self._input(surf, mpos, pt, now)
 
     def _row(self, surf, mpos, n, y, lbl, act, tone, col, state=None):
         r = pygame.Rect(60, y, 780, 29); hov = r.collidepoint(mpos); x = 60 + (8 if hov else 0); s = f'{n}. {lbl}'; pt = self.i18n.lang == 'pt'
@@ -102,7 +103,8 @@ class DialogueView:
 
     def _input(self, surf, mpos, pt, now):
         ix, iy, iw, ih = 60, H - 52, 1028, 36; pygame.draw.rect(surf, (18, 16, 14), (ix, iy, iw, ih), border_radius=8); pygame.draw.rect(surf, C_MUTED if self.waiting else C_GOLD, (ix, iy, iw, ih), 1, border_radius=8)
-        lbl = '' if self.waiting or not getattr(self, 'show_tags', True) else ('FALA AUTORAL: 1,5x impacto' if pt else 'YOUR OWN WORDS: 1.5x impact'); room = iw - 28
+        read = getattr(self, 'read', None); lbl, room = '', iw - 28
+        if read and now - read[1] < 9000: lbl = ('LIDO COMO: ' if pt else 'READ AS: ') + tone_label(read[0], pt)
         if lbl: pw = self.res.f_ui_sm.size(lbl)[0] + 18; draw_pill(surf, self.res.f_ui_sm, lbl, ix + iw - pw - 8, iy + 6, C_GOLD); room -= pw + 12
         cur = '|' if not self.waiting and (now // 500) % 2 == 0 else ''; txt = self.input_txt + cur if self.input_txt else (self.i18n.t('chat.thinking') if self.waiting else cur + ' ' + self.i18n.t('chat.placeholder'))
         while self.res.f_sub.size(txt)[0] > room: txt = txt[1:]

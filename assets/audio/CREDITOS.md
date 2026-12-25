@@ -14,4 +14,17 @@ Gravações distribuídas pela Musopen e baixadas do Wikimedia Commons em 25/12/
 
 A origem das outras faixas anteriores ao Patch 033 não está registrada aqui.
 
-Os sons `sfx_*` e `amb_*` criados nos Patches 032 e 033 foram gerados por código.
+Os demais sons `sfx_*` e `amb_*` criados nos Patches 032 a 034 foram gerados por código.
+
+# Efeitos gravados, acrescentados no Patch 036
+
+Baixados em 25/12/2026. Todos foram cortados e tiveram o volume ajustado. A licença foi lida na página de cada arquivo.
+
+| Arquivo no jogo | Gravação | Autor | Licença | Origem |
+|---|---|---|---|---|
+| sfx_tecla1 a sfx_tecla9.wav | Máquina de escrever mecânica Erika 5 | Work With Sounds / Konrad Gutkowski | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg |
+| sfx_campainha.wav | Campainha de fim de linha | _stubb | CC0 | https://commons.wikimedia.org/wiki/File:406243_stubb_typewriter-ding-near-mono.wav |
+| sfx_batida.wav | Batidas em madeira | stephan | Domínio público | https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg |
+| sfx_porta_abre.wav, sfx_porta.wav | Porta que range | leonmire | Domínio público | https://commons.wikimedia.org/wiki/File:Squeaky_door.ogg |
+| sfx_pagina.wav | Virar página | planish | Domínio público | https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg |
+| amb_multidao.wav | Vozes de multidão, filtradas, mais graves e sobrepostas | StarNinjas | CC0 | https://opengameart.org/content/crowd-shoutingspeaking-ambience |

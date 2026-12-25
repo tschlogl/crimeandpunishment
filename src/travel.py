@@ -2,7 +2,7 @@
 import math, pygame
 
 # posicao dentro do quadro do mapa (730x510), sobre ruas e canais da gravura
-COORDS = {'Stairwell':(250,306),'Garret':(224,262),'Courtyard':(334,316),'Haymarket':(388,258),'Tavern':(440,322),'Bridge':(291,186),'Apartment Building':(170,366),'Pawnbroker':(100,334),'Sonya':(104,196),'Katerina':(152,150),'Porfiry':(566,150),'Police Station':(484,196),'Pulcheria':(560,284),'Lodging':(78,274)}
+COORDS = {'Stairwell':(240,276),'Garret':(218,262),'Courtyard':(334,316),'Haymarket':(388,258),'Tavern':(440,322),'Bridge':(291,186),'Apartment Building':(170,366),'Pawnbroker':(100,334),'Sonya':(104,196),'Katerina':(152,150),'Porfiry':(566,150),'Police Station':(484,196),'Pulcheria':(560,284),'Lodging':(78,274)}
 INK = (112, 26, 22)
 TRIP = (650, 2.6, 1700)  # base ms, ms por pixel, teto
 
@@ -14,6 +14,9 @@ def loc_xy(name):
 
 
 def home(l): return 'Garret' if 'Garret' in l else l
+
+
+def same_house(a, b): return all('Garret' in x or 'Stairwell' in x for x in (a, b))
 
 
 def travel_cost(src, dst, exits, streets=0):
@@ -35,6 +38,25 @@ def dashed(surf, pts, col, w, phase=0.0, upto=1.0):
 
 
 def duration(a, b): return min(TRIP[2], TRIP[0] + TRIP[1] * math.hypot(a[0] - b[0], a[1] - b[1]))
+
+
+def spots(p, w, h):
+    """Lugares possiveis para o nome em volta de um pino, do melhor para o pior."""
+    x, y = p; return [(x - w // 2, y + 15), (x - w // 2, y - 17 - h), (x - w - 16, y - h // 2), (x + 18, y - h // 2), (x - w - 10, y + 12), (x + 12, y + 12), (x - w - 10, y - 14 - h), (x + 12, y - 14 - h), (x - w // 2, y + 38), (x - w // 2, y - 40 - h)]
+
+
+def place_labels(items, blocked, area):
+    """Encaixa cada nome sem cobrir pinos, retratos nem outros nomes. items: (chave, ponto, largura, altura)."""
+    out, used = {}, list(blocked)
+    for k, p, w, h in items:
+        best = min((pygame.Rect(x, y, w, h).clamp(area) for x, y in spots(p, w, h)), key=lambda r: sum(r.clip(b).w * r.clip(b).h for b in used)); out[k] = best; used.append(best.inflate(4, 4))
+    return out
+
+
+def compass(sheet, size):
+    """A rosa dos ventos da propria gravura, que fica fora do recorte, num medalhao de pergaminho."""
+    n = size * 2; c = pygame.transform.smoothscale(sheet.subsurface((26, 408, 300, 300)), (n, n)); m = pygame.Surface((n, n), pygame.SRCALPHA); pygame.draw.circle(m, (255, 255, 255, 255), (size, size), size - 4)
+    s = c.convert_alpha(); s.blit(m, (0, 0), special_flags=pygame.BLEND_RGBA_MIN); pygame.draw.circle(s, (92, 70, 40), (size, size), size - 3, 5); pygame.draw.circle(s, (196, 160, 92), (size, size), size - 5, 2); return pygame.transform.smoothscale(s, (size, size))
 
 
 def ease(k): return k * k * (3 - 2 * k)

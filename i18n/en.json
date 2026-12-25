@@ -14,7 +14,7 @@
     "inv.title": "RASKOLNIKOV'S BELONGINGS",
     "inv.use": "INSPECT / USE ITEM",
     "inv.show": "SHOW ITEM TO {npc}",
-    "chat.placeholder": "Type your message and press ENTER...",
+    "chat.placeholder": "Write what Raskolnikov would say and press ENTER...",
     "chat.thinking": "(thinking...)",
     "modal.move": "Where do you want to go?",
     "modal.talk": "Who do you want to speak with?",
@@ -146,5 +146,7 @@
     "map.goal": "The day calls you here.",
     "map.same": "You arrive within this period.",
     "map.unknown": "Unknown place",
-    "pause.load": "LOAD GAME"
+    "pause.load": "LOAD GAME",
+    "opt.own": "Write Your Own Lines: {v}",
+    "opt.credits": "Typewriter: Work With Sounds / Konrad Gutkowski (CC BY 4.0), edited. List in CREDITOS.md."
 }

@@ -54,7 +54,7 @@ def _load(g, k):
 
 
 def _save(g, k):
-    save_game(g.state, SLOTS[k]); g.res.play_sfx('sfx_pena'); g.notify(('Salvo em: ' if g.i18n.lang == 'pt' else 'Saved to: ') + title(k, g.i18n.lang == 'pt') + '.'); g.v_slots.open('save', g.v_slots.back)
+    save_game(g.state, SLOTS[k]); g.res.play_sfx('sfx_campainha'); g.notify(('Salvo em: ' if g.i18n.lang == 'pt' else 'Saved to: ') + title(k, g.i18n.lang == 'pt') + '.'); g.v_slots.open('save', g.v_slots.back)
 
 
 def handle(g, ev):

@@ -3,6 +3,7 @@ from difflib import SequenceMatcher
 from canon_tracker import sonya_arc_rule
 from impact import fair_tone, HARSH
 from telemetry import log_event
+from line_reader import read_line
 
 HOST = 'http://localhost' + chr(58) + '1234'
 EMOS = ['neutro', 'preocupado', 'raiva', 'triste', 'aliviado', 'desconfiado']
@@ -11,7 +12,7 @@ SCHEMA = {'type': 'json_schema', 'json_schema': {'name': 'fala', 'strict': True,
     'emocao': {'type': 'string', 'enum': EMOS}, 'fala': {'type': 'string'},
     'tom_jogador': {'type': 'string', 'enum': TOM}, 'reacao': {'type': 'string', 'enum': ['aproxima', 'neutra', 'afasta']}},
     'required': ['emocao', 'fala', 'tom_jogador', 'reacao']}}}
-_model = {'id': None}
+_model = {'id': None, 'bad': set()}   # bad: modelos que gastam a resposta inteira pensando
 
 
 def _get(path, timeout=4):
@@ -20,7 +21,7 @@ def _get(path, timeout=4):
 
 def pick_model():
     """Usa o modelo ja carregado; se nao houver, o menor modelo de conversa instalado (o LM Studio carrega sozinho)."""
-    try: rows = [m for m in _get('/api/v0/models')['data'] if m.get('type') in ('llm', 'vlm')]
+    try: rows = [m for m in _get('/api/v0/models')['data'] if m.get('type') in ('llm', 'vlm') and m['id'] not in _model['bad']]
     except (urllib.error.HTTPError, KeyError, ValueError): return 'local-model'
     if not rows: return 'local-model'
     def size(m):
@@ -78,7 +79,9 @@ def ask(state_view, npc, history, note):
         try:
             if not _model['id']: body['model'] = _model['id'] = pick_model()
             req = urllib.request.Request(HOST + '/v1/chat/completions', data=json.dumps(body).encode('utf-8'), headers={'Content-Type': 'application/json'})
-            with urllib.request.urlopen(req, timeout=90) as r: raw = json.loads(r.read().decode('utf-8'))['choices'][0]['message'].get('content') or ''
+            with urllib.request.urlopen(req, timeout=90) as r: raw = json.loads(r.read().decode('utf-8'))['choices'][0]
+            if not raw['message'].get('content') and raw.get('finish_reason') == 'length': _model['bad'].add(body['model']); _model['id'] = None; err = 'thinking'; continue
+            raw = raw['message'].get('content') or ''
             try: d = json.loads(raw)
             except ValueError: d = {'fala': raw}
             txt = clean_line(str(d.get('fala', '')), npc)
@@ -90,12 +93,19 @@ def ask(state_view, npc, history, note):
     return {'emo': None, 'txt': '', 'tone': None, 'reaction': 'neutra', 'err': err}
 
 
-def query_npc_async(state, npc, history, note, player_txt, done):
+def query_npc_async(state, npc, history, note, player_txt, done, typed=False, judge=None):
     hist = [dict(m) for m in history]
     def _run():
-        try: res = ask(state, npc, hist, note)
+        extra, tone, check = '', None, None
+        if typed:
+            try: _model['id'] = _model['id'] or pick_model()
+            except Exception: pass
+            mine = [m['content'] for m in hist if m['role'] == 'user']; heard = next((m['content'] for m in reversed(hist) if m['role'] == 'assistant'), '')
+            tone = read_line(HOST, _model['id'], player_txt, heard, mine[:-1]); check, extra = judge(tone)
+            if tone == 'NONSENSE': hist[-1]['llm'] = '(Rodion murmurs something feverish and senseless.)'
+        try: res = ask(state, npc, hist, note + extra)
         except Exception as e: res = {'emo': None, 'txt': '', 'tone': None, 'reaction': 'neutra', 'err': type(e).__name__}
-        res['tone'] = fair_tone(res['tone'], player_txt)
+        res['tone'] = tone or fair_tone(res['tone'], player_txt); res['check'] = check
         if res['tone'] not in HARSH and res['reaction'] == 'afasta': res['reaction'] = 'neutra'
         if res['err']: log_event('LM_FALLBACK', npc=npc, error=res['err'])
         done(res)

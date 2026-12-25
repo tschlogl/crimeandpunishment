@@ -22,6 +22,7 @@ def handle_opt(g, ev):
             elif k == 'SPEED': sp=['slow','norm','fast']; g.cfg.text_speed=sp[(sp.index(g.cfg.text_speed)+1)%3]; g.cfg.save()
             elif k == 'HINTS': g.cfg.show_hints=not g.cfg.show_hints; g.cfg.save()
             elif k == 'TAGS': g.cfg.show_tags=not g.cfg.show_tags; g.cfg.save()
+            elif k == 'OWN': g.cfg.own_words=not g.cfg.own_words; g.cfg.save()
             elif k == 'SOFT': g.cfg.soft_fx=not g.cfg.soft_fx; g.cfg.save()
             elif k == 'RESET': g.cfg.reset(True); g.cfg.apply(g.res); g.i18n.load(g.cfg.lang); g.win_surf=apply_display(g.cfg)
 
@@ -49,15 +50,15 @@ def handle_menu_group(g, ev):
     if g.mode == 'BOOKS':
         if ev.type == pygame.MOUSEWHEEL: g.v_books.scroll -= ev.y
         elif g.v_books.btn_close and g.v_books.btn_close.clicked(ev): g.mode = g.books_return
-        elif g.v_books.btn_export and g.v_books.btn_export.clicked(ev) and g.v_books.books: g.res.play_sfx('sfx_pena'); g.notify(f'Livro salvo: {export_book(g.v_books.books[g.v_books.sel_idx])}')
+        elif g.v_books.btn_export and g.v_books.btn_export.clicked(ev) and g.v_books.books: g.res.play_sfx('sfx_pagina'); g.notify(f'Livro salvo: {export_book(g.v_books.books[g.v_books.sel_idx])}')
         for idx, r in g.v_books.item_rects:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_books.sel_idx, g.v_books.scroll = idx, 0
         return True
     if g.mode == 'END':
         for act, b in list(g.v_story.btns):
             if b.clicked(ev):
-                if act == 'READ_BOOK': g.res.play_sfx('sfx_pena'); g.books_return = 'END'; g.v_books.open(g.last_book); g.mode = 'BOOKS'
-                elif act == 'EXPORT_BOOK': g.res.play_sfx('sfx_pena'); g.notify(f'Livro salvo: {export_book(g.last_book or g.state)}')
+                if act == 'READ_BOOK': g.res.play_sfx('sfx_pagina'); g.books_return = 'END'; g.v_books.open(g.last_book); g.mode = 'BOOKS'
+                elif act == 'EXPORT_BOOK': g.res.play_sfx('sfx_pagina'); g.notify(f'Livro salvo: {export_book(g.last_book or g.state)}')
                 elif act == 'MENU': g.state = None; g.mode = 'MENU'
         return True
     if g.mode == 'MENU':
@@ -68,8 +69,8 @@ def handle_menu_group(g, ev):
             pt = g.i18n.lang == 'pt'
             if SLOTS['auto'].exists(): g.ask('Começar de novo?' if pt else 'Start over?', 'O salvamento automático será substituído. A jornada atual fica guardada em "Jornada anterior".' if pt else 'The autosave will be replaced. Your current journey is kept under "Previous journey".', 'NOVO JOGO' if pt else 'NEW GAME', lambda: new_game(g))
             else: new_game(g)
-        elif g.v_menu.btn_books and g.v_menu.btn_books.clicked(ev): g.res.play_sfx('sfx_pena'); g.books_return = 'MENU'; g.v_books.open(); g.mode = 'BOOKS'
-        elif g.v_menu.btn_ach and g.v_menu.btn_ach.clicked(ev): g.res.play_sfx('sfx_pena'); g.mode = 'ACH'
+        elif g.v_menu.btn_books and g.v_menu.btn_books.clicked(ev): g.res.play_sfx('sfx_pagina'); g.books_return = 'MENU'; g.v_books.open(); g.mode = 'BOOKS'
+        elif g.v_menu.btn_ach and g.v_menu.btn_ach.clicked(ev): g.res.play_sfx('sfx_pagina'); g.mode = 'ACH'
         elif g.v_menu.btn_opt and g.v_menu.btn_opt.clicked(ev): g.opt_return = 'MENU'; g.mode = 'OPT'
         elif g.v_menu.btn_quit and g.v_menu.btn_quit.clicked(ev): pygame.quit(); sys.exit()
         return True

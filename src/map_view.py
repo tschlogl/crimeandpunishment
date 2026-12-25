@@ -1,7 +1,7 @@
 import pygame
 from game_state import SCENES, CHARS_DIR, match_asset, loc_label, npc_label
 from ornament import frame
-from travel import loc_xy, travel_cost, path, dashed, duration, ease, carriage, INK
+from travel import loc_xy, travel_cost, path, dashed, duration, ease, carriage, same_house, place_labels, compass, INK
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 from skills import level
@@ -40,7 +40,7 @@ class MapView:
         self.trip = None; return True
     def plate(self, size):
         """Recorte do mapa na mesma proporcao do quadro, sem esticar a gravura."""
-        if self.map_img is None: self.map_img = pygame.transform.smoothscale(pygame.image.load(str(self.res.path('cenarios/mapa_sao_petersburgo.png'))).convert().subsurface(CROP), size)
+        if self.map_img is None: sheet = pygame.image.load(str(self.res.path('cenarios/mapa_sao_petersburgo.png'))).convert(); self.map_img = pygame.transform.smoothscale(sheet.subsurface(CROP), size); self.rose = compass(sheet, 116)
         return self.map_img
     def draw(self, surf, state, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0)); now = pygame.time.get_ticks()
@@ -54,17 +54,18 @@ class MapView:
         at = lambda l: (R.x + loc_xy(l)[0], R.y + loc_xy(l)[1]); can = story.reachable(state, self.sel_loc); go = self.sel_loc != state.location and can
         if go:
             pts = path(at(state.location), at(self.sel_loc)); dashed(surf, pts, (246, 232, 200), 5); dashed(surf, pts, INK, 3)
-        self.pins = []; labels = []
+        self.pins = []; labels = []; blocked = [pygame.Rect(R.right - 132, R.bottom - 132, 132, 132)]
         for l in state.locs:
-            p = at(l); r = pygame.Rect(p[0] - 14, p[1] - 14, 28, 28); hov = r.collidepoint(mpos); cur, ok, sel = l == state.location, story.reachable(state, l), l == self.sel_loc
-            seen = ok or l in state.known_locs; self._pin(surf, p, CUR if cur else OPEN if ok else SHUT, 11 if hov or sel else 9, ok, l in goals and not cur, now)
-            for i, n in enumerate(known_npcs_at(state, l)[:2]): draw_avatar_badge(surf, self.res, n, p[0] + 18 + i * 22, p[1] - 12, 11)
+            p = at(l); r = pygame.Rect(p[0] - 11, p[1] - 11, 22, 22); hov = r.collidepoint(mpos); cur, ok, sel = l == state.location, story.reachable(state, l), l == self.sel_loc
+            seen = ok or l in state.known_locs; self._pin(surf, p, CUR if cur else OPEN if ok else SHUT, 11 if hov or sel else 9, ok, l in goals and not cur, now); blocked.append(r.inflate(2, 2))
+            for i, n in enumerate(known_npcs_at(state, l)[:2]): c = (p[0] + 23 + i * 24, p[1] - 14) if 'Garret' not in l else (p[0] - 23 - i * 24, p[1] - 12); draw_avatar_badge(surf, self.res, n, *c, 11); blocked.append(pygame.Rect(c[0] - 13, c[1] - 13, 26, 26))
             if ok or hov or sel: labels.append((l, p, loc_label(l, pt) if seen else self.i18n.t('map.unknown'), CUR if cur else C_TEXT if ok else C_MUTED, hov or sel))
             self.pins.append((l, r))
-        for l, p, txt, col, top in sorted(labels, key=lambda x: x[4]):
-            ts = self.res.f_ui_sm.render(txt, True, col); bg = pygame.Surface((ts.get_width() + 12, ts.get_height() + 4), pygame.SRCALPHA); bg.fill((20, 15, 11, 236 if top else 205))
-            x = max(R.x + 4, min(R.right - bg.get_width() - 4, p[0] - bg.get_width() // 2)); y = p[1] - 34 if story.is_garret(l) else p[1] + 14; surf.blit(bg, (x, y)); surf.blit(ts, (x + 6, y + 2))
-        if self.trip and go:
+        labels.sort(key=lambda x: not x[4]); f = self.res.f_ui_sm; put = place_labels([(l, p, f.size(t)[0] + 12, f.get_height() + 2) for l, p, t, _, _ in labels], blocked, R.inflate(-8, -8))
+        for l, p, txt, col, top in labels:
+            q = put[l]; bg = pygame.Surface(q.size, pygame.SRCALPHA); bg.fill((20, 15, 11, 236 if top else 190)); surf.blit(bg, q); surf.blit(f.render(txt, True, col), (q.x + 6, q.y + 1))
+        surf.blit(self.rose, (R.right - 126, R.bottom - 126))
+        if self.trip and go and not same_house(state.location, self.sel_loc):
             k = ease(min(1.0, (now - self.trip[0]) / self.trip[1])); x, y = pts[int(k * (len(pts) - 1))]; carriage(surf, x, y, at(self.sel_loc)[0] < at(state.location)[0], now)
         self._side(surf, state, mpos, pygame.Rect(mx + 784, my + 76, mw - 816, mh - 108), pt, exits, go, can, goals)
 
