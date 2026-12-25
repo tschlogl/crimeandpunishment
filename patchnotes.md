@@ -1,3 +1,11 @@
+## Patch 034 (2026-12-25) - Som no Mudo do Windows, Pausa, Mapa sem Esticar & Tela Inicial Viva
+* **Som (win_sound.py):** o jogo percebe quando o Mixer de Volume do Windows o deixou no mudo, avisa na tela e oferece o botao REATIVAR SOM.
+* **Pausa (modal_view.py):** janela estreita, com titulo e botoes centralizados.
+* **Mapa (map_view.py):** a gravura e recortada na proporcao do quadro em vez de esticada, com zoom na regiao do romance e pinos sobre ruas e canais.
+* **Tela inicial (water_fx.py):** luz em cada lampiao da pintura, correnteza no canal e relampagos com trovao distante (desligam com "Reduzir Tontura e Tremor").
+* **Viagem (story_view.py):** escurecer e clarear mais lentos entre os lugares.
+* **Icone:** machado em medalhao na janela, na barra de tarefas e no executavel (assets/images/ui/icone.png e icone.ico).
+
 ## Patch 033 (2026-12-25) - Busca com Peso, Noites de Delirio & Visual de Epoca
 * **Vasculhar (search_*.py, data/search_profiles.json):** o achado aparece numa carta na tela, com o cronometro parado, e so entra na mochila ou no diario depois da confirmacao. A janela continua aberta. Agora se segura o botao para remexer, e a lente esquenta perto do que esta escondido. Cinco tipos de busca conforme o lugar (calma, no escuro com fosforos, na multidao, com passos se aproximando e sob vigia), cada um com tempo, risco e recompensa proprios.
 * **Mente (mind.py, night_view.py, mind_games.py, mind_fx.py):** pavor que sobe com suspeita, culpa, paranoia e madrugada. Quatro noites obrigatorias (dias 1, 3, 5 e 6: medo, vertigem, paranoia e panico), cada uma com cena, prova curta e tres escolhas. Ataque de panico quando o pavor passa do limite, no maximo um por dia. Sussurros, olhos, vultos, tontura e achados que nao existem. Opcao "Reduzir Tontura e Tremor".

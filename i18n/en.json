@@ -135,5 +135,7 @@
     "msg.redemption_max": "Full redemption: the truth no longer frightens you (-15% Suspicion).",
     "end.pact": "THE SILENT PACT",
     "exp.confess": "Confess the crime",
-    "modal.nobody": "There is no one here at this moment."
+    "modal.nobody": "There is no one here at this moment.",
+    "snd.muted": "Windows has this game muted.",
+    "snd.unmute": "TURN SOUND ON"
 }

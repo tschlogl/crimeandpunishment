@@ -1,6 +1,6 @@
-import queue, pygame
+import queue, sys, pygame, win_sound
 from i18n import I18n
-from resources import ResourceManager
+from resources import ResourceManager, ASSETS
 from exploration_view import ExplorationView
 from dialogue_view import DialogueView
 from inventory_view import InventoryView
@@ -27,10 +27,10 @@ from game_renderer import render_frame
 class Game:
     def __init__(self):
         install_crash_hook(); pygame.init(); self._mixer(); pygame.key.set_repeat(400, 40)
-        self.cfg = SettingsManager(); self.win_surf = apply_display(self.cfg)
+        self._icon(); self.cfg = SettingsManager(); self.win_surf = apply_display(self.cfg)
         self.screen = pygame.Surface((W, H)); pygame.display.set_caption('Crime and Punishment')
         self.win_surf.fill((20, 18, 16)); pygame.display.flip(); pygame.event.pump()
-        self.clock = pygame.time.Clock(); self.i18n = I18n(self.cfg.lang)
+        win_sound.start(); self.clock = pygame.time.Clock(); self.i18n = I18n(self.cfg.lang)
         self.res = ResourceManager()
         self.cfg.apply(self.res); self.state = None
         self.v_exp = ExplorationView(self.res, self.i18n); self.v_dia = DialogueView(self.res, self.i18n)
@@ -43,6 +43,11 @@ class Game:
         self.opt_return = self.sub_return = self.books_return = 'MENU'
         self.mode, self.toast, self.toast_until = 'MENU', '', 0
         self.fade_ts, self.fade_next, self.fade_cost, self.last_book = 0, None, 0, None
+    def _icon(self):
+        """Icone da janela e da barra de tarefas (sem isso o Windows mostra o icone do Python)."""
+        if sys.platform == 'win32': __import__('ctypes').windll.shell32.SetCurrentProcessExplicitAppUserModelID('CrimeAndPunishment.Game')
+        p = ASSETS / 'images' / 'ui' / 'icone.png'
+        if p.exists(): pygame.display.set_icon(pygame.image.load(str(p)))
     def _mixer(self):
         try: pygame.mixer.init()
         except pygame.error: pygame.mixer.quit(); __import__('os').environ['SDL_AUDIODRIVER'] = 'dummy'; pygame.mixer.init()

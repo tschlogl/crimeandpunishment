@@ -135,5 +135,7 @@
     "msg.redemption_max": "Redenção completa: a verdade já não assusta (-15% Suspeita).",
     "end.pact": "O PACTO SILENCIOSO",
     "exp.confess": "Confessar o crime",
-    "modal.nobody": "Não há ninguém aqui neste momento."
+    "modal.nobody": "Não há ninguém aqui neste momento.",
+    "snd.muted": "O Windows está com o jogo no mudo.",
+    "snd.unmute": "REATIVAR SOM"
 }

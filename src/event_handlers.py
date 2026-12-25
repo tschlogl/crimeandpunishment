@@ -2,7 +2,7 @@ import sys, pygame
 from game_actions import apply_display, map_pos, refresh_env, pass_time, switch_lang
 from dialogue_flow import send_ai, leave_talk, do_special
 from modal_events import handle_modal_event
-import search_events
+import search_events, win_sound
 
 DEAD_KEYS = {'~', '´', '`', '^', '¨'}
 
@@ -21,6 +21,7 @@ def handle_event(g, ev, mpos):
     if ev.type == pygame.QUIT: pygame.quit(); sys.exit()
     if ev.type == pygame.KEYDOWN and ev.key == pygame.K_F11:
         ms = ['win', 'borderless']; g.cfg.display_mode = ms[(ms.index(g.cfg.display_mode) + 1) % 2]; g.win_surf = apply_display(g.cfg); g.cfg.save()
+    if getattr(g, 'btn_mute', None) and g.btn_mute.clicked(ev): win_sound.unmute(); g.res.play_sfx('sfx_sino', 0.6); return
     if g.fade_ts: return
     if g.mode == 'CONFIRM':
         esc = ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE; act = next((k for k, b in g.v_story.btns if b.clicked(ev)), 'NO' if esc else None)

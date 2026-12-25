@@ -3,8 +3,8 @@ from game_state import npc_label
 from save_system import has_save
 from game_actions import W, H, fit_rect
 from dialogue_flow import pump_inbox, special_opts
-import search_events
-from ui_widgets import C_GOLD, C_TEXT, C_SUSP, wrap_text, draw_panel
+import search_events, win_sound
+from ui_widgets import C_GOLD, C_TEXT, C_SUSP, Button, wrap_text, draw_panel
 
 def draw_scene(g, sc, mode, mpos):
     """Atras de telas cheias a cena quase nao aparece: redesenha so 3x por segundo e poupa a CPU."""
@@ -19,7 +19,7 @@ def draw_search(g, sc, mpos):
 
 def draw_mode(g, sc, mode, mpos):
     if g.state is None:
-        g.v_menu.draw(sc, mpos, has_save())
+        g.v_menu.calm = g.cfg.soft_fx; g.v_menu.draw(sc, mpos, has_save())
         if mode == 'BOOKS': g.v_books.draw(sc, mpos)
         elif mode == 'ACH': g.v_ach.draw(sc, mpos)
         elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
@@ -40,7 +40,7 @@ def draw_mode(g, sc, mode, mpos):
         elif mode == 'ITEMS': draw_search(g, sc, mpos)
         elif mode == 'PAUSE':
             opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
-            g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False)
+            g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False, width=370)
         elif mode == 'DIA':
             g.v_dia.show_hints, g.v_dia.show_tags, g.v_dia.delay = g.cfg.show_hints, g.cfg.show_tags, g.cfg.char_delay()
             g.v_dia.draw(sc, mpos, g.state, g.v_exp.scene.tint(g.state), special_opts(g.state, g.v_dia.npc))
@@ -59,10 +59,17 @@ def draw_toast(g, sc):
     for i, l in enumerate(ln): box.blit(g.res.f_sub.render(l, True, C_GOLD), (16, 9 + i * 22))
     box.set_alpha(int(255 * k)); y = 176 if g.mode == 'DIA' else 72; x = 60 if g.mode == 'DIA' else (W - tw) // 2; sc.blit(box, (x, y + (34 if g.mode == 'DIA' else 0)))
 
+def draw_mute(g, sc, mpos):
+    """Aviso com botao quando o proprio Windows esta com o som do jogo no mudo."""
+    g.btn_mute = None
+    if not win_sound.muted() or g.mode not in ('MENU', 'EXP', 'PAUSE', 'OPT'): return
+    r = pygame.Rect(16, 70 if g.state else 14, 470, 46); draw_panel(sc, r, (24, 19, 16, 246)); pygame.draw.rect(sc, C_GOLD, r, 1, border_radius=6)
+    sc.blit(g.res.f_ui_sm.render(g.i18n.t('snd.muted'), True, C_TEXT), (r.x + 14, r.y + 13)); g.btn_mute = Button((r.right - 156, r.y + 7, 146, 32), g.i18n.t('snd.unmute'), g.res.f_ui_sm, fg=C_GOLD, align='center'); g.btn_mute.draw(sc, mpos)
+
 def render_frame(g, mpos):
     pump_inbox(g); g.res.audio.sync(g); sc = g.screen
     if g.mode == 'CONFIRM': draw_mode(g, sc, g.confirm[3], (-1, -1)); g.v_story.draw_confirm(sc, g, mpos)
     else: draw_mode(g, sc, g.mode, mpos)
     if g.fade_ts: g.v_story.draw_fade(sc, g)
-    draw_toast(g, sc)
+    draw_toast(g, sc); draw_mute(g, sc, mpos)
     ox, oy, fw, fh = fit_rect(g.win_surf); g.win_surf.fill((0, 0, 0)); g.win_surf.blit(sc if (fw, fh) == (W, H) else pygame.transform.smoothscale(sc, (fw, fh)), (ox, oy)); pygame.display.flip()

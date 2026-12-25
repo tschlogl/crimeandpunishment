@@ -35,7 +35,7 @@ class MenuItem:
 
 class MenuView:
     def __init__(self, res, i18n):
-        self.res, self.i18n, self.water_fx = res, i18n, None
+        self.res, self.i18n, self.water_fx = res, i18n, None; self.calm = False
         self.btn_cont = self.btn_start = self.btn_books = self.btn_ach = self.btn_opt = self.btn_quit = None
         self.drops = [[random.randint(0, 1280), random.randint(0, 720), random.randint(10, 18), random.uniform(6.0, 10.5)] for _ in range(85)]
         self.r_grad = pygame.Surface((620, 720), pygame.SRCALPHA)
@@ -50,12 +50,9 @@ class MenuView:
         ox = -6 + int(4 * math.sin(t_sec * 0.35))
         if bg:
             surf.blit(bg, (ox, -4))
-            if self.water_fx is None: self.water_fx = CanalWaterFX(bg)
-            self.water_fx.draw(surf, t_sec, ox)
+            if self.water_fx is None: self.water_fx = CanalWaterFX(bg, self.res)
+            self.water_fx.draw(surf, t_sec, ox, -4, self.calm)
         else: surf.fill(C_BG)
-        glow = pygame.Surface((240, 240), pygame.SRCALPHA)
-        pygame.draw.circle(glow, (255, 195, 95, max(10, int(30 + 12 * math.sin(t_sec * 5.2)))), (120, 120), 105)
-        surf.blit(glow, (22, 175))
         rain = pygame.Surface(surf.get_size(), pygame.SRCALPHA)
         for d in self.drops:
             d[0] = (d[0] - d[3] * 0.28) % 1280; d[1] = (d[1] + d[3]) % 720

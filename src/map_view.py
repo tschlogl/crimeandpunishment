@@ -4,18 +4,20 @@ from ornament import frame
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 
-COORDS = {'Stairwell':(124,180),'Garret':(108,152),'Courtyard':(355,335),'Haymarket':(510,360),'Tavern':(430,455),'Bridge':(595,255),'Apartment Building':(395,180),'Pawnbroker':(305,110),'Sonya':(675,395),'Katerina':(730,470),'Porfiry':(740,120),'Police Station':(635,165),'Pulcheria':(535,490),'Lodging':(745,295)}
+# posicao dentro do quadro do mapa (730x510), sobre ruas e canais da gravura
+COORDS = {'Stairwell':(250,306),'Garret':(224,262),'Courtyard':(334,316),'Haymarket':(388,258),'Tavern':(440,322),'Bridge':(291,186),'Apartment Building':(170,366),'Pawnbroker':(100,334),'Sonya':(104,196),'Katerina':(152,150),'Porfiry':(566,150),'Police Station':(484,196),'Pulcheria':(560,284),'Lodging':(78,274)}
+CROP = (450, 464, 1500, 1048)
 
 def loc_xy(name):
     for k, xy in COORDS.items():
         if k in name: return xy
-    return (480, 310)
+    return (388, 258)
 
 def travel_cost(src, dst, exits):
     if src == dst: return 0
     if dst in exits: return 0
     x1, y1 = loc_xy(src); x2, y2 = loc_xy(dst)
-    return 1 if math.hypot(x2 - x1, y2 - y1) < 330 else 2
+    return 1 if math.hypot(x2 - x1, y2 - y1) < 260 else 2
 
 def known_npcs_at(state, lname):
     t = state.turns[state.turn_idx]; met = set(getattr(state, 'met_npcs', [])); rels = getattr(state, 'relations', {})
@@ -38,27 +40,31 @@ def draw_avatar_badge(surf, res, npc, cx, cy, r=12):
 
 class MapView:
     def __init__(self, res, i18n):
-        self.res, self.i18n, self.btn_close, self.btn_go, self.pins, self.sel_loc, self.sel_cost = res, i18n, None, None, list(), None, 0; self.pinned = None
+        self.res, self.i18n, self.btn_close, self.btn_go, self.pins, self.sel_loc, self.sel_cost = res, i18n, None, None, list(), None, 0; self.pinned = self.map_img = None
+    def plate(self, size):
+        """Recorte do mapa na mesma proporcao do quadro, sem esticar a gravura."""
+        if self.map_img is None: self.map_img = pygame.transform.smoothscale(pygame.image.load(str(self.res.path('cenarios/mapa_sao_petersburgo.png'))).convert().subsurface(CROP), size)
+        return self.map_img
     def draw(self, surf, state, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0))
         mx, my, mw, mh = 60, 72, w - 120, h - 102; draw_panel(surf, (mx,my,mw,mh), (22,19,16,252))
         frame(surf, (mx,my,mw,mh)); pt = (state.lang == 'pt')
         surf.blit(self.res.f_title.render(self.i18n.t('map.title'), True, C_GOLD), (mx+32, my+20))
         self.btn_close = CloseSeal((mx+mw-58, my+18, 36, 36), self.res.f_sub, (34,26,22), (175,145,95)); self.btn_close.draw(surf, mpos)
-        map_r = pygame.Rect(mx+32, my+76, 730, mh-108); bg = self.res.image('cenarios/mapa_sao_petersburgo.png', (map_r.w, map_r.h))
+        map_r = pygame.Rect(mx+32, my+76, 730, mh-108); bg = self.plate(map_r.size); mx0, my0 = map_r.topleft
         if bg: surf.blit(bg, map_r.topleft)
         else: pygame.draw.rect(surf, (214, 198, 166), map_r, border_radius=8)
         pygame.draw.rect(surf, (135, 110, 58), map_r, 2, border_radius=8)
         exits = state.locs[state.location].get('exits', dict()); known = getattr(state, 'known_locs', {state.location}) | set(exits.keys())
         if self.sel_loc not in state.locs: self.sel_loc = next(iter(exits), state.location)
-        cx, cy = loc_xy(state.location); cx += mx; cy += my
+        cx, cy = loc_xy(state.location); cx += mx0; cy += my0
         for dest in exits:
-            dx, dy = loc_xy(dest); pygame.draw.line(surf, (148, 36, 30), (cx, cy), (mx+dx, my+dy), 2)
+            dx, dy = loc_xy(dest); pygame.draw.line(surf, (148, 36, 30), (cx, cy), (mx0+dx, my0+dy), 2)
         if self.sel_loc != state.location and self.sel_loc not in exits and self.sel_loc in known:
-            dx, dy = loc_xy(self.sel_loc); pygame.draw.line(surf, (195, 145, 52), (cx, cy), (mx+dx, my+dy), 3)
+            dx, dy = loc_xy(self.sel_loc); pygame.draw.line(surf, (195, 145, 52), (cx, cy), (mx0+dx, my0+dy), 3)
         self.pins = list()
         for lname in state.locs:
-            px, py = loc_xy(lname); px += mx; py += my; is_cur = (lname == state.location); is_ex = (lname in exits); is_kn = (lname in known)
+            px, py = loc_xy(lname); px += mx0; py += my0; is_cur = (lname == state.location); is_ex = (lname in exits); is_kn = (lname in known)
             r = pygame.Rect(px - 13, py - 13, 26, 26); hov = r.collidepoint(mpos)
             col = C_GOLD if is_cur else ((185, 48, 42) if is_ex else ((68, 132, 92) if is_kn else (82, 74, 64)))
             rad = 11 if (hov or lname == self.sel_loc) else 8

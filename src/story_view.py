@@ -9,7 +9,7 @@ from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text, draw_
 W, H = 1280, 720
 EVENTS = json.loads((BASE / 'data' / 'day_events.json').read_text(encoding='utf-8'))
 END_BG = {'public_confession': 'bg_haymarket.png', 'porfiry_pact': 'bg_porfiry_office.png', 'captured': 'bg_police_station.png'}
-FADE = (380, 760, 1240)
+FADE = (900, 2100, 3300)
 
 
 def apply_day(state):
