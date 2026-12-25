@@ -15,6 +15,7 @@ from achievements_view import AchievementsView
 from map_view import MapView
 from search_view import SearchView
 from story_view import StoryView
+from journey_view import JourneyView
 from scene_view import SceneView
 from press_view import PressView
 from slots_view import SlotsView
@@ -41,7 +42,7 @@ class Game:
         self.v_mod = ModalView(self.res, self.i18n); self.v_intro = IntroView(self.res, self.i18n)
         self.v_opt = OptionsView(self.res, self.i18n); self.v_prof = ProfileView(self.res, self.i18n)
         self.v_jrn = JournalView(self.res, self.i18n); self.v_books = BooksView(self.res, self.i18n); self.v_ach = AchievementsView(self.res, self.i18n)
-        self.v_map = MapView(self.res, self.i18n); self.v_slots = SlotsView(self.res, self.i18n); self.v_srch = SearchView(self.res, self.i18n); self.v_story = StoryView(self.res, self.i18n); self.v_scene, self.v_press = SceneView(self.res, self.i18n), PressView(self.res, self.i18n); self.v_night, self.mind = NightView(self.res, self.i18n), MindFX(self.res)
+        self.v_map = MapView(self.res, self.i18n); self.v_slots = SlotsView(self.res, self.i18n); self.v_srch = SearchView(self.res, self.i18n); self.v_story, self.v_journey = StoryView(self.res, self.i18n), JourneyView(self.res, self.i18n); self.v_scene, self.v_press = SceneView(self.res, self.i18n), PressView(self.res, self.i18n); self.v_night, self.mind = NightView(self.res, self.i18n), MindFX(self.res)
         self.inbox, self.dia_token, self.lm_warned, self.confirm, self.toast_queue = queue.Queue(), 0, False, None, []
         self.opt_return = self.sub_return = self.books_return = 'MENU'
         self.mode, self.toast, self.toast_until = 'MENU', '', 0

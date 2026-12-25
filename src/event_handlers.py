@@ -1,6 +1,6 @@
 import sys, pygame
 from game_actions import apply_display, map_pos, refresh_env, pass_time, switch_lang
-from dialogue_flow import send_ai, leave_talk, do_special
+from dialogue_flow import start_talk, send_ai, leave_talk, do_special
 from modal_events import handle_modal_event
 from save_system import save_game
 from impact import is_confession
@@ -39,6 +39,7 @@ def handle_event(g, ev, mpos):
     if g.mode == 'READ': g.v_press.handle(g, ev); return
     if g.mode == 'NIGHT': g.v_night.handle(g, ev); return
     if g.mode == 'ITEMS': search_events.handle(g, ev); return
+    if g.mode == 'DAWN' and g.v_journey.on(): g.v_journey.handle(g, ev); return
     if g.mode == 'DAWN':
         if g.v_story.ready() and (ev.type == pygame.MOUSEBUTTONDOWN or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_ESCAPE))): g.mode = 'EXP'
         return
@@ -63,7 +64,10 @@ def handle_event(g, ev, mpos):
         if g.v_exp.btn_prof and g.v_exp.btn_prof.clicked(ev): g.sub_return = g.mode; g.mode = 'PROF'; return
         if g.v_exp.btn_jrn and g.v_exp.btn_jrn.clicked(ev): g.res.play_sfx('sfx_pagina'); g.sub_return = g.mode; g.v_jrn.scroll = 0; g.mode = 'JRN'; return
     if g.mode == 'EXP':
-        if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and 60 < ev.pos[1] < 650: g.v_exp.click_text()
+        if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and 60 < ev.pos[1] < 650:
+            who = g.v_exp.cast.hit(ev.pos)
+            if who: start_talk(g, who); return
+            g.v_exp.click_text()
         for act, b in g.v_exp.buttons:
             if b.clicked(ev):
                 if act == 'WAIT':

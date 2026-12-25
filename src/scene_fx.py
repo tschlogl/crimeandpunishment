@@ -12,7 +12,18 @@ LIGHTS = {'bg_tavern.png': [(0.24, 0.28, 120), (0.77, 0.27, 130), (0.085, 0.34, 
           'bg_sonya_room.png': [(0.535, 0.55, 190)], 'bg_svidrigailov.png': [(0.835, 0.57, 110), (0.25, 0.775, 90)], 'bg_pulcheria.png': [(0.62, 0.36, 70)]}
 NIGHT_LIGHTS = {'bg_bridge.png': [(0.45, 0.345, 130), (0.313, 0.37, 80), (0.724, 0.365, 90), (0.503, 0.375, 50)], 'bg_garret.png': [(0.058, 0.23, 130)],
                 'bg_porfiry_office.png': [(0.352, 0.56, 130)], 'bg_police_station.png': [(0.856, 0.60, 120), (0.60, 0.44, 60)], 'bg_katerina.png': [(0.89, 0.57, 110)],
-                'bg_stairwell.png': [(0.758, 0.44, 120)], 'bg_pawnbroker_apt.png': [(0.48, 0.48, 120)]}
+                'bg_stairwell.png': [(0.758, 0.44, 120)], 'bg_pawnbroker_apt.png': [(0.48, 0.48, 120), (0.81, 0.447, 50)], 'bg_haymarket.png': [(0.944, 0.455, 80), (0.138, 0.452, 80), (0.961, 0.402, 60), (0.768, 0.478, 50), (0.198, 0.471, 50)],
+                'bg_courtyard.png': [(0.305, 0.487, 120), (0.602, 0.236, 60)], 'bg_pawnbroker_building.png': [(0.362, 0.415, 170)]}
+MOON = {'Evening': (222, 210, 220), 'Night': (244, 244, 255)}   # a pintura noturna ja e escura: so um tom por cima
+
+
+def load_place(res, f, t):
+    """Pintura do lugar no periodo t. De madrugada usa a versao noturna; ao entardecer, um meio-termo entre as duas. Devolve (imagem, e_noturna)."""
+    img = pygame.image.load(str(res.path('cenarios/' + f))).convert(); p = res.path('cenarios/noite/' + f.replace('.png', '.jpg'))
+    if t not in MOON or not p.exists(): return img, False
+    n = pygame.image.load(str(p)).convert()
+    if t == 'Night': return n, True
+    img = pygame.transform.smoothscale(img, n.get_size()); n.set_alpha(150); img.blit(n, (0, 0)); return img, True
 
 
 def soft_dot(r, col):
@@ -28,7 +39,8 @@ def cloud_strip(seed, w=1500, h=300, col=(190, 195, 205), peak=70):
         x, y, r = rnd.randint(0, w // 10), rnd.randint(8, h // 10 - 8), rnd.randint(4, 9)
         for dx in (-w // 10, 0, w // 10):
             t = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA); pygame.draw.circle(t, (*col, peak // 5), (r, r), r); s.blit(t, (x + dx - r, y - r))
-    return pygame.transform.smoothscale(pygame.transform.gaussian_blur(s, 3), (w, h))
+    n = w // 10; wide = pygame.Surface((n + 24, h // 10), pygame.SRCALPHA); [wide.blit(s, (x, 0)) for x in (12 - n, 12, 12 + n)]   # margem com a outra ponta: a emenda some
+    big = pygame.transform.smoothscale(pygame.transform.gaussian_blur(wide, 3), (w + 240, h)); return big.subsurface((120, 0, w, h)).copy()
 
 
 class SceneFX:
@@ -57,8 +69,7 @@ class SceneFX:
         f = match_asset(SCENES, state.location, 'bg_garret.png'); t = state.turns[state.turn_idx]; k = (f, t)
         if k not in self.cache:
             if len(self.cache) >= 3: self.cache.pop(next(iter(self.cache)))
-            img = pygame.image.load(str(self.res.path('cenarios/' + f))).convert()
-            img = pygame.transform.smoothscale(img, (W + 2 * MX, H + 2 * MY)); img.fill(self.tint(state), special_flags=pygame.BLEND_RGB_MULT); self.cache[k] = img
+            img, dark = load_place(self.res, f, t); img = pygame.transform.smoothscale(img, (W + 2 * MX, H + 2 * MY)); img.fill(MOON[t] if dark else self.tint(state), special_flags=pygame.BLEND_RGB_MULT); self.cache[k] = img
         return f, t, self.cache[k]
 
     def glow(self, r, lvl):

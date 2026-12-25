@@ -17,17 +17,25 @@ class DynamicAudioManager:
     def __init__(self, audio_dir: Path):
         self.dir, self.vol, self.track, self.pending = audio_dir, 0.35, None, None; self.amb, self.amb_t = {}, (0.0,) * len(LAYERS); self.pos, self.name, self.t0 = {}, None, 0
         self.lists = json.loads((audio_dir.parent.parent / 'data' / 'music.json').read_text(encoding='utf-8')); self.gain = self.lists.pop('gain')
-        pygame.mixer.set_num_channels(24); pygame.mixer.set_reserved(len(LAYERS)); self.chs = [pygame.mixer.Channel(i) for i in range(len(LAYERS))]
+        pygame.mixer.set_num_channels(24); pygame.mixer.set_reserved(len(LAYERS) + 1); self.voice, self.duck = pygame.mixer.Channel(len(LAYERS)), 1.0; self.chs = [pygame.mixer.Channel(i) for i in range(len(LAYERS))]
 
     def set_volume(self, vol):
         self.vol = max(0.0, min(1.0, float(vol)))
         if pygame.mixer.get_init(): pygame.mixer.music.set_volume(self._v())
-    def _v(self): return self.vol * self.gain.get(self.name, 1.0)
+    def _v(self): return self.vol * self.gain.get(self.name, 1.0) * self.duck
+
+    def say(self, name, vol):
+        """Toca uma fala do narrador e devolve quantos milissegundos ela dura (0 se nao houver som). A musica abaixa enquanto ele fala."""
+        p = self.dir / 'narr' / f'{name}.ogg'
+        if not pygame.mixer.get_init() or not p.exists() or vol <= 0: return 0
+        s = pygame.mixer.Sound(str(p)); self.voice.play(s); self.voice.set_volume(min(1.0, vol * 1.4)); return int(s.get_length() * 1000)
+    def hush(self, ms): self.voice.fadeout(ms) if pygame.mixer.get_init() and self.voice.get_busy() else None
 
     def _pick_track(self, g):
         mode = g.confirm[3] if g.mode == 'CONFIRM' else g.mode
         if not g.state: return 'main_theme'
         if mode == 'INTRO': return 'intro_theme'
+        if mode == 'DAWN' and g.v_journey.on() and g.v_journey.key in ('1', 'siberia'): return 'intro_theme' if g.v_journey.key == '1' else 'ending_theme'
         if mode == 'NIGHT': return 'night'
         if mode in ('END', 'BOOKS'): return 'ending_theme'
         st, npc = g.state, getattr(g.v_dia, 'npc', '') or ''
@@ -58,7 +66,8 @@ class DynamicAudioManager:
 
     def sync(self, g):
         if not pygame.mixer.get_init(): return
-        now = pygame.time.get_ticks(); nxt = self._pick_track(g)
+        now = pygame.time.get_ticks(); nxt = self._pick_track(g); goal = 0.38 if self.voice.get_busy() else 1.0
+        if abs(goal - self.duck) > 0.01: self.duck += (goal - self.duck) * 0.06; pygame.mixer.music.set_volume(self._v())
         if self.pending:
             self.pending = (nxt, self.pending[1])
             if now - self.pending[1] >= 650: self.track, self.pending = self.pending[0], None; self._start(900)

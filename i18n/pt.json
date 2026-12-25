@@ -147,6 +147,7 @@
     "map.same": "Você chega ainda neste período.",
     "map.unknown": "Lugar desconhecido",
     "pause.load": "CARREGAR JOGO",
+    "opt.narr": "Narrador (voz em inglês): {v}", "jrn.skip": "[Espaço] continua   [ESC] pula",
     "opt.easy": "Minigames Mais Simples: {v}", "opt.own": "Escrever as Próprias Falas: {v}",
     "opt.credits": "Máquina de escrever: Work With Sounds / Konrad Gutkowski (CC BY 4.0), editada. Lista em CREDITOS.md."
 }

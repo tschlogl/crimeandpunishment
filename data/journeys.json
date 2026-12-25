@@ -1,0 +1,246 @@
+{
+ "1": {
+  "kind": "city",
+  "sky": [
+   [
+    58,
+    40,
+    46
+   ],
+   [
+    216,
+    142,
+    86
+   ]
+  ],
+  "weather": "none",
+  "lines": [
+   {
+    "en": "On an exceptionally hot evening, early in July, a young man came out of the garret in which he lodged, and walked slowly, as though in hesitation, towards the bridge.",
+    "pt": "Numa tarde de calor extraordinário, no começo de julho, um rapaz saiu do cubículo onde morava e caminhou devagar, como quem hesita, em direção à ponte."
+   },
+   {
+    "en": "He was hungry, he was in debt, and for a month he had carried an idea about with him, as one carries a stone in the pocket.",
+    "pt": "Tinha fome, tinha dívidas, e havia um mês carregava consigo uma ideia, como quem carrega uma pedra no bolso."
+   },
+   {
+    "en": "He called it a dream. He did not believe in it. And yet he had counted the steps from his gate to her door. There were seven hundred and thirty.",
+    "pt": "Chamava aquilo de sonho. Não acreditava nele. E no entanto tinha contado os passos do seu portão até a porta dela. Eram setecentos e trinta."
+   },
+   {
+    "en": "This is not the story of what he did. That was over in an evening. This is the story of what came after.",
+    "pt": "Esta não é a história do que ele fez. Aquilo se acabou numa tarde. Esta é a história do que veio depois."
+   }
+  ]
+ },
+ "2": {
+  "kind": "rail",
+  "sky": [
+   [
+    92,
+    100,
+    118
+   ],
+   [
+    230,
+    196,
+    150
+   ]
+  ],
+  "weather": "none",
+  "lines": [
+   {
+    "en": "While he lay in fever, a train was crossing the plain. In a third-class carriage sat a mother and a daughter, with bread in a kerchief and three years of letters.",
+    "pt": "Enquanto ele ardia em febre, um trem atravessava a planície. Num vagão de terceira classe iam uma mãe e uma filha, com pão num lenço e três anos de cartas."
+   },
+   {
+    "en": "They were coming to embrace him. They had sold what they could sell. One of them was ready to sell herself, in marriage, and called it good sense.",
+    "pt": "Vinham para abraçá-lo. Tinham vendido o que podiam vender. Uma delas estava pronta a vender a si mesma, num casamento, e chamava isso de bom senso."
+   },
+   {
+    "en": "He knew nothing of it. He dreamed of a little horse, and woke with one thought only: what have they printed?",
+    "pt": "Ele não sabia de nada. Sonhou com um cavalinho, e acordou com um só pensamento: o que será que imprimiram?"
+   }
+  ]
+ },
+ "3": {
+  "kind": "city",
+  "sky": [
+   [
+    118,
+    108,
+    84
+   ],
+   [
+    226,
+    202,
+    142
+   ]
+  ],
+  "weather": "none",
+  "lines": [
+   {
+    "en": "There is a man in this city who arrests no one. He drinks tea, he laughs, he complains of his health. And people come to him of their own accord.",
+    "pt": "Há nesta cidade um homem que não prende ninguém. Toma chá, ri, queixa-se da saúde. E as pessoas vão até ele por conta própria."
+   },
+   {
+    "en": "Two months ago he read an article, signed with a single letter, and could not sleep that night. Since then he has been waiting for its author.",
+    "pt": "Há dois meses ele leu um artigo assinado com uma só letra, e naquela noite não dormiu. Desde então espera pelo autor."
+   },
+   {
+    "en": "It is best to go and see him, thought the young man. An innocent man would go. And he rehearsed, all along the way, how an innocent man would walk.",
+    "pt": "É melhor ir vê-lo, pensou o rapaz. Um inocente iria. E ensaiou, pelo caminho todo, como caminharia um inocente."
+   }
+  ]
+ },
+ "4": {
+  "kind": "city",
+  "sky": [
+   [
+    46,
+    44,
+    66
+   ],
+   [
+    158,
+    118,
+    122
+   ]
+  ],
+  "weather": "none",
+  "lines": [
+   {
+    "en": "One word had been said to him in the street, very quietly, by a man who came up out of the ground. Murderer.",
+    "pt": "Uma palavra lhe foi dita na rua, muito baixo, por um homem que saiu do chão. Assassino."
+   },
+   {
+    "en": "That night he struck the old woman again, in his dream, and she sat with her head bent, and laughed.",
+    "pt": "Naquela noite ele golpeou a velha outra vez, em sonho, e ela, de cabeça baixa, ria."
+   },
+   {
+    "en": "There was one door in the city behind which nobody judged. He did not know why he thought of it. She lived by the canal, and she owned one book.",
+    "pt": "Havia na cidade uma porta atrás da qual ninguém julgava. Ele não sabia por que pensava nela. Ela morava junto ao canal, e tinha um único livro."
+   }
+  ]
+ },
+ "5": {
+  "kind": "city",
+  "sky": [
+   [
+    104,
+    104,
+    106
+   ],
+   [
+    220,
+    206,
+    172
+   ]
+  ],
+  "weather": "none",
+  "lines": [
+   {
+    "en": "She had read to him of a man four days dead, whose sister said to the Lord that it was too late. And he had listened, like one who still hopes to be contradicted.",
+    "pt": "Ela leu para ele sobre um homem morto havia quatro dias, cuja irmã disse ao Senhor que já era tarde. E ele ouviu, como quem ainda espera ser desmentido."
+   },
+   {
+    "en": "He had promised that if he came again, he would tell her who killed Lizaveta.",
+    "pt": "Ele prometera que, se voltasse, diria a ela quem matou Lizavieta."
+   },
+   {
+    "en": "But first there was the magistrate, and the moth, and the candle. And behind a locked door, something was waiting that neither of them expected.",
+    "pt": "Mas antes havia o juiz, e a mariposa, e a vela. E atrás de uma porta trancada esperava uma coisa com que nenhum dos dois contava."
+   }
+  ]
+ },
+ "6": {
+  "kind": "city",
+  "sky": [
+   [
+    112,
+    114,
+    118
+   ],
+   [
+    182,
+    180,
+    172
+   ]
+  ],
+  "weather": "fog",
+  "lines": [
+   {
+    "en": "A strange time began. It was as though a fog had come down around him, and shut him into a solitude from which there was no way out.",
+    "pt": "Começou um tempo estranho. Era como se um nevoeiro tivesse descido em volta dele e o fechasse numa solidão sem saída."
+   },
+   {
+    "en": "He met people, and did not remember it. He walked out of the city, along the high road, and there, too, he felt that someone was near.",
+    "pt": "Encontrava pessoas e não se lembrava. Saía da cidade, pela estrada, e também lá sentia que havia alguém por perto."
+   },
+   {
+    "en": "Two men now knew. One of them wished him to suffer. The other only smiled, and spoke of a journey to America.",
+    "pt": "Agora dois homens sabiam. Um deles queria que ele sofresse. O outro apenas sorria, e falava de uma viagem para a América."
+   }
+  ]
+ },
+ "7": {
+  "kind": "city",
+  "sky": [
+   [
+    50,
+    72,
+    100
+   ],
+   [
+    242,
+    186,
+    150
+   ]
+  ],
+  "weather": "rain",
+  "lines": [
+   {
+    "en": "It rained until morning. He had walked all night, and stood for an hour above the black water, and had not stepped down to it.",
+    "pt": "Choveu até de manhã. Ele andou a noite inteira, ficou uma hora parado sobre a água negra, e não desceu até ela."
+   },
+   {
+    "en": "In one house a mother kept an article she could not understand, and was proud of it. In another, a girl held two crosses, one of cypress and one of copper.",
+    "pt": "Numa casa, uma mãe guardava um artigo que não conseguia entender, e se orgulhava dele. Em outra, uma moça segurava duas cruzes, uma de cipreste e uma de cobre."
+   },
+   {
+    "en": "There were still a few streets left to walk. There were still a few hours in which not to say it.",
+    "pt": "Ainda restavam algumas ruas por andar. Ainda restavam algumas horas para não dizer."
+   }
+  ]
+ },
+ "siberia": {
+  "kind": "steppe",
+  "sky": [
+   [
+    66,
+    106,
+    140
+   ],
+   [
+    240,
+    216,
+    172
+   ]
+  ],
+  "weather": "none",
+  "lines": [
+   {
+    "en": "They walked for a long time, in chains, along the great road that goes east. Behind them the city grew small, and then there was only sky.",
+    "pt": "Caminharam por muito tempo, acorrentados, pela grande estrada que vai para o leste. Atrás deles a cidade foi ficando pequena, e depois só havia céu."
+   },
+   {
+    "en": "She followed. No one had asked her to. The convicts took off their caps when she passed, and did not know why.",
+    "pt": "Ela foi atrás. Ninguém lhe pedira. Os presos tiravam o gorro quando ela passava, e não sabiam por quê."
+   },
+   {
+    "en": "Siberia. On the bank of a wide and lonely river stands a town. In the town there is a fortress, and in the fortress, a prison.",
+    "pt": "Sibéria. À margem de um rio largo e deserto ergue-se uma cidade. Na cidade há uma fortaleza, e na fortaleza, uma prisão."
+   }
+  ]
+ }
+}

@@ -1,3 +1,12 @@
+## Patch 038 (2026-12-25) - Narrador, Gravuras & Gente na Cena
+* **Passagens narradas (journey_view.py, journey_land.py, data/journeys.json):** entre um dia e outro a paisagem corre em camadas e o narrador conta, em ingles com legenda, o que o jogador nao viu. Oito passagens: abertura, seis amanheceres e a estrada da Siberia. Espaco avanca, ESC pula, e ha a opcao "Narrador" para desligar so a voz. A musica abaixa enquanto ele fala.
+* **Gente na cena (scene_cast.py):** quem esta no lugar aparece em pe, na luz da hora. Passar o mouse mostra o nome; clicar comeca a conversa.
+* **Noite pintada (assets/images/cenarios/noite):** treze lugares ganharam versao noturna; ao entardecer o jogo mistura as duas. Vale tambem para a busca e para as cenas do livro.
+* **Rostos novos:** Nastacia, Zamiotov, Marmeladov, Lujin, Lebeziatnikov e Nikolai.
+* **Barra do alto:** icones pintados, tubos de vidro para suspeita (ferve acima de 70) e redencao. O vinculo virou um fio vermelho, frouxo ou esticado.
+* **Conquistas e finais:** uma medalha de bronze por conquista e uma gravura por final, tambem na tela de encerramento e na cena da Siberia.
+* **Nuvens e nevoa:** sumiu a emenda vertical que aparecia nas faixas.
+
 ## Patch 037 (2026-12-25) - O Livro Dentro do Jogo
 * **Cenas (book.py, scene_view.py, data/book/):** 14 cenas principais, 9 paralelas e o epilogo, com retratos, escolhas que deixam marcas e consequencias em cenas seguintes. Entram os duelos com Porfiri, a leitura do Evangelho com Sonia, o homem que chama Raskolnikov de assassino, a confissao, a despedida da mae e a Siberia. Traducao propria do russo.
 * **Missoes paralelas:** pedra do patio, Marmeladov, Lujin, jantar de luto, Katerina, Dunia e Svidrigailov. Perder uma nao trava a historia.

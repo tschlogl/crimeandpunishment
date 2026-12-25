@@ -114,5 +114,5 @@ def close(g, b):
 def confess(g):
     """A confissao publica: a praca, a delegacia e a Siberia, antes da tela final."""
     from game_actions import trigger_ending
-    fin = lambda: trigger_ending(g, 'public_confession'); epi = lambda: play(g, SCENES['siberia'], fin); st = lambda: play(g, SCENES['station'], epi)
+    fin = lambda: trigger_ending(g, 'public_confession'); epi = lambda: g.v_journey.play(g, 'siberia', lambda: play(g, SCENES['siberia'], fin)); st = lambda: play(g, SCENES['station'], epi)
     st() if 'Police' in g.state.location else play(g, SCENES['earth'], st)

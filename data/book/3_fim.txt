@@ -32,7 +32,7 @@ ilya/preocupado: O senhor de volta? Esqueceu alguma coisa? Mas o que tem? Uma ca
 - Você afasta a água com a mão e, em voz baixa, com pausas, mas de modo bem claro, diz: || You push the water away with your hand and softly, brokenly, but distinctly, you say:
 eu/triste: Fui eu que matei a velha usurária e a irmã dela, Lizavieta, com um machado, e as roubei. || It was I who killed the old pawnbroker woman and her sister Lizaveta with an axe, and robbed them. ~ sfx_sino
 
-== siberia | Bridge | neve
+== siberia | Siberia | neve
 when: Epílogo, um ano e meio depois || Epilogue, a year and a half later
 title: Sibéria || Siberia
 - Às margens de um rio largo e deserto há uma cidade, na cidade uma fortaleza, na fortaleza uma prisão. Oito anos de trabalhos forçados. Os juízes levaram em conta que você se entregou sozinho, que nem contou o dinheiro, que um dia salvou duas crianças de um incêndio. || On the banks of a broad solitary river stands a town, in the town a fortress, in the fortress a prison. Eight years of penal servitude. The judges took into account that you gave yourself up, that you had not even counted the money, that you once saved two children from a fire.

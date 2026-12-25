@@ -28,3 +28,6 @@ Baixados em 25/12/2026. Todos foram cortados e tiveram o volume ajustado. A lice
 | sfx_porta_abre.wav, sfx_porta.wav | Porta que range | leonmire | Domínio público | https://commons.wikimedia.org/wiki/File:Squeaky_door.ogg |
 | sfx_pagina.wav | Virar página | planish | Domínio público | https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg |
 | amb_multidao.wav | Vozes de multidão, filtradas, mais graves e sobrepostas | StarNinjas | CC0 | https://opengameart.org/content/crowd-shoutingspeaking-ambience |
+
+## Narrador
+`narr/*.ogg`: voz sintetica gerada localmente com Kokoro-82M (Apache 2.0), voz `bm_lewis`. Textos escritos para este jogo a partir do romance.

@@ -1,6 +1,7 @@
 """Janela de busca: a pintura do lugar, a lupa, o andamento da regra local e o achado por cima."""
 import math, pygame
 from game_state import SCENES, match_asset
+from scene_fx import load_place
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, wrap_text, draw_panel
 from ornament import frame, rule
 from profile_view import CloseSeal
@@ -41,7 +42,8 @@ class SearchView:
 
     def _big(self, state, z=1.8):
         f = match_asset(SCENES, state.location, 'bg_garret.png')
-        if not self.big or self.big[0] != f: self.big = (f, pygame.transform.smoothscale(pygame.image.load(str(self.res.path('cenarios/' + f))).convert(), (int(self.scene_r.w * z), int(self.scene_r.h * z))))
+        t = state.turns[state.turn_idx]
+        if not self.big or self.big[0] != (f, t): im = load_place(self.res, f, t)[0]; self.big = ((f, t), pygame.transform.smoothscale(im, (int(self.scene_r.w * z), int(self.scene_r.h * z))), pygame.transform.smoothscale(im, self.scene_r.size))
         return self.big[1]
 
     def crop(self, state, pos, r=74):
@@ -51,7 +53,7 @@ class SearchView:
         w, h = surf.get_size(); pt = state.lang == 'pt'; now = pygame.time.get_ticks(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10, 9, 8, 228)); surf.blit(s, (0, 0)); mx, my, mw, mh = 60, 72, w - 120, h - 102
         draw_panel(surf, (mx, my, mw, mh), (24, 19, 16, 250)); frame(surf, (mx, my, mw, mh)); surf.blit(self.res.f_title.render(self.i18n.t('search.title'), True, C_GOLD), (mx + 44, my + 18)); R = self.scene_r; self._layout(state, pt)
         self.btn_close = CloseSeal((mx + mw - 66, my + 20, 36, 36), self.res.f_sub, (34, 26, 22), (175, 145, 95)); self.btn_close.draw(surf, mpos)
-        img = self.res.image(f"cenarios/{match_asset(SCENES, state.location, 'bg_garret.png')}", R.size); surf.set_clip(R); surf.blit(img, R.topleft); dark = self.run.rule == 'dark'; inside = R.collidepoint(mpos) and not self.card
+        self._big(state); img = self.big[2]; surf.set_clip(R); surf.blit(img, R.topleft); dark = self.run.rule == 'dark'; inside = R.collidepoint(mpos) and not self.card
         if dark: draw_dark(surf, R, mpos if inside else None, self.run.light(), now)
         self.puffs = [p for p in self.puffs if now - p[1] < 900]
         for (px, py), t0 in self.puffs:

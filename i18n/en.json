@@ -147,6 +147,7 @@
     "map.same": "You arrive within this period.",
     "map.unknown": "Unknown place",
     "pause.load": "LOAD GAME",
+    "opt.narr": "Narrator Voice: {v}", "jrn.skip": "[Space] next   [ESC] skip",
     "opt.easy": "Simpler Minigames: {v}", "opt.own": "Write Your Own Lines: {v}",
     "opt.credits": "Typewriter: Work With Sounds / Konrad Gutkowski (CC BY 4.0), edited. List in CREDITOS.md."
 }

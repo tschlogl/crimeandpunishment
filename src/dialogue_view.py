@@ -3,7 +3,8 @@ from game_state import BASE, GameState, npc_label
 from rpg_checks import check_chance, tone_label, TONE_MAP
 from portrait_fx import PortraitFX
 from psyche import pick_lines
-from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text
+from hud_fx import thread
+from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text, art_icon
 
 W, H = 1280, 720
 FAMILY = {'pride': (195, 125, 235), 'rationalism': (115, 180, 235), 'empathy': (105, 215, 145), 'guilt': (150, 165, 235), 'paranoia': (235, 165, 75)}
@@ -63,7 +64,7 @@ class DialogueView:
         surf.blit(self.top_grad, (0, 60)); surf.blit(self.grad, (0, H - 330)); tx, ty, tw = 60, 74, 1160
         ns = self.res.f_title.render(npc_label(self.npc, self.i18n.lang == 'pt'), True, C_GOLD); surf.blit(ns, (tx, ty))
         pw = draw_pill(surf, self.res.f_ui_sm, self.i18n.t(f'emo.{self.emotion}'), tx + 16 + ns.get_width(), ty + 5, EMO_COL.get(self.emotion, (218, 190, 115)))
-        rel = state.relations.get(self.npc, {'fam': 15}); draw_pill(surf, self.res.f_ui_sm, f"{'VÍNCULO' if pt else 'BOND'} {rel['fam']}%", tx + 26 + ns.get_width() + pw, ty + 5, (150, 190, 160))
+        rel = state.relations.get(self.npc, {'fam': 15}); bx = tx + 44 + ns.get_width() + pw; art_icon(surf, self.res, 'vinculo', bx, ty + 17, 32); thread(surf, bx + 24, ty + 13, 110, rel['fam']); surf.blit(self.res.f_ui_sm.render(f"{'Vínculo' if pt else 'Bond'} {rel['fam']}%", True, (226, 170, 150)), (bx + 146, ty + 6))
         tl = self.res.f_ui_sm.render(f"{'Rodada' if pt else 'Beat'} {self.turns_used}/{self.max_turns}", True, C_MUTED); surf.blit(tl, (tx + tw - tl.get_width(), ty + 8))
         lines = []
         for i, msg in enumerate(self.history):

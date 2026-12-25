@@ -42,7 +42,7 @@ def new_day(g):
     """Depois de virar o dia: evento, cartela e auto-save. O oitavo dia nunca chega."""
     ev = apply_day(g.state)
     if g.state.suspicion >= 100 or not ev: refresh_env(g, True); return
-    save_game(g.state); save_game(g.state, SLOTS['dawn']); refresh_env(g, True); g.res.play_sfx('sfx_sino', 0.8); g.v_story.open(); g.mode = 'DAWN'
+    save_game(g.state); save_game(g.state, SLOTS['dawn']); refresh_env(g, True); g.res.play_sfx('sfx_sino', 0.8); g.v_journey.play(g, str(g.state.day), g.v_story.open)
 
 def panic(g):
     """Ataque de panico: no maximo um por dia, quando o pavor transborda."""

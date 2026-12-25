@@ -1,6 +1,6 @@
 # PASSAGEM DE BASTAO - CRIME AND PUNISHMENT (RPG / VISUAL NOVEL)
 
-## 1. ESTADO ATUAL (PATCH 037 CONCLUIDO)
+## 1. ESTADO ATUAL (PATCH 038 CONCLUIDO)
 * **Branch de trabalho:** `claude/project-thread-29aljo` (PR 1, ainda nao mesclada em `main`).
 * **Engine:** Python 3.12 + pygame-ce, 1280x720 interno, modulos de ate 120 linhas em `src/`, PT/EN, LM Studio local com falas escritas de reserva.
 * **Executavel:** gerar com `build.bat` (os saves ao lado do .exe sao preservados).
@@ -17,6 +17,9 @@
 * Novidades de Nastacia, Razumikhin, Zamiotov e Lebeziatnikov: `data/gossip.json` e `src/hub.py`. Jornais e "Fala Periodica": `data/press.json` e `src/press_view.py`.
 * Texto dos lugares no mapa e o que muda de dia e de noite: `data/places.json`.
 * A suspeita para em 95% ate o quinto dia (`GameState.suspicion`), e confissao publica e pacto so abrem a partir do sexto, para o miolo do livro caber na partida.
+* Passagens narradas: textos, ceu e clima em `data/journeys.json`; voz em `assets/audio/narr/<passagem>_<linha>.ogg` (Kokoro, voz `bm_lewis`, velocidade 0.86; mudou o texto em ingles, gere o audio de novo); camadas em `assets/images/jornada` e `src/journey_land.py`.
+* Personagens em pe na cena: `src/scene_cast.py` (tamanho e posicao de cada um). Versao noturna de um lugar: `assets/images/cenarios/noite/<mesmo nome>.jpg`; sem ela o jogo so escurece a pintura do dia.
+* Icones, medalhas e gravuras: `assets/images/ui/icones`, `medalhas` (nome = id da conquista) e `finais`. A medalha `horse.png` esta guardada para uma conquista secreta.
 * Jornadas salvas: caminhos em `SLOTS` (`src/save_system.py`), tela em `src/slots_view.py`. `slot1.json` e o salvamento automatico.
 * Molduras, couro e latao da interface: `src/ornament.py`. Fotos do diario e do dossie: `src/old_photo.py`.
 * Peso de cada tom de fala: `src/impact.py`. Falas de reserva: `data/dialogue_beats.json`. Eventos do amanhecer: `data/day_events.json`.
@@ -26,5 +29,5 @@
 * Ouvir e ajustar os sons gerados por codigo (`sfx_*.wav`, `amb_*.wav`) e o volume das cinco gravacoes novas.
 * Sentir na mao a dificuldade das quatro provas e o ritmo do pavor; os numeros estao nos JSON acima.
 * Para outros livros: separar em uma pasta por livro os dados, imagens e trilha que hoje ficam em `data/` e `assets/`.
-* Patch 038: icones, barras tematicas, conquistas com arte, personagens no cenario, versoes noturnas, transicoes com paisagem e narrador.
+* Conferir de ouvido o volume do narrador em relacao a musica. Os seis rostos novos so tem a expressao neutra.
 * Patch 039: mais comodos e lugares, referencias historicas e de outros livros, vozes em ingles.

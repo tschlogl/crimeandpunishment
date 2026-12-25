@@ -28,6 +28,7 @@ def draw_mode(g, sc, mode, mpos):
     if mode == 'INTRO': g.v_intro.draw(sc, mpos)
     elif mode == 'NIGHT': g.v_night.tick(mpos); g.v_night.draw(sc, g.state, mpos, g.mind, g.cfg.soft_fx)
     elif mode == 'SCENE': g.v_scene.tick(g, mpos); (g.v_scene.draw(sc, g.state, mpos) if g.mode == 'SCENE' else None)
+    elif mode == 'DAWN' and g.v_journey.on(): g.v_journey.draw(sc)
     elif mode == 'DAWN': g.v_story.draw_dawn(sc, g.state, mpos)
     elif mode in ('END', 'BOOKS'):
         g.v_story.draw_end(sc, g.state, mpos)

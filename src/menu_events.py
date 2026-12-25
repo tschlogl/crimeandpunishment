@@ -23,12 +23,13 @@ def handle_opt(g, ev):
             elif k == 'HINTS': g.cfg.show_hints=not g.cfg.show_hints; g.cfg.save()
             elif k == 'TAGS': g.cfg.show_tags=not g.cfg.show_tags; g.cfg.save()
             elif k == 'EASY': g.cfg.easy_games=not g.cfg.easy_games; g.cfg.save()
+            elif k == 'NARR': g.cfg.narrator=not g.cfg.narrator; g.cfg.save()
             elif k == 'OWN': g.cfg.own_words=not g.cfg.own_words; g.cfg.save()
             elif k == 'SOFT': g.cfg.soft_fx=not g.cfg.soft_fx; g.cfg.save()
             elif k == 'RESET': g.cfg.reset(True); g.cfg.apply(g.res); g.i18n.load(g.cfg.lang); g.win_surf=apply_display(g.cfg)
 
 def new_game(g):
-    backup_save(); g.state = GameState(g.i18n.lang); save_game(g.state); g.v_intro.start(); g.mode = 'INTRO'; log_event('NEW_GAME')
+    backup_save(); g.state = GameState(g.i18n.lang); save_game(g.state); g.v_journey.play(g, '1', lambda: (g.v_intro.start(), setattr(g, 'mode', 'INTRO'))); log_event('NEW_GAME')
 
 def handle_intro_choice(g, res_ch):
     refresh_env(g, True)
