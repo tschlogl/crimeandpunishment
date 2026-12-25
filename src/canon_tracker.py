@@ -1,10 +1,11 @@
-def canon_report(state):
+def canon_checks(state):
+    """Marcos do romance: lista de (cumprido, texto)."""
     pt = (state.lang == 'pt')
     met = set(getattr(state, 'met_npcs', []))
     known = getattr(state, 'known_locs', set())
-    checks = [
+    return [
         (getattr(state, 'razumikhin_visited', False),
-         'Recebeu Razumikhin no delírio febril da água-furtada' if pt else 'Received Razumikhin during the garret fever'),
+         'Recebeu Razumíkhin no delírio febril da água-furtada' if pt else 'Received Razumikhin during the garret fever'),
         (any('Haymarket' in l or 'Tavern' in l for l in known),
          'Vagou pelas ruas sufocantes da Praça Sennáia e tabernas' if pt else 'Wandered Haymarket Square and stifling taverns'),
         (any('Sonya' in n for n in met),
@@ -16,14 +17,17 @@ def canon_report(state):
         (state.suspicion < 85 or state.stage == 'public_confession',
          'Evitou ser preso antes de decidir o próprio destino' if pt else 'Avoided premature arrest before choosing fate'),
         (state.stage == 'public_confession',
-         'Ajoelhou-se na Praça Sennáia para a confissao publica' if pt else 'Knelt in Haymarket Square for public confession'),
+         'Ajoelhou-se na Praça Sennáia para a confissão pública' if pt else 'Knelt in Haymarket Square for public confession'),
     ]
+
+def canon_report(state):
+    pt = (state.lang == 'pt'); checks = canon_checks(state)
     hits = [desc for ok, desc in checks if ok]
     score = int(round(100 * len(hits) / len(checks)))
     if score >= 75:
         verdict = 'Fiel ao Romance de Dostoiévski' if pt else 'Faithful to Dostoevsky Novel'
     elif score >= 40:
-        verdict = 'Caminho Hibrido / Divergente' if pt else 'Hybrid / Divergent Path'
+        verdict = 'Caminho Híbrido / Divergente' if pt else 'Hybrid / Divergent Path'
     else:
         verdict = 'Destino Alternativo em São Petersburgo' if pt else 'Alternate Fate in St. Petersburg'
     return score, verdict, hits

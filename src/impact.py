@@ -71,6 +71,7 @@ def turn_effects(state, npc, tone, typed=False, check=None, reaction='neutra'):
     if dr > 0: dr = max(1, int(round(dr * (1.0 - state.redemption / 125.0))))   # os ultimos passos da redencao custam mais
     fam = state.relations.get(npc, {}).get('fam', 15)
     if dfam > 0:
+        if state.skills.get('Persuasion', 0) >= 3: dfam += 1
         if tr.get('empathy', 0) >= 80: dfam += 2
         dfam = max(1, int(round(dfam * (1.0 - fam / 135.0)))) if fam < 100 else 0
     dsusp = {'HOSTILE': 6, 'ACCUSATORY': 6, 'PARANOID': 8, 'EVASIVE': 4, 'DEFIANT': 3, 'DELIRIOUS': 5, 'ANXIOUS': 3}.get(tone, -3 if tone in SOFT or tone in ('RATIONAL', 'POLITE', 'FORMAL', 'PHILOSOPHICAL') else 0)

@@ -5,15 +5,16 @@ from dialogue_flow import send_ai, tell_truth, start_talk
 from inventory_view import item_label
 from item_effects import is_used
 from menu_events import handle_menu_group
-from achievements import unlock_many
+import skills
 
 def handle_modal_event(g, ev):
     if handle_menu_group(g, ev): return
     if g.mode == 'PROF':
         if g.v_prof.btn_close and g.v_prof.btn_close.clicked(ev): g.mode = g.sub_return
-        elif g.v_prof.btn_tab_psy and g.v_prof.btn_tab_psy.clicked(ev): g.v_prof.tab = 'PSY'
-        elif g.v_prof.btn_tab_rel and g.v_prof.btn_tab_rel.clicked(ev): g.v_prof.tab = 'REL'
-        elif g.v_prof.btn_tab_loc and g.v_prof.btn_tab_loc.clicked(ev): g.v_prof.tab = 'LOC'
+        for k, b in g.v_prof.tabs:
+            if b.clicked(ev): g.v_prof.tab = k; g.res.play_sfx('sfx_pagina', 0.5)
+        for k, b in g.v_prof.buys:
+            if b.clicked(ev) and skills.buy(g.state, k): g.res.play_sfx('sfx_achado', 0.6); save_game(g.state)
         for idx, r in g.v_prof.npc_rects:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_prof.sel_npc = idx
         for idx, r in g.v_prof.loc_rects:
@@ -24,16 +25,17 @@ def handle_modal_event(g, ev):
         elif g.v_jrn.btn_export and g.v_jrn.btn_export.clicked(ev): g.res.play_sfx('sfx_pena'); g.notify(f'Livro salvo: {export_book(g.state)}')
         elif g.v_jrn.btn_close and g.v_jrn.btn_close.clicked(ev): g.mode = g.sub_return
     elif g.mode == 'MOVE':
+        if g.v_map.trip: return
         if g.v_map.btn_close and g.v_map.btn_close.clicked(ev): g.mode = 'EXP'
         elif g.v_map.btn_go and g.v_map.btn_go.clicked(ev):
-            g.travel(g.v_map.sel_loc, g.v_map.sel_cost); return
+            g.v_map.depart(g.state.location); g.res.play_sfx('sfx_passos'); return
         for lname, r in g.v_map.pins:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_map.sel_loc = g.v_map.pinned = lname
     elif g.mode == 'PAUSE':
         for k, b in g.v_mod.buttons:
             if b.clicked(ev):
                 if k == 'RESUME': g.mode = 'EXP'
-                elif k == 'SAVE': save_game(g.state); g.notify(g.i18n.t('msg.saved')); g.mode = 'EXP'
+                elif k in ('SAVE', 'LOAD'): save_game(g.state); g.v_slots.open(k.lower(), 'PAUSE'); g.mode = 'SLOTS'
                 elif k == 'OPT': g.opt_return = 'PAUSE'; g.mode = 'OPT'
                 elif k == 'MENU': save_game(g.state); g.state = None; g.mode = 'MENU'
     elif g.mode == 'TALK':
@@ -41,18 +43,6 @@ def handle_modal_event(g, ev):
             if b.clicked(ev): start_talk(g, k); return
         if g.v_mod.btn_back and g.v_mod.btn_back.clicked(ev): g.mode = 'EXP'
     elif g.mode == 'INV':
-        if g.v_inv.btn_alms and g.v_inv.btn_alms.clicked(ev):
-            if getattr(g.state, 'rubles', 0) >= 5:
-                g.state.rubles -= 5; g.state.redemption = min(100, g.state.redemption + 12); g.state.traits['empathy'] = min(100, g.state.traits.get('empathy', 0) + 10)
-                if g.v_inv.npc_mode and g.v_dia.npc: g.state.update_relation(g.v_dia.npc, 15, -3)
-                for a in unlock_many(['act_alms'], g.state.lang=='pt'): g.notify(('Conquista: ' if g.state.lang=='pt' else 'Achievement: ') + a)
-                g.notify('Esmola entregue: +12% Redenção, +10% Empatia (-5 Rublos)' if g.state.lang=='pt' else 'Alms given: +12% Redemption, +10% Empathy (-5 Rubles)')
-            return
-        if g.v_inv.btn_tea and g.v_inv.btn_tea.clicked(ev):
-            if getattr(g.state, 'rubles', 0) >= 2:
-                g.state.rubles -= 2; g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - 8); g.state.suspicion = max(0, g.state.suspicion - 4); g.state.tea_bonus = True
-                g.notify('Chá quente alivia a febre: -8% Paranoia, +1 turno no diálogo (-2 Rublos)' if g.state.lang=='pt' else 'Hot tea eases fever: -8% Paranoia, +1 dialogue beat (-2 Rubles)')
-            return
         if g.v_inv.btn_close and g.v_inv.btn_close.clicked(ev): g.mode = 'DIA' if g.v_inv.npc_mode else 'EXP'
         for k, r in g.v_inv.slots:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_inv.selected = k

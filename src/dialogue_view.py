@@ -2,6 +2,7 @@ import json, pygame
 from game_state import BASE, GameState, npc_label
 from rpg_checks import check_chance, tone_label, TONE_MAP
 from portrait_fx import PortraitFX
+from psyche import pick_lines
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text
 
 W, H = 1280, 720
@@ -29,9 +30,9 @@ class DialogueView:
         for y in range(215): pygame.draw.line(self.top_grad, (10, 9, 8, int(238 * (1.0 - y / 215.0) ** 1.1)), (0, y), (W, y))
         for y in range(330): pygame.draw.line(self.grad, (10, 9, 8, int(248 * (y / 330.0) ** 0.8)), (0, y), (W, y))
 
-    def start(self, npc, greeting, used=0):
+    def start(self, npc, greeting, used=0, seed=0, extra=False):
         self.npc, self.emotion, self.history, self.input_txt = npc, 'neutro', [{'role': 'assistant', 'content': greeting}], ''
-        self.waiting = self.ended = False; self.scroll = 0; self.turns_used, self.max_turns = used, max(4, used + 1); self.check = None; self.used_opts = set(); self.speak(); self.fx.reset(npc, 'neutro')
+        self.waiting = self.ended = False; self.scroll = 0; self.turns_used, self.max_turns = used, max(5 if extra else 4, used + 1); self.seed = seed; self.check = None; self.used_opts = set(); self.speak(); self.fx.reset(npc, 'neutro')
 
     def speak(self): self.shown, self.tick = 0.0, pygame.time.get_ticks()
     def receive(self, txt, emo, eff): self.history.append({'role': 'assistant', 'content': txt}); self.emotion = emo; self.fx.set_emotion(emo); self.waiting = False; self.scroll = 0; self.speak()
@@ -39,18 +40,12 @@ class DialogueView:
     def talking(self): return not self.waiting and self.history[-1]['role'] == 'assistant' and self.shown < len(self.history[-1]['content'])
     def finish_line(self): self.shown = float(len(self.history[-1]['content']))
 
-    def get_opts(self, day=1):
-        """Primeira rodada: aberturas autorais. Depois: falas do personagem, sem repetir na mesma conversa."""
-        lang = self.i18n.lang; out = []
-        v = next((v for k, v in self.prompts.items() if k in (self.npc or '')), self.prompts['default'])
-        early = 'Sonya' in (self.npc or '') and day <= 2; pre = 'early_' if early else ''
-        opening = list(zip(v[pre + lang], v[('early_' if early else '') + 'tones']))
-        pool = [(o[lang], o['tone']) for k, b in self.beats.items() if k in (self.npc or '') for o in b['opts']]
-        rot = pool[(day - 1) % 6:] + pool[:(day - 1) % 6] if pool else []
-        for t in (opening + rot if self.turns_used == 0 else rot + opening):
-            if t[0] not in self.used_opts and all(t[1] != o[1] for o in out): out.append(t)
-            if len(out) == 3: break
-        return out
+    def get_opts(self, state):
+        """Quatro falas: as do interlocutor mais as da voz que domina a mente. Quanto mais forte o traco, mais linhas ele ocupa."""
+        lang, day = self.i18n.lang, state.day; npc = self.npc or ''
+        v = next((v for k, v in self.prompts.items() if k in npc), self.prompts['default']); pre = 'early_' if 'Sonya' in npc and day <= 2 else ''
+        opening = list(zip(v[pre + lang], v[pre + 'tones'])); pool = [(o[lang], o['tone']) for k, b in self.beats.items() if k in npc for o in b['opts']]; r = (day - 1) % max(1, len(pool)); rot = pool[r:] + pool[:r]
+        return pick_lines(state, opening + rot if self.turns_used == 0 else rot + opening, self.used_opts, lang, self.seed + self.turns_used)
 
     def _text(self, surf, font, s, x, y, col): surf.blit(font.render(s, True, (8, 7, 6)), (x + 1, y + 1)); surf.blit(font.render(s, True, col), (x, y))
 
@@ -84,7 +79,7 @@ class DialogueView:
             if not self.talking(): self._row(surf, mpos, 1, H - 112, f"{self.npc} {'se retira. (Continuar)' if pt else 'takes leave. (Continue)'}", 'NPC_LEFT', 'EXIT', C_GOLD)
             self.btn_send = None; return
         if not self.waiting and not self.talking():
-            rows = [(t, t, tn, C_GOLD) for t, tn in (self.get_opts(state.day) if getattr(self, 'show_hints', True) else [])]
+            rows = [(t, t, tn, tone_col(tn) if vo else C_GOLD) for t, tn, vo in (self.get_opts(state) if getattr(self, 'show_hints', True) else [])]
             rows += [(lbl, act, 'SPECIAL', (240, 214, 170)) for act, lbl in specials] + [('Encerrar conversa' if pt else 'End conversation', 'EXIT_CHAT', 'EXIT', C_SUSP)]; yo = H - 66 - 31 * len(rows)
             for i, (lbl, act, tn, col) in enumerate(rows): self._row(surf, mpos, i + 1, yo, lbl, act, tn, col, state); yo += 31
         self._input(surf, mpos, pt, now)

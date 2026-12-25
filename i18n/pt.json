@@ -125,7 +125,7 @@
     "exp.talk": "Conversar",
     "exp.search": "Vasculhar o local",
     "exp.map": "Mapa da Cidade",
-    "exp.wait": "Aguardar próximo período",
+    "exp.wait": "Aguardar um período",
     "emo.raiva": "IRRITADO",
     "emo.aliviado": "ALIVIADO",
     "emo.corpo": "CALMO",
@@ -137,5 +137,14 @@
     "exp.confess": "Confessar o crime",
     "modal.nobody": "Não há ninguém aqui neste momento.",
     "snd.muted": "O Windows está com o jogo no mudo.",
-    "snd.unmute": "REATIVAR SOM"
+    "snd.unmute": "REATIVAR SOM",
+    "exp.move": "Mover-se",
+    "exp.home": "Voltar ao quarto e dormir",
+    "prof.tab_skill": "PERÍCIAS",
+    "prof.tab_fate": "DESTINO",
+    "map.closed": "Você ainda não tem motivo para ir lá.",
+    "map.goal": "O dia pede que você vá aqui.",
+    "map.same": "Você chega ainda neste período.",
+    "map.unknown": "Lugar desconhecido",
+    "pause.load": "CARREGAR JOGO"
 }

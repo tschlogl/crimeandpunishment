@@ -2,10 +2,10 @@ import pygame
 from game_state import loc_label
 from scene_fx import SceneFX
 from hud_fx import HudFX
-from search_clues import scene_key
+import action_bar
 from mind import feeling, LABEL
 from ornament import plate, rule, BRASS, BRASS_LO
-from ui_widgets import C_GOLD, C_MUTED, C_TEXT, C_SUSP, C_REDEMP, Button, wrap_text, draw_panel, draw_hud_icon
+from ui_widgets import C_GOLD, C_TEXT, C_SUSP, C_REDEMP, Button, wrap_text, draw_panel, draw_hud_icon
 
 W, H = 1280, 720
 ATM = {'Morning':('sun',(240,200,90),'08:30','MANHÃ','MORNING','+27°C'),'Afternoon':('sun',(245,165,65),'14:15','TARDE','AFTERNOON','+32°C'),'Evening':('rain',(145,185,225),'19:40','ENTARDECER','EVENING','+24°C'),'Night':('moon',(180,195,230),'23:50','NOITE','NIGHT','+19°C')}
@@ -65,12 +65,4 @@ class ExplorationView:
         for l, whole in zip(lines, full):
             th = whole in self.th; f = self.res.f_italic if th else self.res.f_text; surf.blit(f.render(l, True, (10, 8, 7)), (46, y + 2)); surf.blit(f.render(l, True, LABEL[feeling(state)][2] if th else C_TEXT), (44, y)); y += 25
         if self.page < self.pages - 1 and self.chars >= total and (now // 500) % 2: pygame.draw.polygon(surf, C_GOLD, [(W - 62, y - 14), (W - 46, y - 14), (W - 54, y - 5)])
-        npcs = state.npcs_here(); items = state.available_items()
-        ic = len(items) + (1 if scene_key(state.location) == 'Garret' and 'axe' not in ' '.join(state.inventory).lower() and 'axe' not in ' '.join(state.collected_items) else 0)
-        t_act = ('SLEEP', self.i18n.t('exp.sleep'), 0) if state.turn_idx == 3 else ('WAIT', self.i18n.t('exp.wait'), 0)
-        acts = [('TALK', self.i18n.t('exp.talk'), len(npcs)), ('ITEMS', self.i18n.t('exp.search'), ic), t_act]
-        if state.can_confess() and any(k in state.location for k in ('Haymarket', 'Police Station')): acts.append(('CONFESS', self.i18n.t('exp.confess'), 0))
-        self.buttons = list(); n = len(acts); bw = (W - 88 - 12 * (n - 1)) // n
-        for idx, (act, lbl, cnt) in enumerate(acts):
-            b = Button((44 + idx * (bw + 12), H - 62, bw, 46), (f'{lbl} ({cnt})' if cnt > 0 else lbl), self.res.f_ui, fg=C_SUSP if act == 'CONFESS' else (C_TEXT if act != 'TALK' or cnt else C_MUTED), align='center')
-            b.draw(surf, mpos); self.buttons.append((act, b))
+        self.buttons = action_bar.draw(surf, self.res, self.i18n, state, mpos); action_bar.objective(surf, self.res, state)

@@ -25,7 +25,7 @@ def item_label(k, pt):
 class InventoryView:
     def __init__(self, res, i18n):
         self.res, self.i18n, self.selected, self.npc_mode, self.slots = res, i18n, None, False, []; self.zoom = None
-        self.btn_close = self.btn_use = self.btn_show = self.btn_alms = self.btn_tea = None
+        self.btn_close = self.btn_use = self.btn_show = None
     def open(self, inv, npc_mode=False):
         self.npc_mode = npc_mode; self.zoom = None; self.selected = inv[0] if inv else None
     def draw(self, surf, state, npc_name, mpos):
@@ -59,9 +59,6 @@ class InventoryView:
                 self.slots.append((k, r))
             else:
                 draw_panel(surf, r, (14,12,10,145)); pygame.draw.rect(surf, (62,50,38), r, 1, border_radius=6)
-        self.btn_alms = Button((mx + 22, my + mh - 104, 255, 38), 'Dar Esmola (-5 Rublos)' if pt else 'Give Alms (-5 Rubles)', self.res.f_ui_sm, fg=C_GOLD if rub >= 5 else C_SUSP, align='center')
-        self.btn_tea = Button((mx + 22, my + mh - 58, 255, 38), 'Chá & Remédio (-2 Rublos)' if pt else 'Tea & Medicine (-2 Rubles)', self.res.f_ui_sm, fg=C_GOLD if rub >= 2 else C_SUSP, align='center')
-        self.btn_alms.draw(surf, mpos); self.btn_tea.draw(surf, mpos)
         dx, dy, dw, dh = (mx + 635, my + 84, 380, 488) if bg else (mx + 440, my + 80, 570, 490)
         draw_panel(surf, (dx, dy, dw, dh), (18, 15, 13, 232)); pygame.draw.rect(surf, (105, 86, 48), (dx, dy, dw, dh), 1, border_radius=8)
         self.btn_use = self.btn_show = None

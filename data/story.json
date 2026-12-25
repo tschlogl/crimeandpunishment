@@ -1,0 +1,41 @@
+{
+ "start": ["Garret", "Stairwell", "Courtyard"],
+ "days": {
+  "1": [
+   {"id": "d1_raz", "kind": "talk", "who": ["Razumikhin"], "until": 0, "opens": ["Haymarket"], "pt": ["Falar com Razumíkhin", "Ele está no seu quarto e só vai embora à tarde."], "en": ["Talk to Razumikhin", "He is in your room and leaves by afternoon."]},
+   {"id": "d1_square", "kind": "visit", "loc": "Haymarket", "opens": ["Tavern", "Bridge"], "pt": ["Descer até a Praça Sennáia", "Você precisa saber o que a cidade anda dizendo."], "en": ["Go down to Haymarket Square", "You need to know what the city is saying."], "log": ["Na praça só se fala da velha usurária. Alguém jura que os pintores do prédio foram presos.", "The square talks of nothing but the old pawnbroker. Someone swears the painters were arrested."]},
+   {"id": "d1_tavern", "kind": "visit", "loc": "Tavern", "opens": ["Katerina"], "pt": ["Ouvir as conversas da taberna", "Os jornais e os bêbados sabem mais do que a polícia."], "en": ["Listen to the tavern talk", "Newspapers and drunkards know more than the police."], "log": ["Na taberna contam que Marmeládov caiu sob uma carruagem. Deixou viúva e três crianças sem um copeque.", "In the tavern they say Marmeladov fell beneath a carriage. He left a widow and three children without a kopek."]},
+   {"id": "d1_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Chega por hoje. Espere a noite no seu quarto."], "en": ["Go back to your room and sleep", "Enough for today. Wait for night in your room."]}
+  ],
+  "2": [
+   {"id": "d2_family", "kind": "talk", "who": ["Pulcheria", "Dunya"], "opens": ["Pulcheria"], "pt": ["Receber sua mãe e Dúnia", "Elas acabam de chegar à cidade."], "en": ["Meet your mother and Dunya", "They have just arrived in the city."]},
+   {"id": "d2_katerina", "kind": "talk", "who": ["Katerina"], "opens": ["Apartment Building"], "pt": ["Visitar a viúva de Marmeládov", "Katerina Ivánovna está sozinha com as crianças."], "en": ["Visit Marmeladov's widow", "Katerina Ivanovna is alone with the children."]},
+   {"id": "d2_scene", "kind": "visit", "loc": "Apartment Building", "opens": [], "pt": ["Voltar ao prédio da usurária", "Suas pernas o levam até lá. Você não sabe por quê."], "en": ["Return to the pawnbroker's building", "Your legs carry you there. You do not know why."], "log": ["Você puxou a sineta. O mesmo som de lata. Um porteiro perguntou seu nome, e você o disse.", "You pulled the bell. The same tinny sound. A porter asked your name, and you gave it."]},
+   {"id": "d2_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "A noite espera."], "en": ["Go back to your room and sleep", "Night is waiting."]}
+  ],
+  "3": [
+   {"id": "d3_police", "kind": "talk", "who": ["Ilya", "Volkov"], "opens": ["Porfiry"], "pt": ["Atender à intimação da delegacia", "Procure o escrivão Iliá ou o oficial Volkov."], "en": ["Answer the police summons", "Find the clerk Ilya or Officer Volkov."]},
+   {"id": "d3_porfiry", "kind": "talk", "who": ["Porfiry"], "opens": [], "pt": ["Conhecer Porfíri Petróvitch", "O juiz de instrução leu o seu artigo e quer conversar."], "en": ["Meet Porfiry Petrovich", "The magistrate has read your article and wants to talk."]},
+   {"id": "d3_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "O riso dele ainda está nos seus ouvidos."], "en": ["Go back to your room and sleep", "His laugh is still in your ears."]}
+  ],
+  "4": [
+   {"id": "d4_sonya", "kind": "talk", "who": ["Sonya"], "opens": ["Sonya"], "pt": ["Atender ao chamado de Sônia", "Ela quer agradecer pelo que você fez à família."], "en": ["Answer Sonya's call", "She wants to thank you for what you did for her family."]},
+   {"id": "d4_raz", "kind": "talk", "who": ["Razumikhin"], "opens": [], "pt": ["Confiar a família a Razumíkhin", "Alguém precisa cuidar delas quando você não puder."], "en": ["Entrust your family to Razumikhin", "Someone must look after them when you cannot."]},
+   {"id": "d4_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Uma vela, um livro, uma pergunta sem resposta."], "en": ["Go back to your room and sleep", "A candle, a book, an unanswered question."]}
+  ],
+  "5": [
+   {"id": "d5_svid", "kind": "talk", "who": ["Svidrigailov"], "opens": ["Lodging"], "pt": ["Encarar Svidrigáilov", "Ele ouviu alguma coisa através da parede."], "en": ["Face Svidrigailov", "He heard something through the wall."]},
+   {"id": "d5_flat", "kind": "visit", "loc": "Pawnbroker's Apartment", "opens": ["Pawnbroker"], "pt": ["Entrar no apartamento da usurária", "Falta olhar uma última vez para aquele quarto."], "en": ["Enter the pawnbroker's apartment", "You must look at that room one last time."], "log": ["O papel de parede é novo. Lavaram o chão. Você ainda sabe onde pisar.", "The wallpaper is new. They washed the floor. You still know where to step."]},
+   {"id": "d5_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Tranque a porta."], "en": ["Go back to your room and sleep", "Lock the door."]}
+  ],
+  "6": [
+   {"id": "d6_porfiry", "kind": "talk", "who": ["Porfiry"], "opens": [], "pt": ["Responder ao ultimato de Porfíri", "Ele já sabe. Falta saber o que ele quer."], "en": ["Answer Porfiry's ultimatum", "He already knows. What remains is what he wants."]},
+   {"id": "d6_family", "kind": "talk", "who": ["Dunya", "Pulcheria"], "opens": [], "pt": ["Despedir-se da família", "Fale com Dúnia ou com sua mãe antes que seja tarde."], "en": ["Say goodbye to your family", "Speak to Dunya or your mother before it is too late."]},
+   {"id": "d6_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Resta um dia."], "en": ["Go back to your room and sleep", "One day remains."]}
+  ],
+  "7": [
+   {"id": "d7_sonya", "kind": "talk", "who": ["Sonya"], "opens": [], "pt": ["Ver Sônia mais uma vez", "Ela é a única que não perguntou nada."], "en": ["See Sonya once more", "She is the only one who never asked."]},
+   {"id": "d7_choice", "kind": "visit", "loc": "Haymarket", "opens": [], "pt": ["Ir até a encruzilhada", "Confesse, feche um pacto ou espere que venham buscá-lo. Hoje acaba."], "en": ["Go to the crossroads", "Confess, strike a pact, or wait until they come for you. It ends today."]}
+  ]
+ }
+}

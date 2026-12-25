@@ -1,25 +1,8 @@
 import math, random, pygame
 from ui_widgets import C_BG, C_GOLD, C_TEXT, C_MUTED, C_SUSP
 from water_fx import CanalWaterFX
-from save_system import SAVE_PATH, read_save
-from game_state import loc_label
 from achievements import CATALOG, load_unlocked
 
-
-_sum = (None, '')
-
-def save_summary(pt):
-    global _sum
-    try: mt = SAVE_PATH.stat().st_mtime
-    except OSError: return ''
-    if _sum[0] != (mt, pt): _sum = ((mt, pt), _summary(pt))
-    return _sum[1]
-
-def _summary(pt):
-    try:
-        d = read_save(); loc = loc_label(d.get('location', ''), pt)
-        return f" (Dia {d.get('day', 1)} - {loc})" if pt else f" (Day {d.get('day', 1)} - {loc})"
-    except Exception: return ''
 
 class MenuItem:
     def __init__(self, rect, text, font, fg):
@@ -64,10 +47,10 @@ class MenuView:
         surf.blit(self.res.f_title.render(self.i18n.t('menu.title'), True, col_t), (bx, top))
         pygame.draw.line(surf, (150, 122, 54), (bx, top + 46), (bx + 320, top + 46), 1)
         pt = (self.i18n.lang == 'pt'); yb = top + 74; lb = 'CARREGAR JOGO' if pt else 'LOAD GAME'
-        ll = (lb + save_summary(pt)) if can_continue else (f'{lb} (Vazio)' if pt else f'{lb} (Empty)')
+        ll = lb if can_continue else (f'{lb} (Vazio)' if pt else f'{lb} (Empty)')
         un_c = len(self.unlocked()); ach_lbl = f"{'CONQUISTAS' if pt else 'ACHIEVEMENTS'} ({un_c}/{len(CATALOG)})"
         self.btn_start = MenuItem((bx, yb, bw, bh), self.i18n.t('menu.start'), self.res.f_ui, C_GOLD)
-        self.btn_cont = MenuItem((bx, yb + 48, bw, bh), ll, self.res.f_ui_sm if can_continue else self.res.f_ui, C_TEXT if can_continue else C_MUTED)
+        self.btn_cont = MenuItem((bx, yb + 48, bw, bh), ll, self.res.f_ui, C_TEXT if can_continue else C_MUTED)
         self.btn_books = MenuItem((bx, yb + 96, bw, bh), self.i18n.t('menu.books'), self.res.f_ui, C_GOLD)
         self.btn_ach = MenuItem((bx, yb + 144, bw, bh), ach_lbl, self.res.f_ui, C_GOLD)
         self.btn_opt = MenuItem((bx, yb + 192, bw, bh), self.i18n.t('menu.options'), self.res.f_ui, C_TEXT)

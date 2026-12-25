@@ -2,6 +2,7 @@ import json, sys
 from item_effects import apply_item
 from pathlib import Path
 from telemetry import log_event
+from skills import START as SKILL_START
 BASE = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
 DATA = BASE / 'data'
 SCENES = {'Stairwell':'bg_stairwell.png','Garret':'bg_garret.png','Haymarket':'bg_haymarket.png','Tavern':'bg_tavern.png','Sonya':'bg_sonya_room.png','Porfiry':'bg_porfiry_office.png','Police Station':'bg_police_station.png','Apartment Building':'bg_pawnbroker_building.png','Pawnbroker':'bg_pawnbroker_apt.png','Bridge':'bg_bridge.png','Pulcheria':'bg_pulcheria.png','Katerina':'bg_katerina.png','Courtyard':'bg_courtyard.png','Lodging':'bg_svidrigailov.png'}
@@ -24,6 +25,7 @@ class GameState:
     def __init__(self, lang='en'):
         self.lang, self.turns, self.turn_idx, self.day = lang, ['Morning','Afternoon','Evening','Night'], 0, 1
         self.dread, self.panic_day, self.search_lock, self.cleared_scenes, self.nights_done = 20, 0, [], [], []
+        self.skills, self.points, self.insight, self.acts_used, self.beats_done, self.opened = dict(SKILL_START), 0, 0, [], [], ['Garret', 'Stairwell', 'Courtyard']
         self.suspicion, self.redemption, self.stage, self.razumikhin_visited, self.rubles, self.tea_bonus = 15, 10, 'initial_turmoil', False, 15, False
         self.traits = {'pride': 40, 'rationalism': 50, 'empathy': 20, 'guilt': 30, 'paranoia': 35}
         self.met_npcs = ['Dmitri Razumikhin', 'Pulcheria Alexandrovna Raskolnikova', 'Dunya Raskolnikova']
@@ -84,7 +86,7 @@ class GameState:
         log_event('TURN_NEXT', day=self.day, turn=self.turns[self.turn_idx])
     def sleep_next_day(self):
         self.day += 1; self.turn_idx = 0; self.departed_npcs.clear(); self.talk_used.clear()
-        self.suspicion = min(100, self.suspicion + 8)
+        self.suspicion = min(100, self.suspicion + 8 - self.skills.get('Streetwise', 0))
         if self.day > 7 and self.stage != 'public_confession': self.suspicion = 100
         log_event('SLEEP_DAY', day=self.day, suspicion=self.suspicion)
     def advance(self, periods):
@@ -102,5 +104,5 @@ class GameState:
         m = {'HOSTILE':('pride',10),'DEFIANT':('pride',10),'PARANOID':('paranoia',12),'ANXIOUS':('paranoia',10),'GUILTY':('guilt',12),'PLEADING':('guilt',9),'EMPATHIC':('empathy',12),'CONCERNED':('empathy',8),'RATIONAL':('rationalism',8),'PHILOSOPHICAL':('rationalism',8),'ACCUSATORY':('pride',6),'DIRECT':('pride',4),'EVASIVE':('paranoia',6),'CAUTIOUS':('paranoia',3),'DELIRIOUS':('paranoia',8),'PROTECTIVE':('empathy',8),'SAD':('guilt',6),'DESPERATE':('guilt',8),'FATALISTIC':('guilt',5),'POLITE':('empathy',3)}
         return m.get(tone, ('rationalism', 4))
     def record_tone(self, tone, mult=1.0):
-        k, v = GameState.tone_info(None, tone); v = max(1, int(round(v * mult * (1.0 if self.traits[k] < 50 else 0.5 if self.traits[k] < 75 else 0.25)))); self.traits[k] = min(100, self.traits[k] + v)
+        k, v = GameState.tone_info(None, tone); v = max(1, int(round(v * mult * (1.0 if self.traits[k] < 50 else 0.5 if self.traits[k] < 75 else 0.25)))); __import__('psyche').shift(self, k, v)
     def use_item(self, name): return apply_item(self, name)

@@ -6,6 +6,7 @@ from inventory_view import item_label
 from search_rules import SearchRun, OVER, apply_fx, fx_text, slot, lock, locked
 from search_card import FindCard, item_find, clue_find, GOOD, BAD
 from search_clues import get_scene_clues
+from skills import gain
 
 STAT = {'susp': 'suspicion', 'rubles': 'rubles'}
 CONFIRM_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_ESCAPE)
@@ -53,7 +54,7 @@ def collect(g):
         if key not in s.inventory: s.inventory.append(key)
         s.collected_items.add(key.lower()); s.add_log('Found the hidden axe under the sofa.' if kind == 'AXE_HIDE' else f'Picked up {key}.')
     elif kind == 'ghost': v.run.ghost = False; s.add_log(extra[0])
-    else: s.searched_clues.append(key); s.add_log(extra[0])
+    else: s.searched_clues.append(key); s.add_log(extra[0]); gain(g, 'clue')
     apply_fx(s, fx); apply_fx(s, bonus); left = [c for c in get_scene_clues(s.location) if c['id'] not in s.searched_clues]
     if kind != 'ghost' and not left and not s.available_items() and s.location not in s.cleared_scenes:
         s.cleared_scenes.append(s.location); clr = v.run.p['clear']

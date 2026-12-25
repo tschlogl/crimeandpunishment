@@ -17,7 +17,7 @@ def tone_label(tone, pt): return TONE_PT.get(tone, tone) if pt else tone
 
 def check_chance(state, npc, tone):
     tr_k, sk_k = TONE_MAP.get(tone, ('rationalism', 'Academia'))
-    sk_v = state.chars.get('Rodion Raskolnikov', {}).get('skills', {}).get(sk_k, 1) * 8
+    sk_v = state.skills.get(sk_k, 0) * 8
     diff = 60 if any(k in (npc or '') for k in ('Porfiry', 'Svidrigailov')) else (50 if any(k in (npc or '') for k in ('Ilya', 'Katerina', 'Volkov')) else 40)
     bond = (state.relations.get(npc, {}).get('fam', 15) - 30) // 5
     return max(15, min(95, 50 + (state.traits.get(tr_k, 40) - diff) + sk_v + bond))

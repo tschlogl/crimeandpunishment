@@ -6,6 +6,9 @@ from lm_studio import query_npc_async
 from rpg_checks import roll_check
 from save_system import save_game
 from achievements import check_achievements
+from truth import tell_truth
+from skills import gain, level
+import story
 
 BEATS = json.loads((BASE / 'data' / 'dialogue_beats.json').read_text(encoding='utf-8'))
 
@@ -18,7 +21,8 @@ def start_talk(g, npc):
     s = g.state; b = beats_for(npc); n = s.talk_count.get(npc, 0); used = s.talk_used.get(npc, 0)
     pool = b['greet_' + s.lang] if b else [s.chars[npc]['greeting']]
     gr = pool[0] if n == 0 else pool[1 + (n - 1) % (len(pool) - 1)]
-    s.talk_count[npc] = n + 1; g.v_dia.start(npc, gr, used); g.dia_token += 1
+    if n == 0: gain(g, 'met')
+    s.talk_count[npc] = n + 1; g.v_dia.start(npc, gr, used, n, level(s, 'Academia') >= 3); g.dia_token += 1
     s.add_log(f'Spoke with {npc}.'); s.add_story(npc, gr); g.mode = 'DIA'
 
 
@@ -26,7 +30,9 @@ def leave_talk(g):
     npc = g.v_dia.npc; g.dia_token += 1; g.v_dia.waiting = False
     if g.v_dia.turns_used: g.state.talk_used[npc] = g.v_dia.turns_used
     if g.v_dia.ended or g.v_dia.turns_used >= g.v_dia.max_turns: g.state.departed_npcs.add(npc)
-    save_game(g.state); g.mode = 'EXP'
+    g.mode = 'EXP'
+    if g.v_dia.turns_used: story.on_talk(g, npc)
+    save_game(g.state)
 
 
 def special_opts(state, npc):
@@ -50,22 +56,6 @@ def do_special(g, act):
     else: g.ask_end('porfiry_pact' if act == 'PACT' else 'public_confession')
 
 
-def tell_truth(g, npc):
-    s = g.state; s.truth_told.append(npc); s.traits['guilt'] = min(100, s.traits['guilt'] + 12)
-    if 'Sonya' in npc:
-        s.stage = 'confessed_to_sonya'; s.redemption = min(100, s.redemption + 18); s.traits['pride'] = max(0, s.traits['pride'] - 15); s.update_relation(npc, 12, 0, 'triste')
-        cross = next(k for k in s.items if 'Cross' in k)
-        if cross not in s.inventory: s.inventory.append(cross); s.collected_items.add(cross.lower())
-        s.add_log("Confessed to Sonya and received her cypress cross."); g.res.play_sfx('sfx_sino')
-        g.notify('Sônia lhe deu a cruz de cipreste.' if s.lang == 'pt' else 'Sonya gave you her cypress cross.')
-        return 'He has JUST confessed to you that he murdered the pawnbroker Alyona and her sister Lizaveta (who was your friend). You are horrified and full of pity; you do not abandon him, you urge him to confess and give him your cypress cross.'
-    if any(k in npc for k in LAW):
-        s.suspicion = min(99, s.suspicion + 20)
-        return 'He has JUST said to your face that he is the murderer. Stay controlled; ask whether he will repeat it formally.'
-    s.redemption = min(100, s.redemption + 5); s.suspicion = min(99, s.suspicion + (0 if any(k in npc for k in ('Dunya', 'Pulcheria', 'Razumikhin', 'Svidrigailov')) else 8))
-    return 'He has JUST confessed to you that he murdered the old pawnbroker and her sister. React with the full shock or irony your character would show. You will not go to the police today.'
-
-
 def send_ai(g, txt, typed=False, tone=None, llm=None):
     d, s = g.v_dia, g.state
     if d.waiting or d.ended or not txt.strip(): return False
@@ -79,6 +69,7 @@ def send_ai(g, txt, typed=False, tone=None, llm=None):
     if npc_truth := (is_confession(txt) and d.npc not in s.truth_told): note = tell_truth(g, d.npc)
     if tone and not typed and not npc_truth and not llm:
         check, pct = roll_check(s, d.npc, tone); d.show_check(check, pct)
+        if check: gain(g, 'check')
         note += ' His words land convincingly on you.' if check else ' His words sound false or clumsy to you.'
     if typed: g.res.play_sfx('sfx_pena')
     final = d.turns_used >= d.max_turns

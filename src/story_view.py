@@ -3,6 +3,8 @@ import json, pygame
 from game_state import BASE, SCENES, match_asset, loc_label
 from manuscript import epilogue_prose
 from canon_tracker import canon_report
+from psyche import shift
+from story import unlock
 from ornament import frame
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text, draw_panel
 
@@ -16,8 +18,8 @@ def apply_day(state):
     """Aplica o evento do novo dia uma unica vez. Retorna o evento ou None."""
     ev = EVENTS.get(str(state.day))
     if not ev: return None
-    k, v = ev['trait']; state.traits[k] = min(100, state.traits[k] + v); state.suspicion = min(100, state.suspicion + ev['susp'])
-    state.known_locs.add(ev['loc']); state.add_log(ev[state.lang][1]); return ev
+    k, v = ev['trait']; shift(state, k, v); state.suspicion = min(100, state.suspicion + ev['susp'])
+    unlock(state, [ev['loc']]); state.add_log(ev[state.lang][1]); return ev
 
 
 class StoryView:

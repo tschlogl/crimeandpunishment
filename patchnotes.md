@@ -1,3 +1,13 @@
+## Patch 035 (2026-12-25) - Roteiro dos Sete Dias, Mente em Disputa, Pericias & Jornadas Salvas
+* **Roteiro (story.py, data/story.json):** cada dia tem passos a cumprir, mostrados numa faixa no alto da cena. Eles abrem lugares e pessoas aos poucos; entre um passo e outro a exploracao e livre. Passo perdido nao prende o jogo: o caminho abre no dia seguinte.
+* **Mente (psyche.py, data/voice_lines.json):** os cinco tracos disputam espaco. Subir um derruba os opostos e a soma tem teto, entao nao da mais para encher todos. O traco dominante ocupa de uma a tres das quatro falas disponiveis.
+* **Pericias (skills.py):** Academia, Persuasao, Observacao e Ruas sobem com pontos ganhos em passos do dia, noites, pistas e falas convincentes. Cada uma muda testes e uma regra do jogo.
+* **Dossie (dossier_psy.py):** abas Psique, Pericias e Destino. Destino explica confissao, pacto, captura e canone, item por item.
+* **Acoes (action_bar.py, local_acts.py):** entra "Mover-se". Cha, esmola e ajuda a Katerina sairam da mochila e ficam nos lugares certos. Esperar um periodo so sob um teto. A noite, "Voltar ao quarto e dormir" funciona de qualquer lugar.
+* **Mapa (map_view.py, travel.py):** pinos de lacre, destino do dia pulsando, rota tracejada percorrida por uma carruagem, periodo de chegada informado antes de partir.
+* **Jornadas salvas (slots_view.py):** seis lugares para salvar a mao, mais automatico, inicio do dia e jornada anterior. Carregar tambem pela pausa.
+* **Textos:** conquistas sem simbolos de codigo e com os nomes na mesma grafia.
+
 ## Patch 034 (2026-12-25) - Som no Mudo do Windows, Pausa, Mapa sem Esticar & Tela Inicial Viva
 * **Som (win_sound.py):** o jogo percebe quando o Mixer de Volume do Windows o deixou no mudo, avisa na tela e oferece o botao REATIVAR SOM.
 * **Pausa (modal_view.py):** janela estreita, com titulo e botoes centralizados.

@@ -21,7 +21,7 @@ TXT = {
 
 
 def _add(s, k, v):
-    if k in s.traits: s.traits[k] = max(0, min(100, s.traits[k] + v))
+    if k in s.traits: __import__('psyche').shift(s, k, v)
     else: setattr(s, k, max(0, min(100, getattr(s, k) + v)))
 
 

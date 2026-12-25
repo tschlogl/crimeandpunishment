@@ -1,6 +1,8 @@
 import sys, pygame
 from game_state import GameState
-from save_system import has_save, save_game, load_game, backup_save
+from psyche import shift
+import slots_view, story
+from save_system import has_save, save_game, backup_save, SLOTS
 from dialogue_flow import start_talk
 from telemetry import log_event
 from manuscript import export_book
@@ -30,15 +32,16 @@ def handle_intro_choice(g, res_ch):
     refresh_env(g, True)
     raz = [k for k in g.state.chars if 'Razumikhin' in k][0]
     if res_ch == 'OPEN':
-        g.state.razumikhin_visited = True; g.state.traits['empathy'] = min(100, g.state.traits['empathy'] + 10)
+        g.state.razumikhin_visited = True; shift(g.state, 'empathy', 10)
         g.state.add_log(f'Opened the door to {raz}.'); start_talk(g, raz)
     else:
-        g.state.departed_npcs.add(raz); g.state.traits['paranoia'] = min(100, g.state.traits['paranoia'] + 12); g.state.traits['pride'] = min(100, g.state.traits['pride'] + 10)
+        g.state.departed_npcs.add(raz); shift(g.state, 'paranoia', 12); shift(g.state, 'pride', 10); story.finish(g, story.current(g.state), True)
         g.state.add_log('Kept the garret door locked in silence until Razumikhin left.')
         g.notify('Você manteve a porta trancada (+12% Paranoia, +10% Orgulho).' if g.state.lang == 'pt' else 'You kept the door locked (+12% Paranoia, +10% Pride).')
         save_game(g.state); g.mode = 'EXP'
 
 def handle_menu_group(g, ev):
+    if g.mode == 'SLOTS': slots_view.handle(g, ev); return True
     if g.mode == 'OPT': handle_opt(g, ev); return True
     if g.mode == 'ACH':
         if g.v_ach.btn_close and g.v_ach.btn_close.clicked(ev): g.mode = 'MENU'
@@ -59,14 +62,11 @@ def handle_menu_group(g, ev):
         return True
     if g.mode == 'MENU':
         if g.v_menu.btn_cont and g.v_menu.btn_cont.clicked(ev):
-            if has_save():
-                st = GameState(g.i18n.lang)
-                if load_game(st): g.state = st; st.load_lang(g.i18n.lang); g.mode = 'EXP'; refresh_env(g, True)
-                else: g.notify('O arquivo salvo está danificado.' if g.i18n.lang == 'pt' else 'The save file is damaged.')
+            if has_save(): g.v_slots.open('load', 'MENU'); g.mode = 'SLOTS'
             else: g.notify('Nenhum jogo salvo encontrado.' if g.i18n.lang == 'pt' else 'No saved game found.')
         elif g.v_menu.btn_start and g.v_menu.btn_start.clicked(ev):
             pt = g.i18n.lang == 'pt'
-            if has_save(): g.ask('Começar de novo?' if pt else 'Start over?', 'A jornada salva será substituída. Uma cópia fica guardada na pasta saves.' if pt else 'The saved journey will be replaced. A copy is kept in the saves folder.', 'NOVO JOGO' if pt else 'NEW GAME', lambda: new_game(g))
+            if SLOTS['auto'].exists(): g.ask('Começar de novo?' if pt else 'Start over?', 'O salvamento automático será substituído. A jornada atual fica guardada em "Jornada anterior".' if pt else 'The autosave will be replaced. Your current journey is kept under "Previous journey".', 'NOVO JOGO' if pt else 'NEW GAME', lambda: new_game(g))
             else: new_game(g)
         elif g.v_menu.btn_books and g.v_menu.btn_books.clicked(ev): g.res.play_sfx('sfx_pena'); g.books_return = 'MENU'; g.v_books.open(); g.mode = 'BOOKS'
         elif g.v_menu.btn_ach and g.v_menu.btn_ach.clicked(ev): g.res.play_sfx('sfx_pena'); g.mode = 'ACH'

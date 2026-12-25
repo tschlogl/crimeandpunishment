@@ -2,6 +2,8 @@
 import json
 from game_state import BASE
 from search_clues import scene_key
+from psyche import shift
+from skills import level
 
 PROFILES = json.loads((BASE / 'data' / 'search_profiles.json').read_text(encoding='utf-8'))
 DEFAULT = {'rule': 'calm', 'secs': 15, 'hold': 700, 'reward': {'rubles': 1}, 'clear': {}, 'pt': '', 'en': ''}
@@ -14,7 +16,7 @@ def apply_fx(state, fx):
     """Soma um dicionario de efeitos no estado, sempre entre 0 e 100."""
     for k, v in fx.items():
         if k == 'rubles': state.rubles = max(0, state.rubles + v)
-        elif k in state.traits: state.traits[k] = max(0, min(100, state.traits[k] + v))
+        elif k in state.traits: shift(state, k, v)
         else: setattr(state, k, max(0, min(100, getattr(state, k) + v)))
 
 
@@ -28,7 +30,8 @@ def slot(state): return f'{state.location}|{state.day}|{state.turn_idx}'
 class SearchRun:
     """Estado de uma busca: relogio que so anda quando nada esta na tela, tentativas, fosforos e atencao."""
     def __init__(self, state):
-        self.key, self.p = slot(state), PROFILES.get(scene_key(state.location), DEFAULT); self.rule = self.p['rule']
+        self.key, self.p = slot(state), PROFILES.get(scene_key(state.location), DEFAULT); self.rule = self.p['rule']; ob = level(state, 'Observation')
+        self.p = dict(self.p, hold=int(self.p.get('hold', 700) * (1 - 0.07 * ob)), **({'secs': self.p['secs'] + 1.5 * ob} if self.p.get('secs') else {}))   # Observacao: mao mais rapida e mais tempo
         self.t, self.tries, self.matches, self.attention, self.over = 0.0, self.p.get('tries', 0), self.p.get('matches', 0), 0.0, None
 
     def secs_left(self): return max(0.0, self.p.get('secs', 0) - self.t / 1000.0)

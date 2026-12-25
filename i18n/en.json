@@ -137,5 +137,14 @@
     "exp.confess": "Confess the crime",
     "modal.nobody": "There is no one here at this moment.",
     "snd.muted": "Windows has this game muted.",
-    "snd.unmute": "TURN SOUND ON"
+    "snd.unmute": "TURN SOUND ON",
+    "exp.move": "Move",
+    "exp.home": "Go home and sleep",
+    "prof.tab_skill": "SKILLS",
+    "prof.tab_fate": "FATE",
+    "map.closed": "You have no reason to go there yet.",
+    "map.goal": "The day calls you here.",
+    "map.same": "You arrive within this period.",
+    "map.unknown": "Unknown place",
+    "pause.load": "LOAD GAME"
 }

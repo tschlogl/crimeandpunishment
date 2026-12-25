@@ -22,6 +22,7 @@ def draw_mode(g, sc, mode, mpos):
         g.v_menu.calm = g.cfg.soft_fx; g.v_menu.draw(sc, mpos, has_save())
         if mode == 'BOOKS': g.v_books.draw(sc, mpos)
         elif mode == 'ACH': g.v_ach.draw(sc, mpos)
+        elif mode == 'SLOTS': g.v_slots.draw(sc, mpos)
         elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
         return
     if mode == 'INTRO': g.v_intro.draw(sc, mpos)
@@ -34,12 +35,15 @@ def draw_mode(g, sc, mode, mpos):
         draw_scene(g, sc, mode, mpos)
         if mode == 'EXP': g.state.char_delay = g.cfg.char_delay(); g.v_exp.draw_panel(sc, g.state, mpos)
         elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
+        elif mode == 'SLOTS': g.v_slots.draw(sc, mpos)
         elif mode == 'PROF': g.v_prof.draw(sc, g.state, mpos)
         elif mode == 'JRN': g.v_jrn.draw(sc, g.state, mpos)
-        elif mode == 'MOVE': g.v_map.draw(sc, g.state, mpos)
+        elif mode == 'MOVE':
+            g.v_map.draw(sc, g.state, mpos)
+            if g.v_map.arrived(): g.travel(g.v_map.sel_loc, g.v_map.sel_cost)
         elif mode == 'ITEMS': draw_search(g, sc, mpos)
         elif mode == 'PAUSE':
-            opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
+            opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('LOAD',g.i18n.t('pause.load'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
             g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False, width=370)
         elif mode == 'DIA':
             g.v_dia.show_hints, g.v_dia.show_tags, g.v_dia.delay = g.cfg.show_hints, g.cfg.show_tags, g.cfg.char_delay()
@@ -57,13 +61,13 @@ def draw_toast(g, sc):
     tw = 610; ln = wrap_text(msg, g.res.f_sub, tw - 32); nh = 20 + len(ln) * 22; k = min(1.0, (g.toast_until - now) / 260.0)
     box = pygame.Surface((tw, nh), pygame.SRCALPHA); draw_panel(box, (0, 0, tw, nh), (20, 18, 16, 245)); pygame.draw.rect(box, C_GOLD, (0, 0, tw, nh), 1, border_radius=6)
     for i, l in enumerate(ln): box.blit(g.res.f_sub.render(l, True, C_GOLD), (16, 9 + i * 22))
-    box.set_alpha(int(255 * k)); y = 176 if g.mode == 'DIA' else 72; x = 60 if g.mode == 'DIA' else (W - tw) // 2; sc.blit(box, (x, y + (34 if g.mode == 'DIA' else 0)))
+    box.set_alpha(int(255 * k)); y = {'DIA': 176, 'EXP': 138, 'SLOTS': 34}.get(g.mode, 72); x = 60 if g.mode == 'DIA' else (W - tw) // 2; sc.blit(box, (x, y + (34 if g.mode == 'DIA' else 0)))
 
 def draw_mute(g, sc, mpos):
     """Aviso com botao quando o proprio Windows esta com o som do jogo no mudo."""
     g.btn_mute = None
     if not win_sound.muted() or g.mode not in ('MENU', 'EXP', 'PAUSE', 'OPT'): return
-    r = pygame.Rect(16, 70 if g.state else 14, 470, 46); draw_panel(sc, r, (24, 19, 16, 246)); pygame.draw.rect(sc, C_GOLD, r, 1, border_radius=6)
+    r = pygame.Rect(W - 486 if g.state else 16, 70 if g.state else 14, 470, 46); draw_panel(sc, r, (24, 19, 16, 246)); pygame.draw.rect(sc, C_GOLD, r, 1, border_radius=6)
     sc.blit(g.res.f_ui_sm.render(g.i18n.t('snd.muted'), True, C_TEXT), (r.x + 14, r.y + 13)); g.btn_mute = Button((r.right - 156, r.y + 7, 146, 32), g.i18n.t('snd.unmute'), g.res.f_ui_sm, fg=C_GOLD, align='center'); g.btn_mute.draw(sc, mpos)
 
 def render_frame(g, mpos):

@@ -1,0 +1,47 @@
+{
+ "pride": [
+  {"min": 0, "tone": "DEFIANT", "pt": "Não lhe devo explicação alguma.", "en": "I owe you no explanation."},
+  {"min": 0, "tone": "DIRECT", "pt": "Diga logo a que veio. Meu tempo ainda vale alguma coisa.", "en": "Say what you came for. My time is still worth something."},
+  {"min": 45, "tone": "DEFIANT", "pt": "Eu não sou como os outros. Você já devia ter notado.", "en": "I am not like the others. You should have noticed by now."},
+  {"min": 45, "tone": "ACCUSATORY", "pt": "Todos vocês baixam a cabeça. É isso que me enoja.", "en": "You all bow your heads. That is what disgusts me."},
+  {"min": 60, "tone": "DEFIANT", "pt": "Napoleão não pediria licença. Por que eu pediria?", "en": "Napoleon would not have asked leave. Why should I?"},
+  {"min": 60, "tone": "HOSTILE", "pt": "Sua piedade é um insulto. Guarde-a.", "en": "Your pity is an insult. Keep it."},
+  {"min": 78, "tone": "DEFIANT", "pt": "Eu ousei. É mais do que qualquer um de vocês fará na vida.", "en": "I dared. It is more than any of you will do in a lifetime."}
+ ],
+ "rationalism": [
+  {"min": 0, "tone": "RATIONAL", "pt": "Vamos por partes. O que se sabe de fato?", "en": "Let us take it in order. What is actually known?"},
+  {"min": 0, "tone": "FORMAL", "pt": "Prefiro que falemos com clareza e sem sentimentalismo.", "en": "I would rather we spoke plainly and without sentiment."},
+  {"min": 45, "tone": "PHILOSOPHICAL", "pt": "Tudo tem uma causa. Até a febre, até a miséria.", "en": "Everything has a cause. Even fever, even misery."},
+  {"min": 45, "tone": "RATIONAL", "pt": "Isso é um raciocínio ou apenas uma impressão sua?", "en": "Is that reasoning, or merely an impression of yours?"},
+  {"min": 60, "tone": "PHILOSOPHICAL", "pt": "Uma vida em troca de cem. É simples aritmética, dizem.", "en": "One life in exchange for a hundred. It is simple arithmetic, they say."},
+  {"min": 60, "tone": "RATIONAL", "pt": "O acaso não existe. Existe quem não calculou direito.", "en": "There is no chance. There are only those who miscalculated."},
+  {"min": 78, "tone": "PHILOSOPHICAL", "pt": "O arrependimento é um erro de cálculo que se confunde com a alma.", "en": "Remorse is an error of calculation mistaken for a soul."}
+ ],
+ "empathy": [
+  {"min": 0, "tone": "CONCERNED", "pt": "Você parece cansado. Comeu alguma coisa hoje?", "en": "You look tired. Have you eaten anything today?"},
+  {"min": 0, "tone": "POLITE", "pt": "Não quero incomodar. Só queria saber como está.", "en": "I do not wish to intrude. I only wanted to know how you are."},
+  {"min": 45, "tone": "EMPATHIC", "pt": "Ninguém deveria carregar isso sozinho.", "en": "No one should have to carry that alone."},
+  {"min": 45, "tone": "PROTECTIVE", "pt": "Se eu puder ajudar, ajudo. Não me agradeça.", "en": "If I can help, I will. Do not thank me."},
+  {"min": 60, "tone": "EMPATHIC", "pt": "Eu me curvo diante de todo o sofrimento humano.", "en": "I bow down before all human suffering."},
+  {"min": 60, "tone": "CONCERNED", "pt": "Fale o quanto precisar. Hoje eu só quero ouvir.", "en": "Speak as long as you need. Today I only want to listen."},
+  {"min": 78, "tone": "EMPATHIC", "pt": "Eu trocaria a minha paz pela sua, se ainda tivesse alguma.", "en": "I would trade my peace for yours, if I had any left."}
+ ],
+ "guilt": [
+  {"min": 0, "tone": "SAD", "pt": "Não tenho dormido. Quando durmo, é pior.", "en": "I have not been sleeping. When I sleep, it is worse."},
+  {"min": 0, "tone": "FATALISTIC", "pt": "Algumas coisas não se consertam mais.", "en": "Some things can no longer be mended."},
+  {"min": 45, "tone": "GUILTY", "pt": "Perdoe-me. Não sei bem por quê, mas perdoe-me.", "en": "Forgive me. I hardly know for what, but forgive me."},
+  {"min": 45, "tone": "SAD", "pt": "Ela tinha as mãos erguidas, como uma criança. Esqueça. Não é nada.", "en": "Her hands were raised, like a child's. Forget it. It is nothing."},
+  {"min": 60, "tone": "PLEADING", "pt": "Diga-me o que devo fazer. Eu farei.", "en": "Tell me what I must do. I will do it."},
+  {"min": 60, "tone": "GUILTY", "pt": "Foi a mim mesmo que eu matei, não a velha. É o que penso à noite.", "en": "It was myself I destroyed, not her. That is what I think at night."},
+  {"min": 78, "tone": "DESPERATE", "pt": "Não aguento mais calar. Está me sufocando.", "en": "I cannot keep silent any longer. It is choking me."}
+ ],
+ "paranoia": [
+  {"min": 0, "tone": "CAUTIOUS", "pt": "Fale mais baixo. As paredes aqui são finas.", "en": "Speak lower. The walls here are thin."},
+  {"min": 0, "tone": "EVASIVE", "pt": "Por que quer saber? Não aconteceu nada.", "en": "Why do you want to know? Nothing happened."},
+  {"min": 45, "tone": "PARANOID", "pt": "Quem estava na escada agora há pouco? Você ouviu?", "en": "Who was on the stairs just now? Did you hear?"},
+  {"min": 45, "tone": "ANXIOUS", "pt": "Está quente demais aqui. Abra a porta. Não, deixe fechada.", "en": "It is too hot in here. Open the door. No, leave it shut."},
+  {"min": 60, "tone": "PARANOID", "pt": "Você ensaiou essa pergunta. Quem a escreveu para você?", "en": "You rehearsed that question. Who wrote it for you?"},
+  {"min": 60, "tone": "DELIRIOUS", "pt": "Alguém riu. Não foi você? Alguém riu.", "en": "Someone laughed. Was it not you? Someone laughed."},
+  {"min": 78, "tone": "PARANOID", "pt": "Vocês todos já sabem. Estão só esperando que eu diga.", "en": "You all know already. You are only waiting for me to say it."}
+ ]
+}

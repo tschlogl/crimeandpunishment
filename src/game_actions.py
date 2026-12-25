@@ -1,10 +1,10 @@
 import os, pygame
 from manuscript import archive_book
 from achievements import check_achievements
-from save_system import save_game
+from save_system import save_game, SLOTS
 from game_state import SCENES
 from story_view import apply_day
-import mind
+import mind, story
 
 W, H = 1280, 720
 
@@ -42,7 +42,7 @@ def new_day(g):
     """Depois de virar o dia: evento, cartela e auto-save. O oitavo dia nunca chega."""
     ev = apply_day(g.state)
     if g.state.suspicion >= 100 or not ev: refresh_env(g, True); return
-    save_game(g.state); refresh_env(g, True); g.res.play_sfx('sfx_sino', 0.8); g.v_story.open(); g.mode = 'DAWN'
+    save_game(g.state); save_game(g.state, SLOTS['dawn']); refresh_env(g, True); g.res.play_sfx('sfx_sino', 0.8); g.v_story.open(); g.mode = 'DAWN'
 
 def panic(g):
     """Ataque de panico: no maximo um por dia, quando o pavor transborda."""
@@ -58,7 +58,8 @@ def night_then(g, day, fn):
 
 def pass_time(g, periods):
     if g.state.turn_idx == 3 and mind.night_for(g.state, g.state.day): night_then(g, g.state.day, lambda: pass_time(g, periods)); return
-    if g.state.advance(periods): new_day(g)
+    day = g.state.day; turned = g.state.advance(periods); story.on_time(g, day)
+    if turned: g.state.location = next(l for l in g.state.locs if story.is_garret(l)); new_day(g)
     else: save_game(g.state); refresh_env(g, True)
 
 def switch_lang(g, nl):

@@ -2,7 +2,8 @@ import sys, pygame
 from game_actions import apply_display, map_pos, refresh_env, pass_time, switch_lang
 from dialogue_flow import send_ai, leave_talk, do_special
 from modal_events import handle_modal_event
-import search_events, win_sound
+from save_system import save_game
+import search_events, win_sound, local_acts
 
 DEAD_KEYS = {'~', '´', '`', '^', '¨'}
 
@@ -22,7 +23,7 @@ def handle_event(g, ev, mpos):
     if ev.type == pygame.KEYDOWN and ev.key == pygame.K_F11:
         ms = ['win', 'borderless']; g.cfg.display_mode = ms[(ms.index(g.cfg.display_mode) + 1) % 2]; g.win_surf = apply_display(g.cfg); g.cfg.save()
     if getattr(g, 'btn_mute', None) and g.btn_mute.clicked(ev): win_sound.unmute(); g.res.play_sfx('sfx_sino', 0.6); return
-    if g.fade_ts: return
+    if g.fade_ts or (g.mode == 'MOVE' and g.v_map.trip): return
     if g.mode == 'CONFIRM':
         esc = ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE; act = next((k for k, b in g.v_story.btns if b.clicked(ev)), 'NO' if esc else None)
         if act: g.mode = g.confirm[3]; (g.confirm_fn() if act == 'YES' else None)
@@ -35,6 +36,7 @@ def handle_event(g, ev, mpos):
     if ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE:
         if g.mode == 'OPT': g.cfg.save(); g.mode = g.opt_return; return
         if g.mode == 'ACH': g.mode = 'MENU'; return
+        if g.mode == 'SLOTS': g.mode = g.v_slots.back; return
         if g.mode == 'DIA' and not g.v_dia.waiting: talk_pick(g, 'EXIT_CHAT', 'EXIT'); return
         if g.mode == 'BOOKS': g.mode = g.books_return
         elif g.mode in ('PROF','JRN','INV','MOVE','TALK'):
@@ -58,6 +60,9 @@ def handle_event(g, ev, mpos):
                 if act == 'WAIT':
                     g.res.play_sfx('sfx_relogio'); nxt = g.state.turns[min(3, g.state.turn_idx + 1)]; pass_time(g, 1)
                     if g.state: g.state.add_log(f'Waited until {nxt}.')
+                elif act == 'NO_WAIT': g.notify('Aqui não dá para esperar um período inteiro. Procure um teto: seu quarto, a taberna, a pensão da sua mãe.' if g.state.lang == 'pt' else 'You cannot wait here for a whole period. Find a roof: your room, the tavern, your mother\'s lodgings.')
+                elif act in local_acts.ACTS: local_acts.do(g, act); save_game(g.state)
+                elif act == 'MOVE': g.v_map.sel_loc = None; g.mode = 'MOVE'
                 elif act == 'SLEEP':
                     g.res.play_sfx('sfx_relogio'); pass_time(g, 1)
                 elif act == 'CONFESS': g.ask_end('public_confession')
