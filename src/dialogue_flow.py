@@ -38,7 +38,7 @@ def leave_talk(g):
 def special_opts(state, npc):
     if not npc or not state: return []
     pt = state.lang == 'pt'; law = any(k in npc for k in LAW); out = []
-    if 'Sonya' in npc and npc not in state.truth_told and state.day >= 3 and state.rel_stat('Sonya') >= 40:
+    if 'Sonya' in npc and npc not in state.truth_told and state.day >= 5 and state.rel_stat('Sonya') >= 40:
         out.append(('TRUTH', 'Contar a verdade a Sônia.' if pt else 'Tell Sonya the truth.'))
     if 'Sonya' in npc and npc in state.truth_told and state.can_confess():
         out.append(('SURRENDER', 'Ir com Sônia até a praça e confessar.' if pt else 'Walk with Sonya to the square and confess.'))

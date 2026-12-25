@@ -8,7 +8,7 @@ BACKUP = SAVE_PATH.with_name('slot1_anterior.json')
 # slot1.json continua sendo o salvamento automatico, para os jogos antigos seguirem valendo
 SLOTS = {'auto': SAVE_PATH, 'dawn': SAVE_PATH.with_name('inicio_do_dia.json'), 'prev': BACKUP, **{str(i): SAVE_PATH.with_name(f'jornada_{i}.json') for i in range(1, 7)}}
 def has_save(): return any(p.exists() for p in SLOTS.values())
-FIELDS = ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations','searched_clues','truth_told','talk_used','talk_count','dread','panic_day','search_lock','cleared_scenes','nights_done','skills','points','insight','acts_used','beats_done','opened')
+FIELDS = ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations','searched_clues','truth_told','talk_used','talk_count','dread','panic_day','search_lock','cleared_scenes','nights_done','skills','points','insight','acts_used','beats_done','opened','flags','papers','papers_read')
 OLD_NAMES = {'Pulcheria Raskolnikova':'Pulcheria Alexandrovna Raskolnikova','Avdotya (Dunya) Raskolnikova':'Dunya Raskolnikova'}
 def read_save(path=None):
     try: d = json.loads((path or SAVE_PATH).read_text(encoding='utf-8')); return d if isinstance(d, dict) else None

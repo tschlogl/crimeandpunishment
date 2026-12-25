@@ -5,7 +5,7 @@ from modal_events import handle_modal_event
 from save_system import save_game
 from impact import is_confession
 from game_state import npc_label
-import search_events, win_sound, local_acts
+import search_events, win_sound, local_acts, hub
 
 DEAD_KEYS = {'~', '´', '`', '^', '¨'}
 
@@ -35,6 +35,8 @@ def handle_event(g, ev, mpos):
         esc = ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE; act = next((k for k, b in g.v_story.btns if b.clicked(ev)), 'NO' if esc else None)
         if act: g.mode = g.confirm[3]; (g.confirm_fn() if act == 'YES' else None)
         return
+    if g.mode == 'SCENE': g.v_scene.handle(g, ev); return
+    if g.mode == 'READ': g.v_press.handle(g, ev); return
     if g.mode == 'NIGHT': g.v_night.handle(g, ev); return
     if g.mode == 'ITEMS': search_events.handle(g, ev); return
     if g.mode == 'DAWN':
@@ -68,6 +70,7 @@ def handle_event(g, ev, mpos):
                     g.res.play_sfx('sfx_relogio'); nxt = g.state.turns[min(3, g.state.turn_idx + 1)]; pass_time(g, 1)
                     if g.state: g.state.add_log(f'Waited until {nxt}.')
                 elif act == 'NO_WAIT': g.notify('Aqui não dá para esperar um período inteiro. Procure um teto: seu quarto, a taberna, a pensão da sua mãe.' if g.state.lang == 'pt' else 'You cannot wait here for a whole period. Find a roof: your room, the tavern, your mother\'s lodgings.')
+                elif act.split(':')[0] in hub.ACTS: hub.do(g, act)
                 elif act in local_acts.ACTS: local_acts.do(g, act); save_game(g.state)
                 elif act == 'MOVE': g.v_map.sel_loc = None; g.mode = 'MOVE'
                 elif act == 'SLEEP':

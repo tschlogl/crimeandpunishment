@@ -14,6 +14,7 @@ class ResourceManager:
         self.f_text = pygame.font.Font(str(fp), 21) if fp.exists() else pygame.font.SysFont('georgia', 20)
         self.f_sub = pygame.font.Font(str(fp), 18) if fp.exists() else pygame.font.SysFont('georgia', 17)
         self.f_italic = pygame.font.Font(str(fi), 20) if fi.exists() else pygame.font.SysFont('georgia', 19, italic=True)
+        self.f_read, self.f_read_i, self.f_press, self.f_head = [pygame.font.Font(str(f), n) if f.exists() else pygame.font.SysFont('georgia', n - 1) for f, n in ((fp, 20), (fi, 20), (fp, 16), (fp, 24))]
         self.f_ui = pygame.font.Font(str(fp), 19) if fp.exists() else pygame.font.SysFont('georgia', 16)
         self.f_ui_sm = pygame.font.Font(str(fp), 16) if fp.exists() else pygame.font.SysFont('georgia', 14)
         for p in (ASSETS / 'audio').glob('sfx_*.wav'): self.sounds[p.stem] = pygame.mixer.Sound(str(p))

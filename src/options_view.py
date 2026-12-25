@@ -16,7 +16,7 @@ class OptionsView:
         self.sliders['SFX'].val, self.sliders['SFX'].label = cfg.sfx_vol, self.i18n.t('opt.sfx', v=int(round(cfg.sfx_vol*100)))
         self.sliders['MUSIC'].draw(surf); self.sliders['SFX'].draw(surf)
         disp = self.i18n.t(f'opt.{cfg.display_mode}'); res_s = f'{cfg.res_wh[0]}x{cfg.res_wh[1]}'; spd = self.i18n.t(f'opt.spd_{cfg.text_speed}'); hnt = self.i18n.t('opt.on' if cfg.show_hints else 'opt.off'); tg = self.i18n.t('opt.on' if cfg.show_tags else 'opt.off')
-        rows = [('DISP',self.i18n.t('opt.display',m=disp)),('RES',self.i18n.t('opt.res',r=res_s)),('LANG',self.i18n.t('menu.lang')),('SPEED',self.i18n.t('opt.speed',s=spd)),('HINTS',self.i18n.t('opt.hints',v=hnt)),('TAGS',self.i18n.t('opt.tags',v=tg)),('SOFT',self.i18n.t('opt.soft',v=self.i18n.t('opt.on_f' if cfg.soft_fx else 'opt.off_f'))),('OWN',self.i18n.t('opt.own',v=self.i18n.t('opt.on_f' if cfg.own_words else 'opt.off_f'))),('RESET',self.i18n.t('opt.reset'))]
+        rows = [('DISP',self.i18n.t('opt.display',m=disp)),('RES',self.i18n.t('opt.res',r=res_s)),('LANG',self.i18n.t('menu.lang')),('SPEED',self.i18n.t('opt.speed',s=spd)),('HINTS',self.i18n.t('opt.hints',v=hnt)),('TAGS',self.i18n.t('opt.tags',v=tg)),('SOFT',self.i18n.t('opt.soft',v=self.i18n.t('opt.on_f' if cfg.soft_fx else 'opt.off_f'))),('OWN',self.i18n.t('opt.own',v=self.i18n.t('opt.on_f' if cfg.own_words else 'opt.off_f'))),('EASY',self.i18n.t('opt.easy',v=self.i18n.t('opt.on_f' if cfg.easy_games else 'opt.off_f'))),('RESET',self.i18n.t('opt.reset'))]
         self.btns = {}
         for i, (k, lbl) in enumerate(rows):
             bx = mx + 40 + (i % 2) * (cw + 16); by = my + 142 + (i // 2) * 56

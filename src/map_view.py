@@ -49,7 +49,7 @@ class MapView:
         surf.blit(self.res.f_title.render(self.i18n.t('map.title'), True, C_GOLD), (mx+32, my+20))
         self.btn_close = CloseSeal((mx+mw-58, my+18, 36, 36), self.res.f_sub, (34,26,22), (175,145,95)); self.btn_close.draw(surf, mpos)
         R = pygame.Rect(mx+32, my+76, 730, mh-108); surf.blit(self.plate(R.size), R.topleft); pygame.draw.rect(surf, (135, 110, 58), R, 2, border_radius=8)
-        beat = story.current(state); goals = [l for l, _ in story.places(state, beat)] if beat else []; exits = state.locs[state.location].get('exits', {})
+        beat = story.current(state); goals = [l for l, _ in story.places(state, beat)] if beat else []; extra = [l for l in state.locs if any(story.matches(b['loc'], l) for b in story.sides(state))]; exits = state.locs[state.location].get('exits', {})
         if self.sel_loc not in state.locs: self.sel_loc = next((l for l in goals if l != state.location), state.location)
         at = lambda l: (R.x + loc_xy(l)[0], R.y + loc_xy(l)[1]); can = story.reachable(state, self.sel_loc); go = self.sel_loc != state.location and can
         if go:
@@ -57,7 +57,9 @@ class MapView:
         self.pins = []; labels = []; blocked = [pygame.Rect(R.right - 132, R.bottom - 132, 132, 132)]
         for l in state.locs:
             p = at(l); r = pygame.Rect(p[0] - 11, p[1] - 11, 22, 22); hov = r.collidepoint(mpos); cur, ok, sel = l == state.location, story.reachable(state, l), l == self.sel_loc
-            seen = ok or l in state.known_locs; self._pin(surf, p, CUR if cur else OPEN if ok else SHUT, 11 if hov or sel else 9, ok, l in goals and not cur, now); blocked.append(r.inflate(2, 2))
+            seen = ok or l in state.known_locs
+            if l in extra: pygame.draw.circle(surf, (206, 190, 156), p, 15, 2)
+            self._pin(surf, p, CUR if cur else OPEN if ok else SHUT, 11 if hov or sel else 9, ok, l in goals and not cur, now); blocked.append(r.inflate(2, 2))
             for i, n in enumerate(known_npcs_at(state, l)[:2]): c = (p[0] + 23 + i * 24, p[1] - 14) if 'Garret' not in l else (p[0] - 23 - i * 24, p[1] - 12); draw_avatar_badge(surf, self.res, n, *c, 11); blocked.append(pygame.Rect(c[0] - 13, c[1] - 13, 26, 26))
             if ok or hov or sel: labels.append((l, p, loc_label(l, pt) if seen else self.i18n.t('map.unknown'), CUR if cur else C_TEXT if ok else C_MUTED, hov or sel))
             self.pins.append((l, r))
@@ -81,8 +83,10 @@ class MapView:
         img = f.image(f"cenarios/{match_asset(SCENES, sel, 'bg_garret.png')}", (q.w - 28, 170)) if seen else None
         if img: surf.blit(img, (q.x + 14, q.y + 12)); pygame.draw.rect(surf, (105, 86, 48), (q.x + 14, q.y + 12, q.w - 28, 170), 1)
         surf.blit(f.f_title.render(loc_label(sel, pt) if seen else self.i18n.t('map.unknown'), True, C_GOLD), (q.x + 16, q.y + 186)); y = q.y + 224; here = known_npcs_at(state, sel)
+        xs = [b[state.lang][0] for b in story.sides(state) if story.matches(b['loc'], sel)]
+        if xs: surf.blit(f.f_ui_sm.render(('Paralela: ' if pt else 'Side: ') + xs[0], True, (206, 190, 156)), (q.x + 16, y)); y += 24
         if sel in goals: surf.blit(f.f_ui_sm.render(self.i18n.t('map.goal'), True, GOAL), (q.x + 16, y)); y += 24
-        for l in wrap_text(state.locs[sel].get('description', '') if seen else '', f.f_italic, q.w - 32)[:6 if here else 8]: surf.blit(f.f_italic.render(l, True, C_TEXT), (q.x + 16, y)); y += 22
+        for l in wrap_text(story.place_text(state, sel, 'map') if seen else '', f.f_italic, q.w - 32)[:6 if here else 8]: surf.blit(f.f_italic.render(l, True, C_TEXT), (q.x + 16, y)); y += 22
         if here: surf.blit(f.f_ui_sm.render('Presentes agora:' if pt else 'Present now:', True, C_GOLD), (q.x + 16, y + 4)); y += 26
         for n in here[:2]: draw_avatar_badge(surf, f, n, q.x + 28, y + 11, 11); surf.blit(f.f_sub.render(npc_label(n, pt), True, C_TEXT), (q.x + 46, y + 2)); y += 26
         self.btn_go = None; self.sel_cost = c = travel_cost(state.location, sel, exits, level(state, 'Streetwise'))

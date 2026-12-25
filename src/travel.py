@@ -22,7 +22,7 @@ def same_house(a, b): return all('Garret' in x or 'Stairwell' in x for x in (a, 
 def travel_cost(src, dst, exits, streets=0):
     """0 no mesmo quarteirao, 1 ou 2 periodos conforme a distancia. Quem conhece as ruas (nivel 3) corta caminho."""
     if src == dst or dst in exits or home(src) == home(dst) or ('Garret' in dst and 'Haymarket' in src) or ('Garret' in src and 'Haymarket' in dst): return 0
-    (x1, y1), (x2, y2) = loc_xy(src), loc_xy(dst); c = 1 if math.hypot(x2 - x1, y2 - y1) < 260 else 2
+    (x1, y1), (x2, y2) = loc_xy(src), loc_xy(dst); c = 1 if math.hypot(x2 - x1, y2 - y1) < 400 else 2
     return max(1, c - 1) if streets >= 3 else c
 
 

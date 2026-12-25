@@ -21,7 +21,7 @@ class ExplorationView:
         if reset: self.chars = self.char_tick = self.page = 0
     def paged(self):
         """Descricao do lugar e, em italico, o pensamento que se intromete."""
-        self.th = wrap_text(self.thought, self.res.f_italic, W - 104) if self.thought else []; ls = wrap_text(self.txt, self.res.f_text, W - 104) + self.th; pg = [ls[i:i + 5] for i in range(0, len(ls), 5)] or [['']]
+        self.th = wrap_text(self.thought, self.res.f_italic, W - 104) if self.thought else []; ls = wrap_text(self.txt, self.res.f_read, W - 104) + self.th; pg = [ls[i:i + 6] for i in range(0, len(ls), 6)] or [['']]
         self.pages = len(pg); self.page = min(self.page, self.pages - 1); return pg[self.page]
     def click_text(self):
         total = sum(len(l) for l in self.paged())
@@ -63,6 +63,6 @@ class ExplorationView:
         for i in range(bh + 92): pygame.draw.line(grad, (12, 10, 9, min(238, int(242 * (i / max(1, bh + 92)) ** 0.65))), (0, i), (W, i))
         surf.blit(grad, (0, by - 16)); ts = self.res.f_title.render(loc_label(state.location, state.lang == 'pt'), True, C_GOLD); surf.blit(ts, (44, by)); rule(surf, 44 + ts.get_width() + 150, by + 21, 230); y = by + 36
         for l, whole in zip(lines, full):
-            th = whole in self.th; f = self.res.f_italic if th else self.res.f_text; surf.blit(f.render(l, True, (10, 8, 7)), (46, y + 2)); surf.blit(f.render(l, True, LABEL[feeling(state)][2] if th else C_TEXT), (44, y)); y += 25
+            th = whole in self.th; f = self.res.f_italic if th else self.res.f_read; surf.blit(f.render(l, True, (10, 8, 7)), (46, y + 2)); surf.blit(f.render(l, True, LABEL[feeling(state)][2] if th else C_TEXT), (44, y)); y += 25
         if self.page < self.pages - 1 and self.chars >= total and (now // 500) % 2: pygame.draw.polygon(surf, C_GOLD, [(W - 62, y - 14), (W - 46, y - 14), (W - 54, y - 5)])
         self.buttons = action_bar.draw(surf, self.res, self.i18n, state, mpos); action_bar.objective(surf, self.res, state)

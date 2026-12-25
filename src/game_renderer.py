@@ -3,7 +3,7 @@ from game_state import npc_label
 from save_system import has_save
 from game_actions import W, H, fit_rect
 from dialogue_flow import pump_inbox, special_opts
-import search_events, win_sound
+import search_events, win_sound, book
 from ui_widgets import C_GOLD, C_TEXT, C_SUSP, Button, wrap_text, draw_panel
 
 def draw_scene(g, sc, mode, mpos):
@@ -27,6 +27,7 @@ def draw_mode(g, sc, mode, mpos):
         return
     if mode == 'INTRO': g.v_intro.draw(sc, mpos)
     elif mode == 'NIGHT': g.v_night.tick(mpos); g.v_night.draw(sc, g.state, mpos, g.mind, g.cfg.soft_fx)
+    elif mode == 'SCENE': g.v_scene.tick(g, mpos); (g.v_scene.draw(sc, g.state, mpos) if g.mode == 'SCENE' else None)
     elif mode == 'DAWN': g.v_story.draw_dawn(sc, g.state, mpos)
     elif mode in ('END', 'BOOKS'):
         g.v_story.draw_end(sc, g.state, mpos)
@@ -37,6 +38,7 @@ def draw_mode(g, sc, mode, mpos):
         elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
         elif mode == 'SLOTS': g.v_slots.draw(sc, mpos)
         elif mode == 'PROF': g.v_prof.draw(sc, g.state, mpos)
+        elif mode == 'READ': g.v_press.draw(sc, g.state, mpos)
         elif mode == 'JRN': g.v_jrn.draw(sc, g.state, mpos)
         elif mode == 'MOVE':
             g.v_map.draw(sc, g.state, mpos)
@@ -72,6 +74,7 @@ def draw_mute(g, sc, mpos):
 
 def render_frame(g, mpos):
     pump_inbox(g); g.res.audio.sync(g); sc = g.screen
+    if g.mode == 'EXP' and g.state and not g.fade_ts: book.auto(g)
     if g.mode == 'CONFIRM': draw_mode(g, sc, g.confirm[3], (-1, -1)); g.v_story.draw_confirm(sc, g, mpos)
     else: draw_mode(g, sc, g.mode, mpos)
     if g.fade_ts: g.v_story.draw_fade(sc, g)

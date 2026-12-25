@@ -1,12 +1,12 @@
 {
  "2": {
   "pt": [
-   "A família chega",
-   "Uma carruagem parou diante da pensão. Sua mãe e Dúnia estão em Petersburgo, e trazem nos olhos a mesma pergunta que você evita há dias."
+   "O dia dos jornais",
+   "A febre baixou. Razumíkhin avisa que sua mãe e Dúnia chegam hoje de trem. Você só pensa numa coisa: o que estarão escrevendo sobre o crime?"
   ],
   "en": [
-   "The family arrives",
-   "A carriage stopped at the boarding house. Your mother and Dunya are in Petersburg, and their eyes hold the question you have avoided for days."
+   "The day of the newspapers",
+   "The fever has gone down. Razumikhin says your mother and Dunya arrive by train today. You can think of only one thing: what are they writing about the crime?"
   ],
   "trait": [
    "empathy",
@@ -17,28 +17,28 @@
  },
  "3": {
   "pt": [
-   "A intimação",
-   "Um papel dobrado passou por baixo da porta: a delegacia do distrito exige a sua presença. Dizem que é só por causa do aluguel. Dizem."
+   "O juiz de instrução",
+   "Razumíkhin fala sem parar de um parente distante, Porfíri Petróvitch, que cuida do caso da velha. Ele está ouvindo todos os que deixaram penhores com ela. Seria estranho que você não fosse."
   ],
   "en": [
-   "The summons",
-   "A folded paper slid beneath your door: the district station demands your presence. They say it is only about the rent. So they say."
+   "The examining magistrate",
+   "Razumikhin cannot stop talking of a distant relation, Porfiry Petrovich, who has charge of the old woman's case. He is questioning everyone who left pledges with her. It would look strange if you did not go."
   ],
   "trait": [
    "paranoia",
    6
   ],
-  "loc": "Police Station (General Area)",
+  "loc": "Porfiry",
   "susp": 2
  },
  "4": {
   "pt": [
-   "O chamado de Sônia",
-   "Marmeládov foi enterrado. Pólenka veio até a escada com um recado: Sônia queria agradecer. No quarto dela há sempre uma vela acesa."
+   "O visitante",
+   "Você sonhou, acordou, e não tem certeza de que acordou. A porta do quarto está aberta."
   ],
   "en": [
-   "Sonya's call",
-   "Marmeladov has been buried. Polenka came to the stairs with a message: Sonya wished to thank you. In her room a candle is always burning."
+   "The visitor",
+   "You dreamed, you woke, and you are not sure that you have woken. The door of the room is open."
   ],
   "trait": [
    "guilt",
@@ -49,12 +49,12 @@
  },
  "5": {
   "pt": [
-   "A sombra de Svidrigáilov",
-   "Você acordou com alguém parado à soleira, observando. Quando piscou, não havia ninguém. Apenas o cheiro de um charuto caro e um cartão com um endereço."
+   "O papel do relógio",
+   "Você prometeu a Porfíri um requerimento sobre os penhores. É um pretexto. Os dois sabem disso."
   ],
   "en": [
-   "Svidrigailov's shadow",
-   "You woke to someone standing on the threshold, watching. When you blinked there was no one. Only the smell of an expensive cigar and a card with an address."
+   "The paper about the watch",
+   "You promised Porfiry a statement about the pledges. It is a pretext. You both know it."
   ],
   "trait": [
    "paranoia",
@@ -65,12 +65,12 @@
  },
  "6": {
   "pt": [
-   "O ultimato de Porfíri",
-   "Porfíri Petróvitch veio pessoalmente, sem o riso de sempre. \"Dou-lhe um dia ou dois para passear. Depois, meu caro, serei obrigado a prendê-lo.\""
+   "Nevoeiro",
+   "Desde ontem você anda como dentro de um nevoeiro. As horas se confundem. No canal, alguém bate numa frigideira."
   ],
   "en": [
-   "Porfiry's ultimatum",
-   "Porfiry Petrovich came in person, without his usual laugh. \"I give you a day or two to walk about. After that, my dear fellow, I shall be obliged to arrest you.\""
+   "Fog",
+   "Since yesterday you have walked as if in a fog. The hours run together. By the canal someone is beating a frying-pan."
   ],
   "trait": [
    "rationalism",
@@ -82,11 +82,11 @@
  "7": {
   "pt": [
    "O último amanhecer",
-   "Os sinos tocam sobre o canal. Até a noite, tudo ainda pode ser dito. Amanhã, outros falarão por você."
+   "Choveu a noite toda, e agora o ar está limpo. Os sinos tocam sobre o canal. Até a noite, tudo ainda pode ser dito."
   ],
   "en": [
    "The last dawn",
-   "Bells ring over the canal. Until tonight, everything may still be said. Tomorrow, others will speak for you."
+   "It rained all night, and now the air is clean. Bells ring over the canal. Until tonight, everything may still be said."
   ],
   "trait": [
    "guilt",

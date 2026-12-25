@@ -50,7 +50,7 @@ class NightView:
         now = pygame.time.get_ticks()
         if now - self.t0 < 250: return
         if self.stage == 'TITLE': self._go('BEATS'); return
-        if self.stage == 'RULES': self.game = GAMES[self.n['game']](self.res); self.game.cue = self.L((('Segure', 'Solte'), ('Hold', 'Let go'))); self._go('GAME'); return
+        if self.stage == 'RULES': self.game = GAMES[self.n['game']](self.res); self.game.cue = self.L((('Segure', 'Solte'), ('Hold', 'Let go'))); self.game.easy = g.cfg.easy_games; self._go('GAME'); return
         if self.stage not in ('BEATS', 'RESULT', 'AFTER'): return
         tx = self.texts()
         if self.shown < len(tx[self.i]): self.shown = 9999; return

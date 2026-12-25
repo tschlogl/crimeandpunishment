@@ -8,13 +8,16 @@ CX, CY = W // 2, 300
 
 
 class Game:
-    secs = 12.0
+    secs, easy, lang = 12.0, False, 0
     def __init__(self, res): self.res, self.t, self.done, self.won, self.last, self.rnd = res, 0.0, False, False, None, random.Random()
     def tick(self, dt, mpos, held):
         if self.done: return
         self.t += dt / 1000.0; self.step(dt / 1000.0, mpos, held); self.last = mpos
         if not self.done and self.t >= self.secs: self.end(True)
     def end(self, won): self.done, self.won = True, won
+    def setup(self): pass
+    def click(self, pos): pass
+    def k(self): return 0.55 if self.easy else 1.0   # opcao de minigames simplificados: tudo pesa quase a metade
     def meter(self, surf, k, col): tube(surf, CX - 190, 560, 380, k, col, 12)
 
 
@@ -23,7 +26,7 @@ class Still(Game):
     secs = 10.0
     def __init__(self, res): super().__init__(res); self.noise, self.next = 0.0, 0.3
     def step(self, dt, mpos, held):
-        if self.last and self.t > 1.2: self.noise += min(60, math.hypot(mpos[0] - self.last[0], mpos[1] - self.last[1])) * 0.0052
+        if self.last and self.t > 1.2: self.noise += min(60, math.hypot(mpos[0] - self.last[0], mpos[1] - self.last[1])) * 0.0052 * self.k()
         self.noise = max(0.0, self.noise - dt * 0.09)
         if self.t > self.next and not 3.8 < self.t < 7.0: self.next = self.t + 0.62; self.res.play_sfx('sfx_passos', max(0.15, 1 - abs(self.t - 5.4) / 6))
         if 5.0 < self.t < 5.0 + dt * 1.5: self.res.play_sfx('sfx_batida', 0.9)
@@ -44,7 +47,7 @@ class Balance(Game):
     def __init__(self, res): super().__init__(res); self.grip, self.ph = 0.75, self.rnd.uniform(0, 6)
     def flame(self): a = self.t * (0.75 + self.t * 0.03) + self.ph; return CX + (150 + 5 * self.t) * math.sin(a) + 50 * math.sin(a * 2.3), CY + 105 * math.cos(a * 0.83) + 26 * math.sin(a * 1.9)
     def step(self, dt, mpos, held):
-        f = self.flame(); near = math.hypot(mpos[0] - f[0], mpos[1] - f[1]) < 58; free = self.t < 1.6; self.grip = min(1.0, self.grip + dt * 0.22) if near else self.grip - (0 if free else dt * 0.27)
+        f = self.flame(); near = math.hypot(mpos[0] - f[0], mpos[1] - f[1]) < 58; free = self.t < 1.6; self.grip = min(1.0, self.grip + dt * 0.22) if near else self.grip - (0 if free else dt * 0.27 * self.k())
         if self.grip <= 0: self.end(False)
     def draw(self, surf, now):
         for i in range(15, 0, -1):
@@ -61,7 +64,7 @@ class Eyes(Game):
     def __init__(self, res): super().__init__(res); self.eyes, self.nxt = [], 0.3
     def step(self, dt, mpos, held):
         if self.t > self.nxt and self.t < self.secs - 1.5:
-            self.nxt = self.t + max(0.55, 1.35 - self.t * 0.055)
+            self.nxt = self.t + max(0.55, 1.35 - self.t * 0.055) / self.k()
             for _ in range(20):
                 p = (self.rnd.randint(150, W - 150), self.rnd.randint(100, 500))
                 if all(math.hypot(p[0] - e[0], p[1] - e[1]) > 120 for e in self.eyes): self.eyes.append([*p, self.rnd.randint(24, 46), 0.0, 0.0]); self.res.play_sfx('sfx_sussurro', 0.25); break
@@ -86,7 +89,7 @@ class Breath(Game):
         if ph != self.ph: self.ph = ph; self.res.play_sfx('sfx_inspira' if inn else 'sfx_expira', 0.8)
         frac = t / self.HALF - ph
         if frac > 0.14: self.tot += dt; self.good += dt * (held == inn)
-        if self.t >= self.secs: self.end(self.score() >= 0.66)
+        if self.t >= self.secs: self.end(self.score() >= 0.66 * (0.8 if self.easy else 1))
     def score(self): return self.good / self.tot if self.tot else 1.0
     def draw(self, surf, now):
         t = max(0.0, self.t - 0.8); ph = int(t / self.HALF); k = t / self.HALF - ph; k = 0.5 - 0.5 * math.cos(math.pi * k); k = k if ph % 2 == 0 else 1 - k; r = int(56 + 110 * k); sc = self.score(); col = tuple(int(a + (b - a) * min(1, max(0, (sc - 0.3) / 0.5))) for a, b in zip((214, 74, 62), (150, 206, 190)))

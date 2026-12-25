@@ -3,7 +3,8 @@ import json
 from game_state import BASE, loc_label
 from skills import gain
 
-DATA = json.loads((BASE / 'data' / 'story.json').read_text(encoding='utf-8')); DAYS = DATA['days']
+DATA = json.loads((BASE / 'data' / 'story.json').read_text(encoding='utf-8')); DAYS, SIDES = DATA['days'], DATA['sides']
+PLACES = json.loads((BASE / 'data' / 'places.json').read_text(encoding='utf-8'))
 TURN_PT = ('de manhã', 'à tarde', 'ao entardecer', 'à noite'); TURN_EN = ('in the morning', 'in the afternoon', 'in the evening', 'at night')
 
 
@@ -42,7 +43,7 @@ def on_talk(g, npc):
 
 def on_visit(g):
     b = current(g.state)
-    if b and b['kind'] == 'visit' and matches(b['loc'], g.state.location): finish(g, b)
+    if b and b['kind'] == 'visit' and not b.get('scene') and matches(b['loc'], g.state.location): finish(g, b)
 
 
 def on_time(g, old_day):
@@ -60,7 +61,7 @@ def on_time(g, old_day):
 def places(s, b):
     """Onde cumprir o passo agora. Lista de (lugar, turno); vazia quando ninguem esta ao alcance."""
     if b['kind'] == 'sleep': return [(l, s.turn_idx) for l in s.locs if is_garret(l)]
-    if b['kind'] == 'visit': return [(l, s.turn_idx) for l in s.locs if matches(b['loc'], l)]
+    if b['kind'] == 'visit': return [(l, max(s.turn_idx, b.get('from', 0))) for l in s.locs if matches(b['loc'], l)]
     out = []
     for t in range(s.turn_idx, 4):
         for n, d in s.chars.items():
@@ -70,9 +71,22 @@ def places(s, b):
     return out
 
 
+def sides(s):
+    """Missoes paralelas abertas hoje."""
+    ok = __import__('book').ok; return [b for b in SIDES if b['day'] <= s.day <= b['to'] and b['id'] not in s.beats_done and ok(s, b.get('need', ''))]
+
+
+def place_text(s, loc, k):
+    """k: 'map' (o que se faz la) ou None (o que se ve agora, de dia ou de noite)."""
+    d = next((v for n, v in PLACES.items() if n == loc or loc.startswith(n + ' (')), None); return d[k or ('night' if s.turn_idx > 1 else 'day')][0 if s.lang == 'pt' else 1] if d else ''
+
+
+def side_here(s): return [b for b in sides(s) if matches(b['loc'], s.location) and s.turn_idx >= b.get('from', 0)]
+
+
 def reachable(s, loc):
-    """Aberto pelo roteiro, ou destino do passo atual."""
-    b = current(s); return is_open(s, loc) or bool(b and loc in [l for l, _ in places(s, b)])
+    """Aberto pelo roteiro, ou destino do passo atual ou de uma missao paralela."""
+    b = current(s); return is_open(s, loc) or bool(b and loc in [l for l, _ in places(s, b)]) or any(matches(x['loc'], loc) for x in sides(s))
 
 
 def headline(s):

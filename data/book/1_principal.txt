@@ -1,0 +1,444 @@
+# Cenas da linha principal. Texto proprio, a partir do original russo. Formato explicado em src/book.py.
+
+== summons | Police Station | tarde
+when: Primeiro dia, na delegacia || First day, at the police station
+title: A intimação || The Summons
+- Quarto andar. A escada é estreita, molhada de água suja, e em todos os andares as cozinhas ficam abertas o dia inteiro. O calor cheira a tinta fresca. Você sobe com o papel dobrado na mão e um só pensamento: se perguntarem, eu entro, ajoelho e conto tudo. || Fourth floor. The staircase is narrow, wet with slops, and on every landing the kitchens stand open all day. The heat smells of fresh paint. You climb with the folded paper in your hand and a single thought: if they ask, I will go in, kneel down and tell them everything.
+clerk: O senhor foi chamado por uma dívida. Cento e quinze rublos, uma promissória assinada para a viúva Zarnítsina, sua senhoria, vencida e entregue para cobrança. || You were summoned over a debt. A hundred and fifteen roubles, a promissory note signed to the widow Zarnitsyna, your landlady, overdue and handed over for collection.
+eu/aliviado: Então não é... aquilo. || So it is not... that. ~ dread-10
+- Uma alegria de bicho sobe pela sua garganta. Dívida! Que lhe importa uma dívida? Você poderia abraçar o escrivão. Do outro lado da sala, um tenente de bigodes ruivos, horizontais, mede os seus farrapos de alto a baixo. || An animal joy rises in your throat. A debt! What is a debt to you? You could embrace the clerk. Across the room, a lieutenant with reddish, horizontal moustaches looks your rags up and down.
+ilya/raiva: A que horas mandaram o senhor vir? Às nove, e já passa das onze! E ainda por cima fumando numa repartição! || What time were you told to come? At nine, and it is past eleven! And smoking in an office, on top of it all!
+?
+* Gritar de volta || Shout back ~ pride+4 suspicion+2 ilya-4
+  eu/raiva: O senhor também grita e fuma numa repartição. Falta com o respeito a todos nós. || You are shouting and smoking in an office too. You are insulting every one of us.
+  ilya/raiva: Cale-se! O senhor está numa repartição pública! || Be silent! You are in a government office!
+  - O escrivão sorri por trás dos papéis. Chamam o tenente de Pólvora. Pega fogo e se apaga. || The clerk smiles behind his papers. They call the lieutenant Gunpowder. He flares up, and he burns out.
+* Pedir desculpas e explicar a doença || Apologise and explain your illness ~ empathy+3 suspicion-2 ilya+4
+  eu/exausto: Sou um estudante pobre e doente, oprimido pela miséria. Minha mãe vai me mandar dinheiro, e eu pago. || I am a poor, sick student, crushed by poverty. My mother is going to send me money, and I will pay.
+  ilya/preocupado: Essas confidências não nos interessam. Escreva a declaração e pronto. || These confidences are no concern of ours. Write out the statement and be done with it.
+* Assinar em silêncio || Sign in silence ~ rationalism+3
+  - Você molha a pena. O escrivão dita, e a letra sai torta. Assinar parece fácil demais. Ninguém devia sair daqui tão facilmente. || You dip the pen. The clerk dictates and the letters come out crooked. Signing feels too easy. No one ought to leave this place so easily.
+- Então, na mesa ao lado, alguém pronuncia o nome dela. || Then, at the next table, someone speaks her name.
+volkov/neutro: Os dois têm de ser soltos. Koch e o estudante. Se tivessem matado a velha, para que iam chamar o porteiro? E a porta estava trancada por dentro quando bateram, e três minutos depois estava aberta. O assassino estava lá dentro. || They will both have to be released. Koch and the student. If they had killed the old woman, why would they call the porter? And the door was bolted from inside when they knocked, and three minutes later it was open. The murderer was in there.
+- Você se levanta, pega o chapéu e caminha para a porta. Não chega até ela. || You stand up, take your hat and walk to the door. You do not reach it. ~ dread+8
+!breath
++ - Quando abre os olhos, alguém segura um copo amarelo cheio de água amarelada. Você consegue ficar de pé. "Está doente?" "Desde ontem." "Saiu de casa ontem?" "Saí." || When you open your eyes someone is holding a yellow glass of yellowish water. You manage to stand. "Are you ill?" "Since yesterday." "Did you go out yesterday?" "I did." ~ suspicion+1
+x - Você acorda sentado, branco como um lenço, e há um silêncio em volta. "Desde quando está doente?" "Desde ontem." "E saiu ontem? A que horas?" As perguntas param de repente, e isso é pior do que se continuassem. || You wake in a chair, white as a handkerchief, and there is silence all around. "Since when have you been ill?" "Since yesterday." "And did you go out yesterday? At what time?" The questions stop all at once, and that is worse than if they had gone on. ~ suspicion+5 paranoia+3
+- Na rua, você quase corre. Vão revistar o quarto. Vão revistar agora. O que você tirou da velha está enfiado num buraco do papel de parede. || In the street you almost run. They will search the room. They will search it now. What you took from the old woman is stuffed in a hole behind the wallpaper. ~ #loot
+log: Fui chamado à delegacia por uma dívida e desmaiei quando falaram da velha. || I was called to the police over a debt, and fainted when they spoke of the old woman.
+
+== zametov | Tavern | tarde
+when: Segundo dia, no Palácio de Cristal || Second day, at the Crystal Palace
+title: E se fui eu? || What If It Was I?
+- A taberna tem nome de palácio e cheiro de cerveja velha. Você pede chá e os jornais dos últimos cinco dias. O rapaz traz tudo numa pilha amarrotada. || The tavern has a palace's name and the smell of stale beer. You order tea and the newspapers of the last five days. The boy brings them in a crumpled heap.
+eu/desconfiado: Izler... Izler... os astecas... Izler... que diabo! Onde está? || Izler... Izler... the Aztecs... Izler... damn it! Where is it?
+!headlines
++ - Aqui. As letras saltam diante dos olhos. Você lê até o fim e procura os suplementos da manhã seguinte, com as mãos tremendo de impaciência. Eles não sabem nada. || Here. The letters leap before your eyes. You read to the end and look for the next morning's additions, your hands shaking with impatience. They know nothing. ~ rationalism+4 suspicion-2
+x - As linhas dançam. Você vira as folhas para a frente e para trás, amassando tudo, e quando enfim encontra a notícia percebe que está falando sozinho. || The lines dance. You turn the sheets back and forth, crumpling everything, and when you find the item at last you realise that you have been talking to yourself. ~ suspicion+2 paranoia+3
+- Alguém se senta à sua mesa. Anéis, cadeia de relógio, cabelo preto repartido e bem engraxado. É Zamiótov, o escrivão-chefe da delegacia. Ele estava lá quando você caiu. || Someone sits down at your table. Rings, a watch-chain, black hair parted and well greased. It is Zametov, the head clerk at the police office. He was there when you fell.
+zametov: O senhor por aqui? Ontem Razumíkhin me disse que ainda estava inconsciente. Que estranho. E o que anda lendo com tanto cuidado? Falam muito de incêndios... || You, here? Only yesterday Razumikhin told me you were still unconscious. How strange. And what are you reading so carefully? There is a great deal about the fires...
+?
+* Não leio sobre os incêndios. || I am not reading about the fires. ~ pride+3
+  eu/desconfiado: O senhor quer muito saber o que eu lia. Pois eu lhe digo. Não, melhor: eu declaro. Eu lia, e procurava, notícias sobre o assassinato da velha usurária. || You are dying to know what I was reading. Very well, I will tell you. No, better: I declare it. I was reading, and looking for, news of the murder of the old pawnbroker. ~ suspicion+4
+* Sim, os incêndios. Terrível. || Yes, the fires. Terrible. ~ rationalism+3 suspicion-1
+  zametov: Pois é. E a velha? O senhor desmaiou bem naquela hora. || Just so. And the old woman? You fainted at that very moment.
+  eu/raiva: Eu desmaiei por causa da tinta fresca. || I fainted because of the fresh paint.
+zametov: Quem fez aquilo não tem experiência. Tanto risco para levar ninharias. Nem soube roubar. Escapou por sorte. || Whoever did it had no experience. Such risk, and all for trifles. He did not even know how to rob. He got away by luck.
+- Você se ofende. É absurdo, mas você se ofende. || You are offended. It is absurd, but you are offended.
+eu/raiva: Quer saber como eu teria feito? Pegaria o dinheiro e as coisas e iria direto a um pátio vazio, com uma pedra grande junto do muro. Ergueria a pedra, poria tudo embaixo e a rolaria de volta. E por dois, três anos não tocaria em nada. Procurem! || Do you want to know how I would have done it? I would take the money and the things and go straight to some empty yard with a big stone by the wall. I would lift the stone, put it all underneath and roll it back. And for two, three years I would not touch it. Let them look!
+zametov: O senhor é louco. || You are mad.
+- Seus lábios se movem sem som. A palavra terrível pula neles, como a tranca pulava naquela porta. Mais um instante e ela escapa. || Your lips move without a sound. The terrible word is jumping on them, as the bolt jumped on that door. One instant more and it will be out.
+?
+* E se fui eu que matei a velha e Lizavieta? || And what if it was I who killed the old woman and Lizaveta? ~ pride+6 suspicion+6 #dared
+  - Zamiótov fica branco como a toalha. O rosto se torce num sorriso. "Mas isso é possível?" || Zametov turns white as the tablecloth. His face twists into a smile. "But is that possible?"
+  eu/raiva: Confesse que acreditou! Acreditou, não foi? || Admit that you believed it! You did, didn't you?
+  zametov: De jeito nenhum! Agora acredito menos do que nunca. || Not at all! Now I believe it less than ever.
+  eu/desconfiado: Peguei o pardal! Então antes o senhor acreditava. || Caught, my little sparrow! So you did believe it before.
+* Engolir a palavra || Swallow the word ~ rationalism+5 dread+5
+  - Você aperta a borda da mesa até os dedos doerem. A palavra desce de volta, devagar, como um pedaço de vidro. || You grip the edge of the table until your fingers ache. The word goes back down, slowly, like a piece of glass.
+  zametov: O senhor não está nada bem. Vá para casa. || You are not at all well. Go home.
+eu/desconfiado: Quanto dinheiro, veja! Vinte e cinco rublos. De onde? E a roupa nova? O senhor sabe que eu não tinha um copeque. || Look how much money! Twenty-five roubles. Where from? And the new clothes? You know I had not a kopeck.
+- Você sai tremendo, com uma sensação selvagem em que havia muito prazer. Zamiótov fica sentado no mesmo lugar, pensando por muito tempo. || You go out trembling, with a wild sensation in which there was a great deal of pleasure. Zametov stays where he is, thinking, for a long time.
+log: Encontrei Zamiótov na taberna, com os jornais do crime abertos na mesa. Cheguei à beira de dizer tudo. || I met Zametov at the tavern, the newspapers about the crime open on the table. I came to the very edge of telling him everything.
+
+== bell | Apartment Building | noite
+when: Segundo dia, ao entardecer || Second day, towards evening
+title: A sineta || The Bell
+- Você não decidiu vir. Olhou para o chão, andando, e quando ergueu a cabeça estava diante do portão. Desde aquela tarde não passava por aqui. A escada é a mesma, estreita e íngreme. Quarto andar. || You did not decide to come. You walked with your eyes on the ground, and when you raised your head you were at the gate. You have not been here since that evening. The staircase is the same, narrow and steep. Fourth floor.
+- A porta está escancarada. Dois operários colam papel novo na parede, branco, com florzinhas lilases, no lugar do velho amarelo. Isso o desagrada terrivelmente. Você olha para o papel com ódio, como se tivesse pena de tudo ter mudado tanto. || The door stands wide open. Two workmen are hanging new paper on the walls, white with little lilac flowers, in place of the old yellow. It displeases you terribly. You look at the paper with hatred, as if you were sorry that everything had been so changed.
+- Você volta ao patamar, segura o cordão da sineta e puxa. O mesmo cordão, o mesmo som de lata. || You go back to the landing, take hold of the bell-pull and tug. The same bell, the same tinny sound. ~ sfx_campainha dread+8
+- Puxa outra vez, e mais outra. Aquela sensação horrível e dolorosa volta cada vez mais nítida, e a cada toque você estremece, e cada vez é mais agradável. || You pull again, and again. That hideous, agonising sensation comes back clearer each time, and at every ring you shudder, and each time it is more pleasant.
+!balance
++ - O poço da escada gira, mas a sua mão está no corrimão. Você conta os degraus até o chão ficar parado. || The stairwell spins, but your hand is on the rail. You count the steps until the floor stands still. ~ dread-6
+x - O poço da escada abre a boca. Quando você volta a si, está sentado no degrau, e os operários o olham da porta. || The stairwell opens its mouth. When you come to yourself you are sitting on the step, and the workmen are staring from the doorway. ~ dread+6 suspicion+3
+crowd: O que o senhor quer? Quem é? || What do you want? Who are you?
+?
+* Vim alugar o apartamento. Lavaram o sangue? || I came to rent the flat. Has the blood been washed off? ~ pride+3 suspicion+6 #blood
+  crowd: Que sangue? || What blood?
+  eu/paranoia: A velha e a irmã foram mortas aqui. Havia uma poça inteira. || The old woman and her sister were killed here. There was a whole pool of it.
+* Enganei-me de porta || I have the wrong door ~ rationalism+4 suspicion+1
+  - Ninguém acredita. Ninguém se engana de porta puxando a sineta três vezes. || Nobody believes you. No one mistakes a door by ringing three times.
+* Venha à delegacia, e lá eu conto || Come to the police station and there I will tell you ~ guilt+6 redemption+3 suspicion+4
+  - Os operários se entreolham. "Já devíamos ter fechado", diz o mais velho. Ninguém vem com você. || The workmen look at each other. "It's time we were gone," says the older one. Nobody comes with you.
+- No portão há gente: dois porteiros, uma mulher, um homem de roupão comprido. Perguntam seu nome. || At the gate there are people: two porters, a woman, a man in a long robe. They ask your name.
+eu/raiva: Rodion Románovitch Raskólnikov, ex-estudante. Moro na casa de Chil, aqui perto, no apartamento quatorze. Perguntem ao porteiro. Ele me conhece. || Rodion Romanovich Raskolnikov, former student. I live in Shil's house, near here, flat number fourteen. Ask the porter. He knows me. ~ suspicion+2
+- O homem do roupão não diz nada. Apenas olha para você, com atenção, até você dobrar a esquina. || The man in the robe says nothing. He only looks at you, attentively, until you turn the corner. ~ #watched
+log: Voltei à casa da velha e puxei a sineta três vezes. Dei meu nome aos porteiros. || I went back to the old woman's house and rang the bell three times. I gave the porters my name.
+
+== family | Garret | noite
+when: Segundo dia, à porta do seu quarto || Second day, at the door of your room
+title: Mãe e irmã || Mother and Sister
+- Há luz debaixo da sua porta e vozes do outro lado. Você a abre e fica parado na soleira. Sua mãe e sua irmã estão sentadas no sofá, esperando há hora e meia. || There is light under your door and there are voices behind it. You open it and stand on the threshold. Your mother and sister are sitting on the sofa. They have been waiting for an hour and a half.
+pulcheria/aliviado: Ródia! Meu Ródia! || Rodya! My Rodya!
+- Um grito de alegria. As duas correm para você. E você fica como morto: uma consciência súbita, insuportável, bate como um raio. Seus braços não se erguem para abraçá-las. Não podem. || A cry of joy. They both rush to you. And you stand like a dead man: a sudden, unbearable awareness strikes you like lightning. Your arms do not rise to embrace them. They cannot. ~ guilt+8
+{marmeladov}dunya/preocupado: Há sangue na sua roupa! || There is blood on your clothes!
+{marmeladov}eu/exausto: Não é meu. Um homem foi atropelado. || It is not mine. A man was run over.
+razumikhin/preocupado: Não é nada, não é nada! Só um desmaio. O médico acabou de dizer que ele está muito melhor. || It's nothing, it's nothing! Only a faint. The doctor said just now that he is much better.
+- Dúnia segura a sua mão. É bonita, alta, segura de si, e lê o seu rosto como ninguém. Ela vai se casar com Piotr Petróvitch Lújin, um homem de negócios. Por você. Você sabe que é por você. || Dunya holds your hand. She is handsome, tall, sure of herself, and she reads your face as no one else can. She is going to marry Pyotr Petrovich Luzhin, a man of business. For you. You know that it is for you.
+?
+* Ou eu, ou Lújin || It is me or Luzhin ~ pride+5 dunya+2 #noluzhin
+  eu/raiva: Dúnia, não quero esse casamento. Amanhã mesmo você vai recusá-lo. Eu sou um canalha, mas você não deve. Um só basta. || Dunya, I do not want this marriage. Tomorrow you must refuse him. I am a scoundrel, but you must not be. One is enough.
+  dunya/raiva: Pense no que está dizendo! Com que direito... Você está cansado. || Think what you are saying! What right have you... You are tired.
+* Sentar-se entre elas, sem falar || Sit down between them without speaking ~ empathy+6 dunya+5 pulcheria+6
+  - Você se senta. Sua mãe não ousa perguntar nada. Passa a mão no seu cabelo como se ele ainda fosse o de um menino. Por um minuto quase é. || You sit down. Your mother does not dare to ask anything. She strokes your hair as if it were still a boy's. For a minute it almost is.
+* Mandá-las embora || Send them away ~ pride+4 paranoia+4 pulcheria-5 dunya-3
+  eu/exausto: Não me atormentem. Vão embora. Amanhã... tudo amanhã. || Do not torment me. Go away. Tomorrow... everything tomorrow.
+  pulcheria/choro: Não vou, não posso deixá-lo assim! || I won't go, I cannot leave him like this!
+razumikhin/aliviado: Eu fico na escada, passo a noite aqui. E levo as duas até a pensão, e volto, e conto como ele está, e volto de novo! || I'll stay on the stairs, I'll spend the night here. And I'll take you both to your lodgings, and come back, and tell you how he is, and come back again! ~ razumikhin+4
+- Ele está um pouco bêbado, e já está apaixonado por Dúnia. Você percebe antes dele. || He is a little drunk, and already in love with Dunya. You notice it before he does. ~ open:Pulcheria
+log: Minha mãe e Dúnia chegaram. Não consegui abraçá-las. || My mother and Dunya arrived. I could not embrace them.
+
+== article | Porfiry | tarde
+when: Terceiro dia, com o juiz de instrução || Third day, with the examining magistrate
+title: Sobre o crime || On Crime
+- Você entra rindo. Foi calculado: no corredor provocou Razumíkhin até ele ficar vermelho como uma peônia, e agora atravessam a porta como dois estudantes depois de uma piada. Um homem que ri assim não pode ter nada a esconder. || You come in laughing. It was calculated: on the stairs you teased Razumikhin until he turned red as a peony, and now you cross the threshold like two students after a joke. A man who laughs like that can have nothing to hide.
+porfiry/neutro: Entrem, entrem! O senhor vem pelos penhores, imagino. Há dias espero o senhor. || Come in, come in! You are here about the pledges, I suppose. I have been expecting you for days.
+eu/desconfiado: Esperando? O senhor sabia que eu tinha penhores lá? || Expecting me? You knew I had pledges there?
+porfiry/desconfiado: Os seus dois, o anel e o relógio, estavam embrulhados num só papel, com o seu nome a lápis e a data. Quase todos os outros donos já vieram. Faltava só o senhor. || Your two, the ring and the watch, were wrapped in one piece of paper, with your name in pencil and the date. Nearly all the other owners have come. You were the only one missing. ~ suspicion+2
+- Porfíri tem trinta e cinco anos, é redondo, baixo, de rosto liso e cabelo muito curto. O rosto seria bondoso, não fossem os olhos: um brilho líquido, aguado, sob pestanas quase brancas que piscam como quem dá um sinal. || Porfiry is thirty-five, round, short, clean-shaven, his hair cut very close. The face would be good-natured, were it not for the eyes: a liquid, watery gleam under almost white lashes that blink as if giving someone a sign.
+porfiry/aliviado: Todas essas perguntas sobre crime e meio social me lembraram um artiguinho seu, que me interessou muito: "Sobre o crime". Tive o prazer de lê-lo há dois meses, na "Fala Periódica". || All these questions of crime and environment remind me of a little article of yours, which interested me greatly: "On Crime". I had the pleasure of reading it two months ago in the "Periodical Discourse".
+?
+* Meu artigo? Na "Fala Periódica"? || My article? In the "Periodical Discourse"? ~ porfiry+4 rationalism+2
+  eu/vertigem: Eu escrevi, sim, há meio ano, quando saí da universidade. Mas levei o artigo à "Fala Semanal", não à "Periódica". || I did write it, half a year ago, when I left the university. But I took it to the "Weekly Discourse", not to the "Periodical".
+  porfiry/aliviado: E foi parar na "Periódica". A "Semanal" fechou e se juntou a ela. O senhor não sabia? Podia até cobrar o pagamento! Vive tão isolado que nem sabe das coisas que lhe dizem respeito. || And in the "Periodical" it landed. The "Weekly" closed and was merged with it. You did not know? Why, you might ask them for the money! You live so much alone that you do not know even of things that concern you directly.
+* Eu não assinei esse artigo || I did not sign that article ~ paranoia+4 porfiry?+3
+  eu/desconfiado: Estava assinado só com uma inicial. Como o senhor soube que era meu? || It was signed with an initial only. How did you know it was mine?
+  porfiry/neutro: Por acaso, há poucos dias. Conheço o redator. Fiquei muito interessado. || By chance, a few days ago. I know the editor. I was very much interested.
+* Fingir que já sabia || Pretend that you knew ~ pride+4 porfiry-3
+  eu/neutro: Ah, sim. Uma coisa de estudante. || Ah, yes. A student's piece.
+  porfiry/desconfiado: Que curioso. A revista me garantiu que nunca conseguiu encontrar o autor. || How curious. The magazine assured me they had never been able to find the author. ~ suspicion+3
+razumikhin/aliviado: Você publicou um artigo e não me disse nada? Grande Ródia! Hoje mesmo vou à sala de leitura pedir o número! || You published an article and told me nothing? Good old Rodya! I'll run to the reading-room today and ask for the number! ~ #article
+porfiry/desconfiado: No fim do artigo há uma ideia, só insinuada. A de que existem no mundo certas pessoas que podem, ou melhor, que têm todo o direito de cometer qualquer crime, e que a lei não foi escrita para elas. || At the end of the article there is an idea, merely hinted at. That there exist in the world certain persons who can, or rather who have a perfect right to commit any crime, and that the law was not written for them.
+razumikhin/preocupado: Como? Direito ao crime? Não porque o meio os corrompeu? || What? A right to crime? Not because their environment corrupted them?
+?
+* Corrigir a ideia, com exatidão || Correct the idea, precisely ~ rationalism+6 porfiry+5
+  eu/neutro: Não foi bem isso. Eu não afirmo que os extraordinários sejam obrigados a cometer excessos. Digo apenas que um homem assim tem o direito, não oficial, de permitir à própria consciência que passe por cima de certos obstáculos, e só se a sua ideia o exigir. || That was not quite my contention. I do not insist that extraordinary people are bound to commit excesses. I say only that such a man has the right, not an official right, to allow his own conscience to step over certain obstacles, and only if his idea requires it.
+  eu/neutro: Se Kepler ou Newton só pudessem dar ao mundo as suas descobertas sacrificando um, dez, cem homens que estivessem no caminho, Newton teria o direito. Mas não o de matar qualquer um que encontrasse, nem o de roubar no mercado. || If Kepler or Newton could give the world their discoveries only by sacrificing one, ten, a hundred men who stood in the way, Newton would have the right. But not to kill anyone he pleased, nor to steal in the market.
+* Defender Napoleão || Defend Napoleon ~ pride+7 suspicion+3 porfiry+2
+  eu/raiva: Todos os legisladores da humanidade, de Licurgo a Napoleão, foram criminosos, já porque, ao dar uma lei nova, quebravam a antiga, que a sociedade tinha por sagrada. E não recuaram diante do sangue, quando o sangue podia ajudá-los. || All the lawgivers of mankind, from Lycurgus to Napoleon, were criminals, if only because in giving a new law they broke the old one, which society held sacred. And they did not stop at blood, when blood could help them.
+* Diminuir o artigo || Belittle the article ~ paranoia+3 porfiry-2
+  eu/exausto: Não há nisso nada de novo. Já foi impresso e lido mil vezes. || There is nothing new in it. It has been printed and read a thousand times.
+  porfiry/desconfiado: E no entanto o senhor o escreveu. || And yet you wrote it.
+porfiry/neutro: Agradeço. Mas me diga: como se distinguem os extraordinários dos comuns? Têm alguma marca de nascença? Não seria bom, para tranquilidade geral, que usassem uma roupa especial? Porque, se houver confusão, e um da primeira categoria imaginar que pertence à outra e começar a "remover obstáculos"... || I am obliged to you. But tell me: how does one tell the extraordinary from the ordinary? Have they some mark from birth? Would it not be well, for general peace of mind, if they wore special clothing? For if there is a mistake, and one from the first category imagines that he belongs to the other and begins to "remove obstacles"...
+eu/desconfiado: Oh, isso acontece com frequência. Mas eles nunca vão longe. E há a sociedade, há prisões, juízes, trabalhos forçados. Procurem o ladrão. || Oh, that happens very often. But they never go far. And there is society, there are prisons, magistrates, penal servitude. Go and look for the thief.
+porfiry/desconfiado: E se o encontrarmos? E a consciência dele? || And if we find him? What of his conscience?
+eu/triste: Quem a tem que sofra, se reconhece o seu erro. É o castigo dele, além da prisão. || He who has one may suffer, if he admits his mistake. That is his punishment, on top of the prison. ~ guilt+4
+- Porfíri se inclina. As pestanas brancas param de piscar. || Porfiry leans forward. The white lashes stop blinking.
+porfiry/neutro: Então o senhor acredita, apesar de tudo, na Nova Jerusalém? E em Deus? E... na ressurreição de Lázaro? || So you do believe, after all, in the New Jerusalem? And in God? And... in the raising of Lazarus?
+?
+* Acredito. Ao pé da letra. || I do. Literally. ~ redemption+4 porfiry+3 #lazarus
+  porfiry/neutro: Ao pé da letra? || Literally?
+  eu/preocupado: Ao pé da letra. Por que o senhor pergunta tudo isso? || Literally. Why do you ask me all this?
+* Para que o senhor quer saber? || Why do you want to know? ~ paranoia+4 porfiry?+2
+  porfiry/aliviado: Simples curiosidade. Perdoe. É um defeito da profissão. || Mere curiosity. Forgive me. It is a failing of the profession.
+* Não || No ~ rationalism+4 redemption-3
+  porfiry/triste: Que pena. Eu tinha uma esperançazinha. || A pity. I had cherished a little hope.
+porfiry/aliviado: E, ao escrever aquilo... he-he... não é possível que o senhor não se considerasse, um pouquinho que fosse, um homem extraordinário, dizendo uma palavra nova. || And, when you were writing that... he-he... surely you could not help fancying yourself, just a tiny bit, an extraordinary man, uttering a new word.
+porfiry/desconfiado: E nesse caso o senhor mesmo se decidiria, por causa de algum aperto na vida, ou para o progresso da humanidade, a passar por cima de um obstáculo? Por exemplo, a matar e roubar? || And in that case would you yourself bring yourself, because of some hardship in life, or for the progress of mankind, to step over an obstacle? For instance, to kill and rob?
+!duel
++ eu/neutro: Se eu passasse, certamente não lhe contaria. E devo dizer que não me considero Maomé nem Napoleão. || If I did, I certainly should not tell you. And let me say that I do not consider myself a Mahomet or a Napoleon. ~ porfiry+6 suspicion-4 pride+3
++ porfiry/aliviado: Ora, quem na nossa Rússia hoje não se considera um Napoleão? || Come now, who in our Russia does not think himself a Napoleon these days?
+x eu/raiva: O senhor quer me interrogar oficialmente, com todas as formalidades? || Do you wish to question me officially, with all the formalities? ~ suspicion+6 porfiry?+5
+x porfiry/aliviado: Para quê? Por enquanto não é preciso. O senhor me entendeu mal. || Whatever for? For the present there is no need. You have misunderstood me.
+zametov: Não terá sido algum futuro Napoleão que matou a nossa Aliôna Ivánovna a machadadas, na semana passada? || Perhaps it was some future Napoleon who did for our Alyona Ivanovna with an axe last week?
+- Silêncio. Razumíkhin olha em volta, sombrio. Você se levanta para sair. Porfíri o acompanha até a porta, amabilíssimo. || Silence. Razumikhin looks around him gloomily. You get up to leave. Porfiry sees you to the door, all amiability.
+porfiry/neutro: Ah, uma perguntinha só. Quando o senhor subiu lá, às oito, não reparou se no segundo andar, num apartamento aberto, havia dois pintores trabalhando? É muito importante para eles. || Ah, just one little question. When you went up there, at eight, did you happen to notice two painters working in an open flat on the second floor? It is very important for them.
+?
+* Não vi pintores, nem apartamento aberto || I saw no painters, nor any open flat ~ rationalism+5 suspicion-3 porfiry+4
+  - A armadilha está ali, aberta, e você a contorna. Os pintores trabalharam no dia do crime. Você só podia tê-los visto se tivesse subido naquele dia. || The trap is there, open, and you walk around it. The painters were at work on the day of the murder. You could have seen them only if you had gone up that day.
+  razumikhin/raiva: Mas os pintores estavam lá no dia do assassinato, e ele esteve lá três dias antes! O que você está perguntando? || But the painters were there on the day of the murder, and he was there three days before! What are you asking?
+  porfiry/aliviado: Ufa, confundi tudo! Esse caso está me virando a cabeça. Mil desculpas! || Pah, I have mixed it all up! This case is turning my brain. A thousand apologies!
+* Sim, creio que vi os pintores || Yes, I believe I saw the painters ~ suspicion+10 paranoia+5
+  - A frase já saiu quando você entende. Os pintores só trabalharam ali no dia do crime. Porfíri não diz nada. Sorri com delicadeza e abre a porta para você. || The words are out before you understand. The painters were there only on the day of the murder. Porfiry says nothing. He smiles delicately and opens the door for you.
+log: Porfíri leu meu artigo na "Fala Periódica". Eu nem sabia que tinha sido publicado. || Porfiry has read my article in the "Periodical Discourse". I did not even know it had been published.
+
+== murderer | Courtyard | noite
+when: Terceiro dia, no pátio da sua casa || Third day, in the yard of your house
+title: Uma palavra || One Word
+- O porteiro está à porta do cubículo e aponta para você. Ao lado dele, um homem baixo, com ar de artesão, de roupão comprido, encurvado, o gorro ensebado caído sobre o rosto murcho. Ele o olha de lado, atento, sem pressa. Depois vira as costas e sai pelo portão. || The porter is standing at the door of his cubbyhole, pointing at you. Beside him, a short man, an artisan by the look of him, in a long robe, stooping, a greasy cap over his wrinkled face. He looks at you sideways, attentively, without haste. Then he turns and walks out through the gate.
+eu/desconfiado: O que é isso? Quem é ele? || What is this? Who is he?
+{watched}- Você já viu esse roupão. Foi no portão da velha, ontem, quando disse o seu nome. || You have seen that robe before. It was at the old woman's gate, yesterday, when you gave your name.
+- Você corre atrás dele. A rua está cheia, e o homem caminha no mesmo passo igual, olhando para o chão. || You run after him. The street is crowded, and the man walks at the same even pace, his eyes on the ground.
+!crowd
++ - Você o alcança e caminha ao lado dele. Ele o olha depressa e torna a baixar os olhos. Assim andam um minuto, um junto do outro, sem uma palavra. || You catch up and walk beside him. He gives you a quick glance and lowers his eyes again. So you go on for a minute, side by side, without a word. ~ rationalism+2
+x - Você esbarra, tropeça, é xingado, perde-o de vista. E então ele está ao seu lado, como se o tempo todo fosse ele quem o seguisse. || You bump, stumble, are cursed at, lose sight of him. And then he is at your side, as if all along it had been he who was following you. ~ suspicion+3 dread+5
+eu/desconfiado: O senhor perguntou por mim... ao porteiro? E agora se cala... O que significa isso? || You asked for me... of the porter? And now you say nothing... What does it mean?
+- O homem ergue os olhos e o encara com um olhar sinistro, escuro. || The man raises his eyes and gives you a dark and sinister look.
+stranger: Assassino. || Murderer. ~ dread+14 sfx_coracao
+- Ele disse baixo, mas com clareza. As suas pernas enfraquecem, um frio corre pela espinha, e o coração por um instante para. Depois bate como se tivesse se soltado. Andam assim uns cem passos, lado a lado, em silêncio completo. || He said it quietly, but clearly. Your legs go weak, a chill runs down your spine, and for an instant your heart stops. Then it pounds as if it had broken loose. So you walk for a hundred paces, side by side, in complete silence.
+?
+* O que o senhor... quem é assassino? || What do you... who is a murderer? ~ paranoia+6
+  stranger: Você é o assassino. || You are the murderer.
+  - Ele diz com mais firmeza ainda, com um sorriso de triunfo cheio de ódio, e dobra a esquina sem olhar para trás. || He says it still more distinctly, with a smile of hateful triumph, and turns the corner without looking back.
+* Calar-se || Say nothing ~ guilt+6
+  - No cruzamento ele dobra à esquerda. Cinquenta passos adiante se vira e o vê ainda parado no mesmo lugar. Parece que sorri outra vez, com o seu sorriso frio de ódio e de triunfo. || At the crossroads he turns left. Fifty paces on he looks round and sees you still standing in the same place. It seems to you that he smiles again, his cold smile of hatred and triumph.
+eu/exausto: Eu não matei uma pessoa, matei um princípio! O princípio eu matei, mas passar por cima não passei. Fiquei deste lado. Só soube matar. E nem isso, pelo que parece. || It was not a person I killed, it was a principle! I killed the principle, but I did not step over it. I stopped on this side. All I was able to do was kill. And not even that, it seems. ~ guilt+4 pride-3
+log: Um homem que eu nunca tinha visto me chamou de assassino no meio da rua. || A man I had never seen before called me a murderer in the middle of the street.
+
+== svidrigailov | Garret | manha
+when: Quarto dia, ao despertar || Fourth day, on waking
+title: Aranhas || Spiders
+- Você abre os olhos e não sabe se ainda sonha. A porta está aberta, e na soleira há um homem que você nunca viu, olhando para você com atenção. Ele entra, fecha a porta com cuidado, senta-se, apoia as mãos na bengala e o queixo nas mãos. Dez minutos se passam. Uma mosca bate no vidro. || You open your eyes and do not know if you are still dreaming. The door is open, and on the threshold stands a man you have never seen, watching you attentively. He comes in, closes the door carefully, sits down, rests his hands on his cane and his chin on his hands. Ten minutes go by. A fly knocks against the pane.
+eu/desconfiado: Diga, o que o senhor quer? || Well, tell me what you want.
+svidrigailov/aliviado: Eu sabia que o senhor não dormia, que só fingia. Permita que me apresente: Arkádi Ivánovitch Svidrigáilov. || I knew that you were not asleep, but only pretending. Allow me to introduce myself: Arkady Ivanovich Svidrigailov.
+- O nome da carta de sua mãe. O patrão que perseguiu Dúnia sob o próprio teto. A mulher dele, Marfa Petróvna, morreu há pouco. Dizem coisas. || The name in your mother's letter. The employer who pursued Dunya under his own roof. His wife, Marfa Petrovna, died not long ago. People say things.
+svidrigailov/neutro: Vim por dois motivos. Queria conhecê-lo, porque ouvi coisas curiosas a seu respeito. E queria que me ajudasse a ver sua irmã. Uma vez só, na sua presença. || I came for two reasons. I wanted to know you, for I have heard curious things about you. And I hoped you would help me to see your sister. Only once, in your presence.
+?
+* O senhor matou a sua mulher? || Did you kill your wife? ~ pride+3 svidrigailov+3
+  svidrigailov/aliviado: O senhor também ouviu isso? Minha consciência está perfeitamente tranquila. Apoplexia, um banho logo depois do almoço, uma garrafa de vinho. Dei-lhe só duas chicotadas, com um chicotinho, que nem marca deixou. || So you have heard that too? My conscience is perfectly at rest. Apoplexy, a bath right after dinner, a bottle of wine. I struck her only twice, with a riding-switch, which did not even leave a mark.
+* Saia daqui || Get out ~ empathy+3 dunya+4 svidrigailov-3
+  svidrigailov/neutro: O senhor é direto. Mas não se irrite. Olhe para mim: tenho mesmo cara de urso? || You are direct. But do not be angry. Look at me: am I really such a bear?
+* Deixá-lo falar || Let him speak ~ rationalism+4 svidrigailov+5
+  - Ele fala como quem tem o dia inteiro. De tédio, de cartas, de uma prisão por dívidas, de como Marfa Petróvna o comprou por trinta mil rublos. || He talks like a man who has the whole day. Of boredom, of cards, of a debtors' prison, of how Marfa Petrovna bought him for thirty thousand.
+svidrigailov/preocupado: O senhor acredita em fantasmas? || Do you believe in ghosts?
+eu/desconfiado: Que fantasmas? || What ghosts?
+svidrigailov/neutro: Fantasmas comuns. Marfa Petróvna já me visitou três vezes. Vem pela porta, fala de ninharias. Que me esqueci de dar corda no relógio da sala de jantar. || Ordinary ghosts. Marfa Petrovna has visited me three times. She comes in at the door and talks of trifles. That I forgot to wind the dining-room clock.
+svidrigailov/triste: Eu não lhe disse que havia algo em comum entre nós dois? || Did I not say that there was something in common between us? ~ paranoia+4
+eu/raiva: Eu não acredito na vida futura. || I do not believe in a future life.
+svidrigailov/neutro: E se lá houver só aranhas, ou alguma coisa assim? Imaginamos a eternidade como uma ideia impossível de entender, uma coisa enorme, enorme! E por que há de ser enorme? E se for só um quartinho, como um banho de aldeia, coberto de fuligem, com aranhas em todos os cantos, e isso for a eternidade inteira? || And what if there are only spiders there, or something of that sort? We always imagine eternity as an idea beyond our grasp, something vast, vast! But why must it be vast? What if it is just one little room, like a village bath-house, black with soot, with spiders in every corner, and that is all eternity is? ~ dread+6
+eu/medo: E o senhor não consegue imaginar nada mais justo, mais consolador do que isso? || And can you imagine nothing juster, nothing more comforting than that?
+svidrigailov/desconfiado: Mais justo? Quem sabe se não é isso o justo. Eu, por mim, faria exatamente assim. || Juster? How can we tell, perhaps that is just. For my part, I would certainly have made it so.
+- Um frio o atravessa. Ele se levanta, procura o chapéu e, já na porta, conta que Marfa Petróvna deixou três mil rublos para Dúnia. E que ele mesmo lhe oferece dez mil, sem pedir nada em troca. || A chill goes through you. He gets up, looks for his hat and, already at the door, mentions that Marfa Petrovna left Dunya three thousand roubles. And that he himself offers her ten thousand, asking nothing in return.
+?
+* Vou contar a ela || I will tell her ~ empathy+3 #tenthousand
+  svidrigailov/aliviado: Conte. E diga também que eu vou viajar. Talvez para a América. || Do. And tell her too that I am going on a journey. To America, perhaps.
+* Ela não quer nada do senhor || She wants nothing from you ~ dunya+3 pride+2
+  svidrigailov/neutro: Diga assim mesmo. Eu vou viajar, sabe? Uma viagem longa. || Tell her all the same. I am going on a journey, you know. A long one.
+log: Svidrigáilov entrou no meu quarto enquanto eu dormia. Falou de fantasmas e de uma eternidade cheia de aranhas. || Svidrigailov came into my room while I slept. He spoke of ghosts, and of an eternity full of spiders.
+
+== lazarus | Sonya | noite
+when: Quarto dia, no quarto de Sônia || Fourth day, in Sonya's room
+title: O Evangelho de Lázaro || The Raising of Lazarus
+- O quarto parece um celeiro: um canto agudo demais, que foge para o escuro, o outro escandalosamente largo. Papel amarelado, sem cortinas na cama. Numa cadeira torta arde um toco de vela num castiçal amassado. || The room is like a barn: one corner far too sharp, running off into the dark, the other monstrously wide. Yellowed paper, no curtains round the bed. On a crooked chair a candle end burns in a battered candlestick.
+sonya/preocupado: É o senhor! Meu Deus! || It is you! Good God!
+eu/triste: Como você é magra. Que mão! Transparente. Dedos de morta. || How thin you are. What a hand! Transparent. Fingers like a dead woman's.
+- Ela mora aqui para poder sustentar a madrasta e três crianças. O bilhete amarelo está numa gaveta. Você faz as perguntas mais cruéis que conhece, uma atrás da outra, e não sabe por quê. || She lives here so that she can feed her stepmother and three children. The yellow ticket is in a drawer. You ask her the cruellest questions you know, one after another, and you do not know why.
+eu/raiva: Katerina Ivánovna vai morrer logo. E as crianças? E se você adoecer? Com Pólenka, com certeza, vai acontecer a mesma coisa. || Katerina Ivanovna will die soon. And the children? And if you fall ill? With Polenka, no doubt, it will be just the same.
+sonya/choro: Não! Não pode ser! Deus... Deus não vai permitir uma coisa tão horrível! || No! It cannot be! God... God will not allow anything so terrible! ~ sonya-2
+eu/desconfiado: E talvez Deus nem exista. || And perhaps there is no God at all.
+- Ela não consegue responder. Só soluça, com o rosto nas mãos. Passam cinco minutos. Você anda de um lado para outro. Depois se aproxima, põe as mãos nos ombros dela, olha para o rosto molhado... || She cannot answer. She only sobs, her face in her hands. Five minutes pass. You walk up and down. Then you go to her, put your hands on her shoulders, look at the wet face...
+?
+* Curvar-se e beijar-lhe o pé || Bow down and kiss her foot ~ redemption+10 pride-8 sonya+8 #bowed
+  sonya/preocupado: O que o senhor fez? Diante de mim! || What have you done? Before me!
+  eu/choro: Não foi diante de você que me curvei. Eu me curvei diante de todo o sofrimento humano. || It was not to you I bowed down. I bowed down to all human suffering.
+* Pedir perdão pelas perguntas || Ask forgiveness for the questions ~ empathy+7 sonya+6 redemption+5
+  sonya/triste: O senhor não tem culpa. O senhor... é muito infeliz. || It is not your fault. You... are very unhappy.
+* Afastar-se até a janela || Go over to the window ~ pride+4 sonya-2
+  - A janela dá para o canal. Você fica de costas para ela, porque de frente não conseguiria ficar. || The window looks on the canal. You stand with your back to her, because you could not stand it face to face.
+- Sobre a cômoda há um livro. Você passou por ele várias vezes. É o Novo Testamento, em russo, velho, gasto, encadernado em couro. || On the chest of drawers there is a book. You have passed it several times. It is the New Testament, in Russian, old, worn, bound in leather.
+eu/desconfiado: Quem lhe deu isto? || Who gave you this?
+sonya/triste: Lizavieta. Eu pedi. Nós líamos juntas. Ela era justa. Ela verá Deus. || Lizaveta. I asked her. We used to read together. She was a just woman. She will see God. ~ guilt+10 dread+5
+- O nome fica no ar. A velha e esta moça tinham a mesma mulher entre elas, e você a matou porque ela abriu a porta cedo demais. || The name hangs in the air. The old woman and this girl had the same woman between them, and you killed her because she came home too soon.
+eu/exausto: Onde está a história de Lázaro? Leia para mim. || Where is the story of Lazarus? Read it to me.
+sonya/preocupado: Para que o senhor quer? O senhor não acredita... || What do you want it for? You do not believe...
+!candle
++ sonya/neutro: "Estava enfermo um certo Lázaro, de Betânia..." || "Now a certain man was sick, named Lazarus, of Bethany..." ~ sonya+5
++ - A voz dela treme, arrebenta na terceira palavra como uma corda esticada demais, e recomeça. A chama se mantém. Você entende por que ela não queria ler: aquilo era o segredo dela, talvez o único que lhe restava desde menina. || Her voice trembles, breaks at the third word like a string stretched too tight, and begins again. The flame holds. You understand why she did not want to read: this was her secret, perhaps the only one left to her since she was a child.
+x - A chama se apaga, e ela continua no escuro. Sabe tudo de cor. "Estava enfermo um certo Lázaro, de Betânia..." Só depois acende a vela de novo, com os dedos trêmulos. || The flame goes out, and she goes on in the dark. She knows it all by heart. "Now a certain man was sick, named Lazarus, of Bethany..." Only afterwards does she light the candle again, with trembling fingers. ~ redemption+3
+sonya/triste: "Jesus lhe disse: Eu sou a ressurreição e a vida. Quem crê em mim, ainda que esteja morto, viverá. E todo aquele que vive e crê em mim não morrerá jamais. Crês nisto?" || "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live: and whosoever liveth and believeth in me shall never die. Believest thou this?"
+- Ela se aproxima do milagre e a voz ganha um som de metal. Já não lê: anuncia. Também ele, o cego, o descrente, vai ouvir agora, vai crer agora. Ela treme de esperança. || She draws near the miracle and her voice takes on a ring of metal. She is no longer reading: she is proclaiming. He too, the blind one, the unbeliever, will hear it now, will believe now. She is trembling with hope.
+sonya/aliviado: "E, dizendo isto, clamou em alta voz: Lázaro, vem para fora. E o morto saiu..." || "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth. And he that was dead came forth..." ~ redemption+6
+- Ela fecha o livro. O toco de vela já se apaga no castiçal torto, iluminando de leve, naquele quarto miserável, o assassino e a pecadora que se encontraram, tão estranhamente, lendo o livro eterno. || She closes the book. The candle end is dying in the crooked candlestick, dimly lighting, in that wretched room, the murderer and the fallen woman who had come together, so strangely, over the eternal book.
+eu/triste: Hoje eu deixei a minha família. Agora só tenho você. Vamos juntos. || Today I left my family. Now I have only you. Let us go together.
+sonya/preocupado: Ir para onde? || Go where?
+?
+* Se eu vier amanhã, digo quem matou Lizavieta || If I come tomorrow, I will tell you who killed Lizaveta ~ guilt+5 sonya+4 #promise
+  sonya/preocupado: O senhor sabe quem a matou? || You know who killed her?
+  eu/exausto: Sei, e vou lhe dizer. Só a você. Eu a escolhi há muito tempo. || I know, and I will tell you. You alone. I chose you long ago.
+* Preciso quebrar o que é preciso quebrar || What must be broken must be broken ~ pride+4 rationalism+2
+  eu/raiva: Quebrar de uma vez por todas, e só. E tomar o sofrimento sobre si. Você vai entender depois. || Break it once and for all, that is all. And take the suffering on oneself. You will understand later.
+- Do outro lado da porta trancada, no quarto vazio que ninguém aluga, alguém trouxe uma cadeira para ouvir com mais conforto. Svidrigáilov gostou muito da conversa. || On the other side of the locked door, in the empty room that no one rents, someone has brought a chair so as to listen in greater comfort. Svidrigailov enjoyed the conversation very much. ~ #overheard
+log: Sônia leu para mim a ressurreição de Lázaro, no livro que tinha sido de Lizavieta. || Sonya read me the raising of Lazarus, from the book that had been Lizaveta's.
+
+== duel2 | Porfiry | tarde
+when: Quinto dia, no gabinete || Fifth day, in the office
+title: A mariposa e a vela || The Moth and the Candle
+- Fazem-no esperar dez minutos. Ninguém o vigia, ninguém o olha, e isso o assusta mais do que se houvesse guardas. O gabinete tem móveis do Estado, de madeira amarela polida, e no fundo uma porta trancada. || They keep you waiting ten minutes. No one watches you, no one looks at you, and that frightens you more than guards would. The office has government furniture of polished yellow wood and, at the back, a locked door.
+porfiry/aliviado: Ah, meu prezado! Aqui, nos nossos domínios! Sente-se, meu caro. Ou talvez não goste que o chamem de caro assim, à queima-roupa? || Ah, my dear fellow! Here you are, in our domain! Sit down, my good friend. Or perhaps you do not like to be called so, tout court?
+eu/desconfiado: Trouxe o papel sobre o relógio. Se quer me interrogar, interrogue segundo as regras. || I have brought the paper about the watch. If you wish to question me, question me according to the rules.
+- Ele ri, com o corpo inteiro, e corre pelo gabinete com as suas perninhas gordas, uma mão nas costas. Fala de reumatismo, de móveis, de guerras. Você já não sabe se ele é tolo. || He laughs, his whole body shaking, and runs about the office on his fat little legs, one hand behind his back. He talks of rheumatism, of furniture, of wars. You no longer know whether he is a fool.
+porfiry/neutro: Imagine que eu deixe um certo senhor em paz. Não o prendo, não o incomodo. Mas que ele saiba, a cada hora e a cada minuto, que eu sei de tudo. Ele não me foge. Não me foge psicologicamente, he-he! || Suppose I leave a certain gentleman quite alone. I do not arrest him, I do not worry him. But let him know, every hour and every minute, that I know everything. He will not run from me. Psychologically he will not run from me, he-he!
+porfiry/desconfiado: Já viu uma mariposa em volta da vela? Pois ele vai voar em volta de mim. A liberdade vai perder o gosto. Vai pensar demais, vai se enredar sozinho... e entra voando na minha boca. E eu o engulo. || Have you seen a moth round a candle? Well, that is how he will keep circling round me. Freedom will lose its savour. He will brood, he will weave a tangle round himself... and fly straight into my mouth. And I will swallow him. ~ dread+10
+!duel
++ - Você não diz uma palavra. O coração bate como um martelo, a saliva seca nos lábios, e você se cala. É a melhor tática: quem precisa falar é ele. || You do not say a word. Your heart beats like a hammer, the foam is dry on your lips, and you hold your tongue. It is the best policy: it is he who needs to talk. ~ rationalism+6 porfiry+6 suspicion-5
++ porfiry/triste: O senhor está pálido, meu caro. Falta ar? Abro a janela? || You are pale, my dear fellow. Is it the air? Shall I open the window?
+x eu/raiva: Porfíri Petróvitch! Vejo claramente que o senhor suspeita de mim pelo assassinato da velha! Se tem o direito de me prender, prenda! Mas não admito que riam na minha cara! || Porfiry Petrovich! I see clearly that you suspect me of the old woman's murder! If you have the right to arrest me, then arrest me! But I will not be laughed at to my face! ~ suspicion+7 paranoia+4
+x porfiry/preocupado: Meu Deus, mais baixo! Vão ouvir! O que diremos a eles? || Good heavens, lower! They will hear! What should we tell them?
+{blood}porfiry/desconfiado: Eu sei como o senhor foi alugar o apartamento, já de noite, e puxou a sineta, e perguntou pelo sangue. Assim o senhor acaba perdendo o juízo, meu caro. || I know how you went to take the flat, when it was dark, and rang the bell, and asked about the blood. You will drive yourself out of your mind like that, my dear fellow. ~ suspicion+3
+{!blood}porfiry/desconfiado: Eu sei daquela sineta, meu caro. Três vezes o senhor puxou. Assim acaba perdendo o juízo. || I know about that bell, my dear fellow. Three times you rang it. You will drive yourself out of your mind like that. ~ suspicion+2
+porfiry/aliviado: Mas tenho uma surpresinha para o senhor. Está ali, atrás daquela porta. Tranquei para não fugir. || But I have a little surprise for you. It is there, behind that door. I locked it in so that it should not run away.
+?
+* Abra essa porta! || Open that door! ~ pride+4 dread+6
+  eu/raiva: Mentira! Não há ninguém! O senhor quer que eu me traia! || You are lying! There is no one! You want me to betray myself!
+  porfiry/desconfiado: Mais do que já se traiu, meu caro, é impossível. || More than you already have, my dear fellow, is impossible.
+* Não quero ver || I do not want to see ~ paranoia+5
+  porfiry/triste: Não quer? Pois todos querem saber o que há atrás das portas. || You do not? And yet everyone wants to know what is behind a door.
+- E então acontece uma coisa que nem você nem Porfíri poderiam prever. Barulho no corredor, uma luta de dois segundos, e pela outra porta entra um homem muito pálido, jovem, vestido como gente do povo, com os olhos fixos em ninguém. É Nikolai, um dos pintores. || And then something happens that neither you nor Porfiry could have foreseen. A noise in the corridor, a struggle of two seconds, and through the other door comes a very pale man, young, dressed like a workman, his eyes fixed on no one. It is Nikolai, one of the painters. ~ sfx_porta_abre
+- Ele se ajoelha. || He falls to his knees. ~ suspicion-25
+nikolai: Eu sou culpado! O pecado é meu! Eu sou o assassino! || I am guilty! Mine is the sin! I am the murderer!
+porfiry/raiva: O quê? O que é isso? Quem você matou? || What? What is this? Whom did you kill?
+nikolai: Aliôna Ivánovna e a irmã dela, Lizavieta Ivánovna. Com um machado. Me deu uma escuridão. || Alyona Ivanovna and her sister, Lizaveta Ivanovna. With an axe. A darkness came over me.
+- Dez segundos de silêncio. Porfíri se perdeu completamente. Olha para Nikolai, olha para você, e tenta empurrá-lo para fora. || Ten seconds of silence. Porfiry has lost his head completely. He looks at Nikolai, looks at you, and tries to hurry you out.
+?
+* E a surpresinha, o senhor não mostra? || And the little surprise, will you not show it to me? ~ pride+5 porfiry+4 suspicion-6
+  porfiry/aliviado: E os seus dentinhos estão batendo, he-he! O senhor é um homem irônico. Até mais ver. || And your own teeth are chattering, he-he! You are an ironical person. Until we meet again.
+* Este homem não matou ninguém || This man has killed no one ~ redemption+8 empathy+6 guilt+6 suspicion+4 porfiry+6
+  - Você ouve a própria voz e não a reconhece. Porfíri vira a cabeça devagar. Pela primeira vez, as pestanas brancas não piscam. || You hear your own voice and do not recognise it. Porfiry turns his head slowly. For the first time the white lashes do not blink.
+* Sair depressa || Leave quickly ~ suspicion-3 dread-6
+  porfiry/neutro: Vamos nos ver de novo, com certeza. O homem propõe... || We shall certainly see each other again. Man proposes...
+- Em casa, a porta se abre sozinha. É o homem do roupão, o que o chamou de assassino. Ele se curva até tocar o chão com o dedo. Estava no portão da velha quando você tocou a sineta. Só isso. Não sabe nada, não viu nada. || At home, the door opens by itself. It is the man in the robe, the one who called you a murderer. He bows until his finger touches the floor. He was at the old woman's gate when you rang the bell. That is all. He knows nothing, he saw nothing.
+stranger: Perdoe-me pela calúnia e pela maldade. || Forgive me for my slander and my evil thoughts.
+eu/aliviado: Deus perdoará. Então não têm nada além dessa psicologia, que é uma faca de dois gumes. Agora ainda vamos lutar. || God will forgive. So they have nothing but this psychology, and that cuts both ways. Now we shall make a fight of it. ~ suspicion-4 pride+3
+log: Nikolai, o pintor, confessou o meu crime diante de mim. || Nikolai, the painter, confessed my crime in front of me.
+
+== confession | Sonya | noite
+when: Quinto dia, no quarto de Sônia || Fifth day, in Sonya's room
+title: Adivinhe || Guess
+- Você para diante da porta com uma pergunta estranha: é preciso dizer quem matou Lizavieta? E sente, ao mesmo tempo, que não só é preciso, como é impossível adiar por um minuto sequer. Não sabe por que é impossível. Apenas sente. || You stop at the door with a strange question: must you tell her who killed Lizaveta? And you feel, at the same time, not only that you must, but that it is impossible to put it off even for a minute. You do not know why it is impossible. You only feel it.
+{luzhin_defended}sonya/aliviado: O que teria sido de mim sem o senhor! Ele queria que me levassem presa... || What would have become of me without you! He wanted them to take me to prison...
+sonya/preocupado: O senhor está pálido. Aconteceu alguma coisa? || You are pale. Has something happened?
+{promise}eu/exausto: Ontem eu disse que, se viesse hoje, lhe diria quem matou Lizavieta. || Yesterday I told you that if I came today I would tell you who killed Lizaveta.
+{!promise}eu/exausto: Eu sei quem matou Lizavieta. || I know who killed Lizaveta.
+sonya/preocupado: Como o senhor sabe? Encontraram... ele? || How do you know? Have they found... him?
+eu/triste: Não, não encontraram. Eu sou muito amigo dele. Ele não queria matar Lizavieta. Matou sem querer. Queria matar a velha, quando estivesse sozinha. E Lizavieta entrou... || No, they have not found him. I am a great friend of his. He did not mean to kill Lizaveta. He killed her by accident. He meant to kill the old woman, when she was alone. And then Lizaveta came in...
+- Passa um minuto terrível. Vocês dois se olham. || A terrible minute passes. You look at each other.
+?
+* Você não consegue adivinhar? Olhe bem para mim. || Can you not guess? Take a good look. ~ @truth #told guilt+5
+  - Assim que você diz isso, uma sensação conhecida gela a sua alma. Você olha para Sônia e vê, no rosto dela, o rosto de Lizavieta: a mão erguida para a frente, o mesmo susto de criança que se afasta sem tirar os olhos do que a assusta. || As soon as you say it, a familiar sensation freezes your soul. You look at Sonya and see, in her face, Lizaveta's face: the hand held out in front, the same fright of a child who backs away without taking its eyes off what frightens it.
+  sonya/choro: Meu Deus! || Good God!
+  - Ela cai sobre a cama. Um instante depois se levanta, corre até você, segura as suas mãos e, sem saber o que faz, abraça-o e aperta-o com força. || She falls on the bed. A moment later she gets up, runs to you, seizes your hands and, not knowing what she does, throws her arms round you and holds you tight.
+  sonya/choro: O que o senhor fez, o que fez consigo mesmo! Não há ninguém, ninguém no mundo inteiro mais infeliz do que o senhor agora! || What have you done, what have you done to yourself! There is no one, no one in the whole world unhappier than you now!
+  - Um sentimento que você não conhecia há muito tempo inunda a sua alma e a amolece de uma vez. Você não resiste. Duas lágrimas ficam presas nas pestanas. || A feeling long unfamiliar floods your soul and softens it at once. You do not struggle. Two tears hang on your lashes. ~ redemption+8 dread-15
+  eu/choro: Então você não vai me deixar, Sônia? || Then you will not leave me, Sonya?
+  sonya/triste: Não, não, nunca, em lugar nenhum! Vou com você para a Sibéria! || No, no, never, nowhere! I will go with you to Siberia!
+* Não consigo. Esqueça o que eu disse. || I cannot. Forget what I said. ~ paranoia+5 dread+10 sonya+2
+  - Você se levanta e se senta de novo. A palavra não sai. Sônia não pergunta. Fica olhando para você com tanta pena que é pior do que se soubesse. || You get up and sit down again. The word will not come. Sonya does not ask. She looks at you with such pity that it is worse than if she knew.
+  sonya/triste: Quando puder, o senhor vem. Eu espero. || When you are able, you will come. I will wait.
+{truth}sonya/triste: Mas como, como o senhor pôde? Estava com fome? Foi para ajudar a sua mãe? || But how, how could you? Were you hungry? Was it to help your mother?
+{truth}?
+* {truth}Eu quis ser um Napoleão || I wanted to become a Napoleon ~ pride+3 rationalism+3
+  eu/exausto: Eu me perguntei: e se Napoleão estivesse no meu lugar, sem Toulon, sem Egito, sem nada, só uma velha ridícula que era preciso matar para tirar o dinheiro do baú? Ele nem entenderia que houvesse no que pensar. || I asked myself: what if Napoleon had been in my place, with no Toulon, no Egypt, nothing but some ridiculous old woman who had to be killed to get money from her trunk? He would not even have understood that there was anything to think about.
+  sonya/preocupado: É melhor me dizer direito, sem exemplos. || You had better tell me straight out, without examples.
+* {truth}Eu só quis ousar || I only wanted to have the daring ~ guilt+6 redemption+4
+  eu/choro: Não matei para ajudar minha mãe. Bobagem! Não matei para ser benfeitor da humanidade. Simplesmente matei. Por mim, só por mim. Eu precisava saber se era um piolho, como todos, ou um homem. Se tremia ou se tinha o direito. || I did not kill to help my mother. Nonsense! I did not kill to become a benefactor of mankind. I simply killed. For myself, for myself alone. I needed to find out whether I was a louse like everybody else, or a man. Whether I am a trembling creature or whether I have the right.
+  sonya/choro: Matar? O direito de matar? || To kill? The right to kill?
+  eu/choro: E eu matei a velha? Matei a mim mesmo, e não a velha! || Was it the old woman I killed? I killed myself, not the old woman!
+{truth}eu/exausto: E agora, o que eu faço? Diga! || Well, what am I to do now? Tell me!
+{truth}- Ela se levanta de um salto. Os olhos, até então cheios de lágrimas, de repente brilham. || She jumps up. Her eyes, until now full of tears, suddenly shine.
+{truth}sonya/raiva: Vá agora, neste minuto, pare na encruzilhada, curve-se, beije primeiro a terra que você manchou, depois curve-se para o mundo inteiro, para os quatro lados, e diga a todos em voz alta: eu matei! Então Deus lhe dará a vida outra vez. Você vai? Vai? || Go at once, this very minute, stand at the crossroads, bow down, first kiss the earth which you have defiled, and then bow down to all the world, to all four sides, and say to everyone aloud: I have killed! Then God will send you life again. Will you go? Will you go? ~ redemption+5
+log: Fui dizer a Sônia quem matou Lizavieta. || I went to tell Sonya who killed Lizaveta.
+
+== visit | Garret | manha
+when: Sexto dia, uma visita || Sixth day, a visitor
+title: Quem matou? || Who Is the Murderer?
+- Você abre a porta para sair e dá de cara com Porfíri Petróvitch. Ele vinha entrando. Por um instante você fica como uma estátua. Estranhamente, não se assusta muito. Talvez seja o desenlace. || You open the door to go out and run straight into Porfiry Petrovich. He was on his way in. For a moment you stand like a statue. Strangely, you are not much afraid. Perhaps this is the end of it.
+porfiry/neutro: Não esperava visita, Rodion Románovitch. Ia passando e pensei: por que não fazer uma visita de cinco minutos? Estava de saída? Não o prendo. Só um cigarrinho, se permite. || You did not expect a visitor, Rodion Romanovich. I was passing by and thought: why not go in for five minutes? Were you going out? I will not keep you. Only one cigarette, if you allow me.
+- Ele fuma. O rosto, que você só viu rir, está sério, quase triste. Você nunca o viu assim nem suspeitou que pudesse ficar assim. || He smokes. The face, which you have only ever seen laughing, is serious, almost sad. You have never seen it so, nor suspected that it could be so.
+porfiry/triste: Vim me explicar. Eu o tratei mal. Eu o fiz sofrer muito, Rodion Románovitch. E não sou um monstro. Entendo o que é para um homem ter de carregar tudo isso: um homem infeliz, mas orgulhoso, imperioso e impaciente, principalmente impaciente! || I have come to explain myself. I treated you badly. I caused you much suffering, Rodion Romanovich. And I am not a monster. I understand what it is for a man to have to bear all this: a man who is unhappy, but proud, imperious and impatient, above all impatient! ~ porfiry+4
+porfiry/preocupado: Quanto ao Nikolai, não, meu caro, não é ele. É um fantasista, um rapaz do campo, de família de crentes antigos. Quis "tomar o sofrimento sobre si". Sabe o que significa para essa gente sofrer? Não por alguém, mas simplesmente porque é preciso sofrer. || As for Nikolai, no, my dear fellow, it is not he. He is a dreamer, a country lad, from a family of Old Believers. He wanted to "take his suffering". Do you know what suffering means to these people? Not for someone's sake, but simply because one must suffer.
+porfiry/desconfiado: Este é um caso fantástico, sombrio, um caso moderno, do nosso tempo, em que o coração do homem se turvou. Aqui há sonhos tirados de livros, um coração irritado por teorias. Matou duas pessoas em nome de uma teoria. Matou e não soube levar o dinheiro, e o que levou escondeu debaixo de uma pedra. || This is a fantastic, gloomy business, a modern case, of our own time, when the heart of man is troubled. Here we have bookish dreams, a heart unhinged by theories. He killed two people for the sake of a theory. He killed and could not even take the money, and what he did manage to take he hid under a stone.
+eu/panico: Então... quem... matou? || Then... who... is the murderer?
+- Porfíri se recosta na cadeira, como se a pergunta o surpreendesse. || Porfiry leans back in his chair, as if the question surprised him.
+porfiry/neutro: Como, quem matou? Foi o senhor, Rodion Románovitch! O senhor é o assassino. || Who is the murderer? Why, you, Rodion Romanovich! You are the murderer. ~ dread+15 sfx_coracao
+- Ele disse isso quase num sussurro, com uma voz de completa convicção. Você salta do sofá, fica de pé alguns segundos e se senta de novo, sem uma palavra. || He said it almost in a whisper, in a voice of complete conviction. You leap from the sofa, stand for a few seconds and sit down again, without a word.
+?
+* Não fui eu || It was not I ~ rationalism+3 porfiry-3 suspicion+3
+  eu/panico: Não fui eu que matei. || It was not I who killed her.
+  porfiry/triste: Foi, sim, foi o senhor, e mais ninguém. || No, it was you, you and no one else.
+* Então por que não me prende? || Then why do you not arrest me? ~ pride+4 porfiry+3
+  porfiry/neutro: Porque não me convém. Lá o senhor teria sossego. E porque não tenho provas, só essa psicologia. Mas vou prendê-lo. Vim lhe dizer isso antes, contra os meus próprios interesses. || Because it is not to my advantage. In there you would be at peace. And because I have no proof, only this psychology. But I shall arrest you. I have come to tell you so beforehand, against my own interest.
+* Calar-se || Say nothing ~ guilt+6 porfiry+4 redemption+3
+  - Ele espera. O silêncio dura uns dez minutos, e nenhum dos dois o quebra. Porfíri passa os dedos pelo cabelo e olha para a janela, como se dissesse: tenho tempo. || He waits. The silence lasts some ten minutes, and neither of you breaks it. Porfiry runs his fingers through his hair and looks at the window, as if to say: I have time.
+porfiry/preocupado: Venha confessar, e eu lhe consigo uma redução da pena. Juro. Não despreze a vida, meu caro! Ainda há muita pela frente. || Come and confess, and I will get you a lighter sentence. I swear it. Do not disdain life, my dear fellow! You have a great deal of it still before you.
+porfiry/triste: O senhor inventou uma teoria e se envergonhou de que ela falhou, de que não saiu nada original. Saiu uma coisa vil, é verdade. Mas o senhor não é um canalha sem esperança. Seja um sol, e todos o verão. O sol, antes de tudo, tem de ser sol. || You made up a theory and were ashamed that it broke down, that it turned out not at all original. It turned out base, that is true. But you are not a hopeless scoundrel. Be the sun, and all will see you. The sun has before all to be the sun. ~ redemption+6
+eu/desconfiado: E o senhor, quem é? Que profeta é o senhor? || And you, who are you? What sort of prophet are you?
+porfiry/triste: Quem sou eu? Um homem acabado, só isso. Um homem que talvez sinta e compreenda, que talvez até saiba alguma coisa, mas já acabado. O senhor é outra história. Para o senhor, Deus preparou uma vida. || Who am I? I am a man who is finished, that is all. A man perhaps of feeling and sympathy, maybe of some knowledge too, but quite finished. With you it is another matter. For you God has prepared a life.
+{pact}?
+* {pact}E se ninguém jamais souber? || And if no one ever knows? ~ rationalism+2
+  porfiry/desconfiado: O senhor me propõe um silêncio de dois. Sabe o que é isso, Rodion Románovitch? É carregarmos os dois, até o fim. Eu acabado, e o senhor também. Pense bem, e venha ao meu gabinete. || You are offering me a silence for two. Do you know what that is, Rodion Romanovich? It means that we both carry it, to the end. I finished, and you too. Think it over, and come to my office.
+* {pact}Fico com um dia ou dois || I will take my day or two
+porfiry/neutro: Dou-lhe um dia ou dois para passear. Reze a Deus, meu caro. E, se nesse tempo a noite parecer comprida demais, lembre-se do que eu disse do sol. || I give you a day or two to walk about. Pray to God, my dear fellow. And if in that time the night should seem too long, remember what I said about the sun.
+- Ele sai um pouco curvado, evitando olhar para você. Da janela, você espera que ele dobre a rua. || He goes out a little stooped, avoiding your eyes. From the window you wait until he has turned the corner.
+log: Porfíri veio ao meu quarto e disse o que sabia: "O senhor é o assassino." Deu-me um dia ou dois. || Porfiry came to my room and said what he knew: "You are the murderer." He gave me a day or two.
+
+== tavern6 | Tavern | tarde
+when: Sexto dia, numa taberna da Sennáia || Sixth day, in a tavern off the Haymarket
+title: O homem atrás da parede || The Man Behind the Wall
+- Você ia procurá-lo em outro lugar e ergueu os olhos para esta janela por acaso. Ele estava ali, de cachimbo na boca, tentando não ser visto. Uma garrafa de champanhe, um menino com um realejo, uma moça de saia listrada cantando uma canção de criado. || You were going to look for him elsewhere and raised your eyes to this window by chance. There he sat, a pipe in his mouth, trying not to be seen. A bottle of champagne, a boy with a hand-organ, a girl in a striped skirt singing some servants' song.
+svidrigailov/aliviado: Que coincidência! Embora eu lhe tenha dito, eu mesmo, onde me encontrar. O senhor esqueceu, mas os pés se lembraram. || What a coincidence! Although I told you myself where to find me. You forgot, but your feet remembered.
+{overheard}svidrigailov/desconfiado: A madame Resslich me aluga um quarto ao lado do de Sófia Semiónovna. A parede é fina. Que conversa interessante! Levei até uma cadeira. || Madame Resslich lets me a room next to Sofya Semyonovna's. The wall is thin. What an interesting conversation! I even brought a chair. ~ suspicion+3 dread+8
+eu/raiva: Se o senhor pretende usar o que sabe para chegar à minha irmã, eu o mato antes que me prendam. || If you mean to use what you know to get at my sister, I will kill you before they lock me up.
+svidrigailov/neutro: Se está tão convencido de que não se pode ouvir atrás das portas, mas se pode partir a cabeça de velhinhas com o que estiver à mão, fuja depressa para a América! Talvez ainda dê tempo. Eu pago a viagem. || If you are so sure that one must not listen at doors, but that one may crack old women's skulls with whatever comes to hand, then run off quickly to America! There may still be time. I will pay for the journey.
+?
+* O que o senhor quer de mim? || What do you want from me? ~ rationalism+3
+  svidrigailov/triste: Do senhor? Nada. Eu mesmo esperava que o senhor me dissesse alguma coisa nova. Veja o tamanho da minha pobreza. || From you? Nothing. I was rather hoping you would tell me something new. You see how badly off I am.
+* O senhor não teme a morte? || Are you not afraid of death? ~ empathy+3 svidrigailov+4 dread+3
+  svidrigailov/medo: Por favor, não fale disso. É uma fraqueza imperdoável, eu sei, mas tenho medo da morte e não gosto que falem dela. Sabe que sou um pouco místico? || Please, do not speak of it. It is an unpardonable weakness, I know, but I am afraid of death and do not like people to talk of it. Do you know that I am something of a mystic?
+* Fique longe de Dúnia || Keep away from Dunya ~ dunya+4 pride+3 svidrigailov-3 #warned
+  svidrigailov/desconfiado: Sua irmã tem pena de mim. E, quando o coração de uma moça sente pena, isso é o mais perigoso para ela. || Your sister pities me. And when a girl's heart is moved to pity, that is the most dangerous thing for her.
+- Ele olha o relógio e se levanta. Há nele uma pressa nova, uma espécie de alegria inquieta. No cruzamento, dá-lhe as costas e toma o caminho da pensão de Dúnia. || He looks at his watch and gets up. There is a new haste in him, a kind of uneasy gaiety. At the crossing he turns his back on you and takes the road to Dunya's lodgings. ~ open:Lodging #svidloose
+log: Svidrigáilov ouviu tudo através da parede. Falou em América. || Svidrigailov heard everything through the wall. He spoke of America.
+
+== mother | Pulcheria | chuva
+when: Sétimo dia, na pensão || Seventh day, at the lodgings
+title: A bênção || The Blessing
+- Sua roupa está suja e rasgada de uma noite inteira de chuva. Você andou sozinho por não sabe onde, a noite toda, à beira da água, e ao amanhecer tinha se decidido. Dúnia não está. Sua mãe abre a porta e, primeiro, fica muda de alegria. || Your clothes are dirty and torn from a whole night of rain. You walked alone, you do not know where, all night, beside the water, and by dawn you had made up your mind. Dunya is out. Your mother opens the door and at first is speechless with joy.
+pulcheria/aliviado: Você veio, enfim! Não se zangue, Ródia, por eu receber você assim, com lágrimas. Estou rindo, não chorando. || Here you are at last! Do not be angry, Rodya, that I welcome you like this, with tears. I am laughing, not crying.
+pulcheria/neutro: Estou lendo o seu artigo pela terceira vez. Dmítri Prokófitch me trouxe. Eu não entendo muita coisa, mas vejo que você é um dos primeiros da nossa ciência. E pensavam que você estava louco! || I am reading your article for the third time. Dmitri Prokofich brought it. There is much I do not understand, but I can see that you are one of the first men in our world of learning. And they thought you were mad! ~ guilt+6
+- Você pega a revista. Sente, por um instante, aquele prazer agridoce que todo autor sente ao se ver impresso pela primeira vez. Depois lê algumas linhas, e uma angústia terrível lhe aperta o coração. || You take the magazine. For a moment you feel that bitter-sweet pleasure every author feels at seeing himself in print for the first time. Then you read a few lines, and a terrible anguish wrings your heart.
+eu/triste: Mamãe, aconteça o que acontecer, ouça a senhora o que ouvir de mim, digam o que disserem, a senhora vai me amar como agora? || Mother, whatever happens, whatever you hear about me, whatever you are told, will you always love me as you do now?
+pulcheria/preocupado: Ródia, o que você tem? Como pode me perguntar isso? E quem vai me dizer alguma coisa de você? Eu não acredito em ninguém. || Rodya, what is the matter with you? How can you ask me such a question? And who will tell me anything about you? I should not believe anyone.
+?
+* Dizer que sempre a amou || Tell her that you have always loved her ~ redemption+8 pulcheria+10 empathy+6
+  eu/choro: Vim dizer que sempre a amei, e estou contente por estarmos sozinhos, até por Dúnia não estar. Vim dizer que o seu filho a ama agora mais do que a si mesmo. || I came to tell you that I have always loved you, and I am glad that we are alone, even glad that Dunya is out. I came to tell you that your son loves you now more than himself.
+* Pedir que reze por você || Ask her to pray for you ~ redemption+6 pride-5 pulcheria+6
+  eu/triste: Ajoelhe-se e reze por mim. A sua oração talvez chegue lá. || Kneel down and pray for me. Your prayer perhaps will reach there.
+* Mentir que vai viajar || Lie that you are going on a journey ~ rationalism+2 pulcheria+3
+  eu/exausto: Vou embora por um tempo. Um emprego, longe daqui. || I am going away for a while. A post, a long way from here.
+- Ela o abraça e chora baixinho. Já entendeu há muito tempo que uma grande desgraça se prepara para o filho. Só não pergunta. Faz o sinal da cruz sobre você, e outra vez, e outra. || She embraces you and weeps softly. She has understood for a long time that some great misfortune is in store for her son. Only, she does not ask. She makes the sign of the cross over you, and again, and again.
+pulcheria/choro: Não é para sempre? Ainda não é para sempre? Você vem amanhã? || It is not for ever? Not for ever yet? You will come tomorrow?
+eu/choro: Venho, venho. Adeus. || I will, I will. Goodbye. ~ dread-10
+log: Despedi-me da minha mãe. Ela não perguntou nada. || I said goodbye to my mother. She did not ask anything.
+
+== cross | Sonya | chuva
+when: Sétimo dia, ao cair da tarde || Seventh day, as evening falls
+title: A cruz de cipreste || The Cypress Cross
+- Sônia e Dúnia esperaram você o dia inteiro, juntas, com medo de que tivesse escolhido outro fim. Quando você entra, só Sônia está ali. Ela dá um grito de alegria. Depois olha o seu rosto e fica pálida. || Sonya and Dunya waited for you all day, together, fearing you might have chosen another end. When you come in, only Sonya is there. She gives a cry of joy. Then she looks at your face and turns pale.
+{truth}eu/exausto: Sim, vim buscar as suas cruzes, Sônia. Foi você que me mandou para a encruzilhada. Por que, agora que chegou a hora, você tem medo? || Yes, I have come for your crosses, Sonya. It was you who told me to go to the crossroads. Why, now that it has come to it, are you frightened?
+{truth}- Sem uma palavra, ela tira da gaveta duas cruzes, uma de cipreste e outra de cobre. Persigna-se, persigna você, e pendura no seu peito a de cipreste. || Without a word she takes two crosses from the drawer, one of cypress and one of copper. She crosses herself, crosses you, and hangs the cypress one on your breast. ~ give:Cypress redemption+6
+{truth}eu/triste: Então isto é o símbolo de que tomo a cruz sobre mim. Como se até agora eu tivesse sofrido pouco! A de cobre é a de Lizavieta. Você a usa. || So this is the symbol of my taking up the cross. As if I had not suffered much till now! The copper one is Lizaveta's. You will wear it.
+{truth}sonya/choro: Faça o sinal da cruz, reze ao menos uma vez. || Cross yourself, pray at least once.
+{!truth}eu/exausto: Sônia, vim lhe dizer uma coisa. Eu devia ter dito há dois dias. || Sonya, I have come to tell you something. I ought to have told you two days ago.
+{!truth}?
+* {!truth}Fui eu que matei Lizavieta || It was I who killed Lizaveta ~ @truth #told redemption+6
+  sonya/choro: Eu sabia. Desde ontem eu sabia, e pedi a Deus que não fosse. O que o senhor fez consigo mesmo! || I knew. Since yesterday I have known, and I prayed to God that it was not so. What have you done to yourself!
+  - Ela tira do próprio peito uma cruz simples, de cipreste, e a pendura no seu. "Vamos sofrer juntos, e juntos vamos carregar a cruz." || She takes a simple cypress cross from her own breast and hangs it on yours. "We will go to suffer together, and together we will bear our cross."
+* {!truth}Só vim me despedir || I only came to say goodbye ~ sonya+3 dread+6
+  sonya/triste: Vá com Deus. Eu vou rezar pelo senhor. E por ela. || God be with you. I will pray for you. And for her.
+?
+* Ir sozinho || Go alone ~ pride+4
+  eu/raiva: O que você está fazendo? Aonde vai? Fique, fique! Eu vou sozinho. Para que uma procissão? || What are you doing? Where are you going? Stay here, stay! I will go alone. What is the use of a procession?
+  - Você já está na escada quando lembra que nem se despediu dela. || You are already on the stairs when you remember that you did not even say goodbye.
+* Deixar que ela venha atrás || Let her follow ~ sonya+6 redemption+4
+  - Ela põe o xale verde, aquele que serve para tudo, e caminha uns cinquenta passos atrás de você. Você sabe, sem se virar, que ela agora irá com você até o fim do mundo. || She puts on the green shawl, the one that serves for everything, and walks some fifty paces behind you. You know, without turning round, that she will now go with you to the ends of the earth.
+log: Sônia pendurou no meu peito a sua cruz. Falta a praça. || Sonya hung her cross on my breast. Only the square remains.

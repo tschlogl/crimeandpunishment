@@ -2,40 +2,51 @@
  "start": ["Garret", "Stairwell", "Courtyard"],
  "days": {
   "1": [
-   {"id": "d1_raz", "kind": "talk", "who": ["Razumikhin"], "until": 0, "opens": ["Haymarket"], "pt": ["Falar com Razumíkhin", "Ele está no seu quarto e só vai embora à tarde."], "en": ["Talk to Razumikhin", "He is in your room and leaves by afternoon."]},
-   {"id": "d1_square", "kind": "visit", "loc": "Haymarket", "opens": ["Tavern", "Bridge"], "pt": ["Descer até a Praça Sennáia", "Você precisa saber o que a cidade anda dizendo."], "en": ["Go down to Haymarket Square", "You need to know what the city is saying."], "log": ["Na praça só se fala da velha usurária. Alguém jura que os pintores do prédio foram presos.", "The square talks of nothing but the old pawnbroker. Someone swears the painters were arrested."]},
-   {"id": "d1_tavern", "kind": "visit", "loc": "Tavern", "opens": ["Katerina"], "pt": ["Ouvir as conversas da taberna", "Os jornais e os bêbados sabem mais do que a polícia."], "en": ["Listen to the tavern talk", "Newspapers and drunkards know more than the police."], "log": ["Na taberna contam que Marmeládov caiu sob uma carruagem. Deixou viúva e três crianças sem um copeque.", "In the tavern they say Marmeladov fell beneath a carriage. He left a widow and three children without a kopek."]},
+   {"id": "d1_raz", "kind": "talk", "who": ["Razumikhin"], "until": 0, "opens": ["Haymarket", "Police Station"], "pt": ["Falar com Razumíkhin", "Ele está no seu quarto e só vai embora à tarde."], "en": ["Talk to Razumikhin", "He is in your room and leaves by afternoon."]},
+   {"id": "d1_summons", "kind": "visit", "loc": "Police Station", "scene": "summons", "opens": ["Tavern", "Bridge"], "pt": ["Atender à intimação da delegacia", "Um papel dobrado, trazido pelo porteiro. Não dizem o motivo."], "en": ["Answer the police summons", "A folded paper, brought by the porter. It does not say why."]},
    {"id": "d1_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Chega por hoje. Espere a noite no seu quarto."], "en": ["Go back to your room and sleep", "Enough for today. Wait for night in your room."]}
   ],
   "2": [
-   {"id": "d2_family", "kind": "talk", "who": ["Pulcheria", "Dunya"], "opens": ["Pulcheria"], "pt": ["Receber sua mãe e Dúnia", "Elas acabam de chegar à cidade."], "en": ["Meet your mother and Dunya", "They have just arrived in the city."]},
-   {"id": "d2_katerina", "kind": "talk", "who": ["Katerina"], "opens": ["Apartment Building"], "pt": ["Visitar a viúva de Marmeládov", "Katerina Ivánovna está sozinha com as crianças."], "en": ["Visit Marmeladov's widow", "Katerina Ivanovna is alone with the children."]},
-   {"id": "d2_scene", "kind": "visit", "loc": "Apartment Building", "opens": [], "pt": ["Voltar ao prédio da usurária", "Suas pernas o levam até lá. Você não sabe por quê."], "en": ["Return to the pawnbroker's building", "Your legs carry you there. You do not know why."], "log": ["Você puxou a sineta. O mesmo som de lata. Um porteiro perguntou seu nome, e você o disse.", "You pulled the bell. The same tinny sound. A porter asked your name, and you gave it."]},
+   {"id": "d2_zametov", "kind": "visit", "loc": "Tavern", "scene": "zametov", "opens": ["Apartment Building", "Pawnbroker"], "pt": ["Ler os jornais na taberna", "Você precisa saber o que eles sabem."], "en": ["Read the newspapers at the tavern", "You need to know what they know."]},
+   {"id": "d2_scene", "kind": "visit", "loc": "Apartment Building", "scene": "bell", "opens": [], "pt": ["Voltar ao prédio da usurária", "Suas pernas o levam até lá. Você não sabe por quê."], "en": ["Return to the pawnbroker's building", "Your legs carry you there. You do not know why."]},
+   {"id": "d2_family", "kind": "visit", "loc": "Garret", "scene": "family", "opens": ["Pulcheria"], "pt": ["Voltar para casa", "Há luz debaixo da sua porta."], "en": ["Go home", "There is light under your door."], "from": 2},
    {"id": "d2_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "A noite espera."], "en": ["Go back to your room and sleep", "Night is waiting."]}
   ],
   "3": [
-   {"id": "d3_police", "kind": "talk", "who": ["Ilya", "Volkov"], "opens": ["Porfiry"], "pt": ["Atender à intimação da delegacia", "Procure o escrivão Iliá ou o oficial Volkov."], "en": ["Answer the police summons", "Find the clerk Ilya or Officer Volkov."]},
-   {"id": "d3_porfiry", "kind": "talk", "who": ["Porfiry"], "opens": [], "pt": ["Conhecer Porfíri Petróvitch", "O juiz de instrução leu o seu artigo e quer conversar."], "en": ["Meet Porfiry Petrovich", "The magistrate has read your article and wants to talk."]},
+   {"id": "d3_porfiry", "kind": "visit", "loc": "Porfiry", "scene": "article", "opens": ["Porfiry"], "pt": ["Conhecer Porfíri Petróvitch", "O juiz de instrução leu o seu artigo e quer conversar."], "en": ["Meet Porfiry Petrovich", "The magistrate has read your article and wants to talk."]},
+   {"id": "d3_murderer", "kind": "visit", "loc": "Courtyard", "scene": "murderer", "opens": [], "pt": ["Voltar para casa pelo pátio", "O porteiro disse que alguém andou perguntando por você."], "en": ["Go home through the yard", "The porter says someone has been asking for you."]},
    {"id": "d3_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "O riso dele ainda está nos seus ouvidos."], "en": ["Go back to your room and sleep", "His laugh is still in your ears."]}
   ],
   "4": [
-   {"id": "d4_sonya", "kind": "talk", "who": ["Sonya"], "opens": ["Sonya"], "pt": ["Atender ao chamado de Sônia", "Ela quer agradecer pelo que você fez à família."], "en": ["Answer Sonya's call", "She wants to thank you for what you did for her family."]},
-   {"id": "d4_raz", "kind": "talk", "who": ["Razumikhin"], "opens": [], "pt": ["Confiar a família a Razumíkhin", "Alguém precisa cuidar delas quando você não puder."], "en": ["Entrust your family to Razumikhin", "Someone must look after them when you cannot."]},
+   {"id": "d4_svid", "kind": "visit", "loc": "Garret", "scene": "svidrigailov", "opens": [], "pt": ["Acordar", "Há alguém no quarto."], "en": ["Wake up", "There is someone in the room."]},
+   {"id": "d4_sonya", "kind": "visit", "loc": "Sonya", "scene": "lazarus", "opens": ["Sonya"], "pt": ["Procurar Sônia no quarto dela", "Ela mora sozinha, à beira do canal. Vá quando escurecer."], "en": ["Find Sonya in her room", "She lives alone, by the canal. Go when it grows dark."], "from": 2},
    {"id": "d4_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Uma vela, um livro, uma pergunta sem resposta."], "en": ["Go back to your room and sleep", "A candle, a book, an unanswered question."]}
   ],
   "5": [
-   {"id": "d5_svid", "kind": "talk", "who": ["Svidrigailov"], "opens": ["Lodging"], "pt": ["Encarar Svidrigáilov", "Ele ouviu alguma coisa através da parede."], "en": ["Face Svidrigailov", "He heard something through the wall."]},
-   {"id": "d5_flat", "kind": "visit", "loc": "Pawnbroker's Apartment", "opens": ["Pawnbroker"], "pt": ["Entrar no apartamento da usurária", "Falta olhar uma última vez para aquele quarto."], "en": ["Enter the pawnbroker's apartment", "You must look at that room one last time."], "log": ["O papel de parede é novo. Lavaram o chão. Você ainda sabe onde pisar.", "The wallpaper is new. They washed the floor. You still know where to step."]},
+   {"id": "d5_porfiry", "kind": "visit", "loc": "Porfiry", "scene": "duel2", "opens": [], "pt": ["Voltar ao gabinete de Porfíri", "Melhor saber de uma vez o que ele tem nas mãos."], "en": ["Go back to Porfiry's office", "Better to know at once what he has in his hands."]},
+   {"id": "d5_sonya", "kind": "visit", "loc": "Sonya", "scene": "confession", "opens": [], "pt": ["Contar a Sônia", "É preciso dizer quem matou Lizavieta. Ou não é?"], "en": ["Tell Sonya", "You must say who killed Lizaveta. Or must you?"], "from": 2},
    {"id": "d5_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Tranque a porta."], "en": ["Go back to your room and sleep", "Lock the door."]}
   ],
   "6": [
-   {"id": "d6_porfiry", "kind": "talk", "who": ["Porfiry"], "opens": [], "pt": ["Responder ao ultimato de Porfíri", "Ele já sabe. Falta saber o que ele quer."], "en": ["Answer Porfiry's ultimatum", "He already knows. What remains is what he wants."]},
-   {"id": "d6_family", "kind": "talk", "who": ["Dunya", "Pulcheria"], "opens": [], "pt": ["Despedir-se da família", "Fale com Dúnia ou com sua mãe antes que seja tarde."], "en": ["Say goodbye to your family", "Speak to Dunya or your mother before it is too late."]},
+   {"id": "d6_porfiry", "kind": "visit", "loc": "Garret", "scene": "visit", "opens": [], "pt": ["Sair do quarto", "Alguém vem subindo a escada."], "en": ["Leave the room", "Someone is coming up the stairs."]},
+   {"id": "d6_svid", "kind": "visit", "loc": "Tavern", "scene": "tavern6", "opens": ["Lodging"], "pt": ["Encontrar Svidrigáilov", "Ele sabe. Você precisa descobrir o que ele quer."], "en": ["Find Svidrigailov", "He knows. You must find out what he wants."]},
    {"id": "d6_sleep", "kind": "sleep", "pt": ["Voltar ao quarto e dormir", "Resta um dia."], "en": ["Go back to your room and sleep", "One day remains."]}
   ],
   "7": [
-   {"id": "d7_sonya", "kind": "talk", "who": ["Sonya"], "opens": [], "pt": ["Ver Sônia mais uma vez", "Ela é a única que não perguntou nada."], "en": ["See Sonya once more", "She is the only one who never asked."]},
+   {"id": "d7_mother", "kind": "visit", "loc": "Pulcheria", "scene": "mother", "opens": [], "pt": ["Ver sua mãe", "Antes de tudo o mais."], "en": ["See your mother", "Before anything else."]},
+   {"id": "d7_sonya", "kind": "visit", "loc": "Sonya", "scene": "cross", "opens": [], "pt": ["Ver Sônia mais uma vez", "Ela está esperando desde cedo."], "en": ["See Sonya once more", "She has been waiting since morning."]},
    {"id": "d7_choice", "kind": "visit", "loc": "Haymarket", "opens": [], "pt": ["Ir até a encruzilhada", "Confesse, feche um pacto ou espere que venham buscá-lo. Hoje acaba."], "en": ["Go to the crossroads", "Confess, strike a pact, or wait until they come for you. It ends today."]}
   ]
- }
+ },
+ "sides": [
+  {"id": "s_stone", "kind": "visit", "loc": "Courtyard", "scene": "stone", "opens": [], "pt": ["Esconder o que você roubou", "Um pátio sem janelas, com uma pedra grande."], "en": ["Hide what you stole", "A yard with no windows, and a big stone."], "day": 1, "to": 3, "need": "loot"},
+  {"id": "s_luzhin", "kind": "visit", "loc": "Garret", "scene": "luzhin1", "opens": [], "pt": ["Receber um senhor bem vestido", "Ele diz que é o noivo de Dúnia."], "en": ["Receive a well-dressed gentleman", "He says he is Dunya's bridegroom."], "day": 2, "to": 2},
+  {"id": "s_marmeladov", "kind": "visit", "loc": "Haymarket", "scene": "marmeladov", "opens": ["Katerina"], "pt": ["Ver por que a multidão parou", "Uma carruagem, gente em volta, gritos."], "en": ["See why the crowd has stopped", "A carriage, people all round, shouting."], "from": 1, "day": 2, "to": 3},
+  {"id": "s_magazine", "kind": "visit", "loc": "Haymarket", "scene": "magazine", "opens": [], "pt": ["Achar a \"Fala Periódica\"", "A sala de leitura da praça guarda números antigos."], "en": ["Find the \"Periodical Discourse\"", "The reading-room on the square keeps back numbers."], "day": 3, "to": 6, "need": "article"},
+  {"id": "s_rupture", "kind": "visit", "loc": "Pulcheria", "scene": "rupture", "opens": [], "pt": ["Ir ao encontro com Lújin", "Dúnia pediu que você fosse, justamente porque ele não quer."], "en": ["Attend the meeting with Luzhin", "Dunya asked you to come, precisely because he does not want it."], "from": 1, "day": 4, "to": 4},
+  {"id": "s_dinner", "kind": "visit", "loc": "Katerina", "scene": "accusation", "opens": ["Katerina"], "pt": ["Ir ao jantar de luto", "Katerina Ivánovna gastou tudo para homenagear o marido."], "en": ["Go to the funeral dinner", "Katerina Ivanovna has spent everything to honour her husband."], "from": 1, "day": 5, "to": 5},
+  {"id": "s_katerina", "kind": "visit", "loc": "Bridge", "scene": "katerina_end", "opens": ["Bridge"], "pt": ["Seguir o barulho no canal", "Uma mulher bate numa frigideira e manda os filhos cantarem."], "en": ["Follow the noise by the canal", "A woman beats a frying-pan and orders her children to sing."], "from": 1, "day": 6, "to": 6},
+  {"id": "s_dunya", "kind": "visit", "loc": "Lodging", "scene": "dunya_room", "opens": ["Lodging"], "pt": ["Procurar Dúnia", "Ela recebeu uma carta de Svidrigáilov e foi sozinha."], "en": ["Look for Dunya", "She had a letter from Svidrigailov and went alone."], "from": 2, "day": 6, "to": 6, "need": "svidloose"},
+  {"id": "s_svid", "kind": "visit", "loc": "Bridge", "scene": "svid_night", "opens": ["Bridge"], "pt": ["Andar debaixo da tempestade", "Há alguém parado no meio da ponte."], "en": ["Walk in the storm", "Someone is standing in the middle of the bridge."], "from": 3, "day": 6, "to": 6, "need": "svidloose"}
+ ]
 }

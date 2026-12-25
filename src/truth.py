@@ -3,10 +3,12 @@ from impact import LAW
 from psyche import shift
 
 
-def tell_truth(g, npc):
+def tell_truth(g, npc, cross_now=True):
+    """cross_now falso: a cena do livro cuida da cruz, que ele so aceita no ultimo dia."""
     s = g.state; s.truth_told.append(npc); shift(s, 'guilt', 12)
     if 'Sonya' in npc:
         s.stage = 'confessed_to_sonya'; s.redemption = min(100, s.redemption + 18); shift(s, 'pride', -15); s.update_relation(npc, 12, 0, 'triste')
+        if not cross_now: s.add_log('Confessed to Sonya.'); g.res.play_sfx('sfx_sino'); return ''
         cross = next(k for k in s.items if 'Cross' in k)
         if cross not in s.inventory: s.inventory.append(cross); s.collected_items.add(cross.lower())
         s.add_log("Confessed to Sonya and received her cypress cross."); g.res.play_sfx('sfx_sino')

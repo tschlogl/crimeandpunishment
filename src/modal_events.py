@@ -43,6 +43,7 @@ def handle_modal_event(g, ev):
             if b.clicked(ev): start_talk(g, k); return
         if g.v_mod.btn_back and g.v_mod.btn_back.clicked(ev): g.mode = 'EXP'
     elif g.mode == 'INV':
+        if g.v_inv.btn_read and not g.v_inv.npc_mode and g.v_inv.btn_read.clicked(ev): g.v_press.open(g.state); g.res.play_sfx('sfx_pagina'); g.mode = 'READ'; return
         if g.v_inv.btn_close and g.v_inv.btn_close.clicked(ev): g.mode = 'DIA' if g.v_inv.npc_mode else 'EXP'
         for k, r in g.v_inv.slots:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_inv.selected = k

@@ -22,6 +22,7 @@ def handle_opt(g, ev):
             elif k == 'SPEED': sp=['slow','norm','fast']; g.cfg.text_speed=sp[(sp.index(g.cfg.text_speed)+1)%3]; g.cfg.save()
             elif k == 'HINTS': g.cfg.show_hints=not g.cfg.show_hints; g.cfg.save()
             elif k == 'TAGS': g.cfg.show_tags=not g.cfg.show_tags; g.cfg.save()
+            elif k == 'EASY': g.cfg.easy_games=not g.cfg.easy_games; g.cfg.save()
             elif k == 'OWN': g.cfg.own_words=not g.cfg.own_words; g.cfg.save()
             elif k == 'SOFT': g.cfg.soft_fx=not g.cfg.soft_fx; g.cfg.save()
             elif k == 'RESET': g.cfg.reset(True); g.cfg.apply(g.res); g.i18n.load(g.cfg.lang); g.win_surf=apply_display(g.cfg)

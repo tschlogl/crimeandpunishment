@@ -1,3 +1,13 @@
+## Patch 037 (2026-12-25) - O Livro Dentro do Jogo
+* **Cenas (book.py, scene_view.py, data/book/):** 14 cenas principais, 9 paralelas e o epilogo, com retratos, escolhas que deixam marcas e consequencias em cenas seguintes. Entram os duelos com Porfiri, a leitura do Evangelho com Sonia, o homem que chama Raskolnikov de assassino, a confissao, a despedida da mae e a Siberia. Traducao propria do russo.
+* **Missoes paralelas:** pedra do patio, Marmeladov, Lujin, jantar de luto, Katerina, Dunia e Svidrigailov. Perder uma nao trava a historia.
+* **Minigames (scene_games.py, scene_games2.py):** pulso diante de Porfiri, manchetes, pedra, seguir na multidao, artigo rasgado, vela e pechincha. Perder muda a cena. Podem ser pulados, e ha a opcao "Minigames Mais Simples".
+* **Novidades (hub.py, data/gossip.json):** Nastacia conta fofocas, diz o proximo passo e da sopa. Razumikhin, Zamiotov (sobe a suspeita) e Lebeziatnikov sabem cada um a sua parte.
+* **Leituras (press_view.py, data/press.json):** um jornal por dia, com noticias que mudam conforme as escolhas, e a revista "Fala Periodica" com o artigo "Sobre o crime". Ficam na mochila.
+* **Noites:** a primeira agora e o sonho do cavalo, sem nada explicito.
+* **Ritmo:** suspeita para em 95% ate o quinto dia; confissao publica e pacto a partir do sexto. A confissao do pintor alivia a suspeita.
+* **Lugares (data/places.json):** o mapa diz o que se faz em cada lugar; a cena ganhou texto proprio de dia e de noite, em letra menor.
+
 ## Patch 036 (2026-12-25) - Fala Digitada Blindada, Maquina de Escrever & Mapa Arrumado
 * **Fala digitada (line_reader.py):** a IA so diz em qual traco a frase se encaixa, ou se e neutra ou sem sentido; as regras do jogo decidem o efeito, igual ao de uma fala pronta e com o mesmo teste de pericia. Ordens ao jogo, letras soltas e coisas fora de 1866 sao recebidas como delirio e nao mexem na mente. Repetir a mesma ideia nao rende. Sem a IA, uma regra por palavras assume e, na duvida, marca neutro. A tela mostra como a frase foi lida.
 * **Confissao digitada:** agora pede confirmacao. Sonho, boato, hipotese e negacao nao contam.

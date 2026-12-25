@@ -25,7 +25,7 @@ def item_label(k, pt):
 class InventoryView:
     def __init__(self, res, i18n):
         self.res, self.i18n, self.selected, self.npc_mode, self.slots = res, i18n, None, False, []; self.zoom = None
-        self.btn_close = self.btn_use = self.btn_show = None
+        self.btn_read = self.btn_close = self.btn_use = self.btn_show = None
     def open(self, inv, npc_mode=False):
         self.npc_mode = npc_mode; self.zoom = None; self.selected = inv[0] if inv else None
     def draw(self, surf, state, npc_name, mpos):
@@ -42,7 +42,8 @@ class InventoryView:
         if cn: surf.blit(cn, (rb.x + 10, rb.y + 7))
         surf.blit(self.res.f_title.render(f"{rub} {'Rublos' if pt else 'Rubles'}", True, C_GOLD), (rb.x + 44, rb.y + 5))
         self.btn_close = Button((mx+mw-126, my+18, 104, 36), self.i18n.t('btn.close'), self.res.f_ui, fg=C_SUSP, align='center')
-        self.btn_close.draw(surf, mpos); self.slots = []
+        self.btn_close.draw(surf, mpos); self.slots = []; self.btn_read = Button((mx+mw-302, my+18, 166, 36), (f'LEITURAS ({len(state.papers)})' if pt else f'READING ({len(state.papers)})'), self.res.f_ui_sm, fg=C_GOLD, align='center')
+        if not self.npc_mode: self.btn_read.draw(surf, mpos)
         gx, gy, step, box = (mx + 305, my + 168, 92, 82) if bg else (mx + 30, my + 80, 129, 115)
         for idx in range(12):
             r = pygame.Rect(gx + (idx % 3) * step, gy + (idx // 3) * step, box, box)

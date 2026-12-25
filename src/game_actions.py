@@ -36,7 +36,7 @@ def refresh_env(g, reset=True):
     t = g.state.turns[g.state.turn_idx]; info = g.state.locs[g.state.location]
     eff = info.get('time_effects', {}).get(t, '')
     if reset and mind.panic_due(g.state): panic(g)
-    g.v_exp.set_text(info['description'] + (' ' + eff if eff else ''), reset, mind.intrusion(g.state))
+    g.v_exp.set_text(info['description'] + ' ' + story.place_text(g.state, g.state.location, None) + (' ' + eff if eff else ''), reset, mind.intrusion(g.state))
 
 def new_day(g):
     """Depois de virar o dia: evento, cartela e auto-save. O oitavo dia nunca chega."""

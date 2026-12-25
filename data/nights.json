@@ -1,38 +1,446 @@
 {
- "1": {"emo":"medo","game":"still","bg":"Garret","tint":[58,70,112],"skin":[176,192,236],"when":["Primeira noite, no quarto","First night, in the room"],"title":["A porta","The door"],
-  "beats":[["A casa inteira dorme. Você está deitado de olhos abertos, vestido, ouvindo o próprio sangue.","The whole house is asleep. You lie with your eyes open, fully dressed, listening to your own blood."],["Lá embaixo, uma porta. Depois um degrau. Depois outro. Treze degraus até o seu quarto. Você sempre os contou.","Down below, a door. Then a step. Then another. Thirteen steps up to your room. You have always counted them."],["Os passos não param no andar de baixo. Continuam. A luz de uma vela escorre por baixo da porta.","The footsteps do not stop on the floor below. They continue. Candlelight seeps under the door."]],
-  "win":["A maçaneta gira meio dedo e volta. Os passos descem, devagar, contando os degraus como você. Era Nastácia? Era alguém?","The handle turns half a finger and goes back. The footsteps descend, slowly, counting the steps as you do. Was it Nastasya? Was it anyone?"],
-  "lose":["O sofá estala. Do outro lado, a respiração se suspende. Alguém agora sabe que você está acordado a esta hora.","The sofa creaks. On the other side, the breathing stops. Someone now knows that you are awake at this hour."],
-  "win_fx":{"dread":-14},"lose_fx":{"dread":10,"suspicion":3,"paranoia":3},
-  "choices":[
-   {"label":["Abrir a porta de uma vez","Throw the door open"],"text":["O corredor está vazio. No chão, um pingo de cera ainda morno. Você fica olhando para ele até amanhecer.","The corridor is empty. On the floor, a drop of wax, still warm. You stare at it until dawn."],"fx":{"rationalism":4,"dread":3},"log":["Alguém parou diante da minha porta de madrugada. Quando abri, só havia cera morna no chão.","Someone stood at my door in the night. When I opened it, there was only warm wax on the floor."]},
-   {"label":["Arrastar o sofá contra a porta","Drag the sofa against the door"],"text":["Você passa a noite com as costas no móvel e os pés na parede, sustentando uma porta que ninguém empurra.","You spend the night with your back to the sofa and your feet to the wall, holding a door that no one pushes."],"fx":{"paranoia":5,"dread":-4},"log":["Passei a noite segurando a porta contra ninguém.","I spent the night holding the door against no one."]},
-   {"label":["Rezar a oração que sua mãe ensinou","Say the prayer your mother taught you"],"text":["As palavras saem em ordem errada. Mesmo assim, em algum ponto entre elas, você adormece.","The words come out in the wrong order. Even so, somewhere among them, you fall asleep."],"fx":{"redemption":4,"pride":-3,"dread":-5},"log":["Tentei rezar. Errei as palavras e adormeci no meio.","I tried to pray. I got the words wrong and fell asleep in the middle."]}]},
- "3": {"emo":"vertigem","game":"balance","bg":"Stairwell","tint":[92,64,104],"skin":[222,196,240],"when":["Terceira noite, dentro do sonho","Third night, inside the dream"],"title":["A escada que não termina","The endless staircase"],
-  "beats":[["Você sobe. Já subiu esta escada, já contou estes degraus, já parou diante desta porta amarela.","You climb. You have climbed this staircase before, counted these steps, stopped before this yellow door."],["A velha está sentada no canto, de cabeça baixa. Você ergue o machado e golpeia. Ela nem se mexe. Está rindo baixinho.","The old woman sits in the corner, her head bowed. You raise the axe and strike. She does not even stir. She is laughing, very softly."],["Da escada vêm outras risadas. Há gente em cada patamar, até lá embaixo, todos olhando para cima. E o poço começa a girar.","More laughter rises from the stairs. There are people on every landing, all the way down, all looking up. And the stairwell begins to spin."]],
-  "win":["Você se agarra ao corrimão e ele é de madeira, só madeira. O riso se apaga degrau por degrau. Acorda com a mão fechada no ar.","You clutch the handrail and it is wood, only wood. The laughter goes out step by step. You wake with your hand closed on the air."],
-  "lose":["Você cai, e a queda não tem fundo, só andares. Em cada um deles a porta se abre e a velha ri. Acorda no assoalho.","You fall, and the fall has no bottom, only floors. On each of them the door opens and the old woman laughs. You wake on the floorboards."],
-  "win_fx":{"dread":-14},"lose_fx":{"dread":10,"guilt":5,"paranoia":3},
-  "choices":[
-   {"label":["Dizer os nomes delas em voz alta","Say their names aloud"],"text":["Aliona Ivánovna. Lizavéta Ivánovna. O quarto não responde, mas pela primeira vez você não disse 'a velha'.","Alyona Ivanovna. Lizaveta Ivanovna. The room does not answer, but for the first time you did not say 'the old woman'."],"fx":{"guilt":6,"redemption":7},"log":["Sonhei com a escada. Ao acordar, disse o nome das duas.","I dreamed of the staircase. On waking, I said both their names."]},
-   {"label":["Repetir que foi só um princípio","Repeat that it was only a principle"],"text":["Não matei uma pessoa, matei um princípio. Você repete até a frase perder o sentido. Ela perde depressa.","I did not kill a person, I killed a principle. You repeat it until the sentence loses its meaning. It loses it quickly."],"fx":{"pride":6,"rationalism":4,"dread":4},"log":["Sonhei com a escada. Foi só um princípio, escrevi. Foi só um princípio.","I dreamed of the staircase. It was only a principle, I wrote. Only a principle."]},
-   {"label":["Lavar as mãos até o amanhecer","Wash your hands until dawn"],"text":["A água da bacia continua limpa. É isso que o assusta.","The water in the basin stays clean. That is what frightens you."],"fx":{"paranoia":4,"guilt":4,"dread":-5},"log":["Lavei as mãos a noite inteira. A água não mudou de cor.","I washed my hands all night. The water never changed color."]}]},
- "5": {"emo":"paranoia","game":"eyes","bg":"Garret","tint":[84,66,42],"skin":[240,214,170],"when":["Quinta noite, no quarto","Fifth night, in the room"],"title":["Os olhos na parede","The eyes in the wall"],
-  "beats":[["O papel amarelo da parede tem um desenho que você nunca tinha notado. Pequenas amêndoas, em fileiras.","The yellow wallpaper has a pattern you had never noticed. Small almonds, in rows."],["Você apaga a vela para não ver mais. No escuro, o desenho continua ali. E pisca.","You put out the candle so as not to see it. In the dark, the pattern is still there. And it blinks."],["Porfíri disse que não ia prendê-lo, que você viria sozinho. Como a mariposa. Como é que as paredes ouviram isso?","Porfiry said he would not arrest you, that you would come on your own. Like the moth. How did the walls hear that?"]],
-  "win":["O último olho se fecha. Resta um papel velho, manchado de umidade, e um rapaz de vinte e três anos sentado na cama.","The last eye closes. What is left is old wallpaper stained with damp, and a young man of twenty-three sitting on a bed."],
-  "lose":["São muitos. Você cobre o rosto com o casaco e eles atravessam o casaco. De manhã, a vizinha dirá que ouviu alguém pedindo que parassem de olhar.","There are too many. You cover your face with your coat and they see through the coat. In the morning the neighbor will say she heard someone begging them to stop looking."],
-  "win_fx":{"dread":-16,"paranoia":-5},"lose_fx":{"dread":10,"suspicion":4,"paranoia":5},
-  "choices":[
-   {"label":["Arrancar o papel da parede","Tear the paper off the wall"],"text":["Embaixo do papel há outro papel, com o mesmo desenho. Você para na terceira camada, com as unhas doendo.","Beneath the paper there is more paper, with the same pattern. You stop at the third layer, your nails aching."],"fx":{"paranoia":5,"suspicion":2,"dread":-3},"log":["Arranquei o papel da parede. Havia outro por baixo.","I tore the paper off the wall. There was more beneath."]},
-   {"label":["Deixar que olhem","Let them look"],"text":["Você se senta no meio do quarto com as mãos abertas sobre os joelhos. Que vejam. É quase um alívio ser visto.","You sit in the middle of the room with your open hands on your knees. Let them see. It is almost a relief to be seen."],"fx":{"redemption":6,"guilt":3,"pride":-5,"dread":-6},"log":["Deixei que olhassem. Foi quase um alívio.","I let them look. It was almost a relief."]},
-   {"label":["Fazer a lista de quem pode saber","List everyone who might know"],"text":["Nove nomes. Você relê e acrescenta o décimo, que é o seu. É o único que pode ser provado.","Nine names. You read it over and add a tenth, your own. It is the only one that can be proven."],"fx":{"rationalism":6,"paranoia":3},"log":["Fiz uma lista de quem pode saber. O último nome é o meu.","I made a list of who might know. The last name is mine."]}]},
- "6": {"emo":"panico","game":"breath","bg":"Bridge","tint":[104,46,44],"skin":[255,200,190],"when":["Sexta noite, dentro da mente","Sixth night, inside the mind"],"title":["A égua","The mare"],
-  "beats":[["Você tem sete anos e segura a mão do seu pai. Na porta da taberna, uma eguinha magra está atrelada a uma carroça grande demais.","You are seven and holding your father's hand. By the tavern door, a thin little mare is harnessed to a cart far too large."],["Os homens sobem, rindo, e batem. Nos olhos, pai, estão batendo nos olhos dela. O pai diz: vamos embora, não olhe.","The men climb on, laughing, and strike. On the eyes, father, they are striking her on the eyes. Father says: come away, do not look."],["Você corre para abraçar o focinho ensanguentado. Quando ergue o rosto, quem segura a tranca é você, já homem feito. O ar acaba.","You run to embrace the bloodied muzzle. When you raise your face, the one holding the crowbar is you, a grown man. The air runs out."]],
-  "win":["Um gole de ar, depois outro. A praça se desfaz. Sobram o canal, a noite e o seu peito, que ainda sabe subir e descer.","One sip of air, then another. The square dissolves. What remains is the canal, the night, and your chest, which still knows how to rise and fall."],
-  "lose":["Você grita dentro do sonho e o grito sai do lado de fora. Quando acorda, a casa inteira está em silêncio, escutando.","You scream inside the dream and the scream comes out on the outside. When you wake, the whole house is silent, listening."],
-  "win_fx":{"dread":-18,"paranoia":-4},"lose_fx":{"dread":8,"suspicion":5,"guilt":4},
-  "choices":[
-   {"label":["Pedir perdão ao animal","Ask the animal for forgiveness"],"text":["Perdão, você diz, para a égua, para Lizavéta, que também ergueu só a mão. Você chora como não chorava desde os sete anos.","Forgive me, you say, to the mare, to Lizaveta, who also raised nothing but her hand. You weep as you have not wept since you were seven."],"fx":{"redemption":9,"guilt":5,"empathy":6},"log":["Sonhei com a égua de quando eu era menino. Pedi perdão.","I dreamed of the mare from my childhood. I asked for forgiveness."]},
-   {"label":["Lembrar que você também é a égua","Remember that you are the mare as well"],"text":["Carga demais, e batem para que ela galope. Você ri, sem alegria. Amanhã alguém terá que desatrelar a carroça.","Too great a load, and they beat her to make her gallop. You laugh, without joy. Tomorrow someone will have to unhitch the cart."],"fx":{"empathy":4,"guilt":-3,"dread":-6},"log":["Sonhei com a égua. Também estou atrelado a algo grande demais.","I dreamed of the mare. I too am harnessed to something far too large."]},
-   {"label":["Jurar que nunca mais vai sonhar","Swear never to dream again"],"text":["Você fica acordado, sentado, os olhos secos. Ao amanhecer descobre que é possível sonhar assim também.","You stay awake, sitting up, dry-eyed. At dawn you discover that one can dream like that too."],"fx":{"pride":5,"paranoia":5,"dread":5},"log":["Jurei não dormir mais. Sonhei acordado.","I swore not to sleep again. I dreamed awake."]}]}
+ "1": {
+  "emo": "medo",
+  "game": "still",
+  "bg": "Garret",
+  "tint": [
+   58,
+   70,
+   112
+  ],
+  "skin": [
+   176,
+   192,
+   236
+  ],
+  "when": [
+   "Segunda noite, no quarto",
+   "Second night, in the room"
+  ],
+  "title": [
+   "A porta",
+   "The door"
+  ],
+  "beats": [
+   [
+    "A casa inteira dorme. Você está deitado de olhos abertos, vestido, ouvindo o próprio sangue.",
+    "The whole house is asleep. You lie with your eyes open, fully dressed, listening to your own blood."
+   ],
+   [
+    "Lá embaixo, uma porta. Depois um degrau. Depois outro. Treze degraus até o seu quarto. Você sempre os contou.",
+    "Down below, a door. Then a step. Then another. Thirteen steps up to your room. You have always counted them."
+   ],
+   [
+    "Os passos não param no andar de baixo. Continuam. A luz de uma vela escorre por baixo da porta.",
+    "The footsteps do not stop on the floor below. They continue. Candlelight seeps under the door."
+   ]
+  ],
+  "win": [
+   "A maçaneta gira meio dedo e volta. Os passos descem, devagar, contando os degraus como você. Era Nastácia? Era alguém?",
+   "The handle turns half a finger and goes back. The footsteps descend, slowly, counting the steps as you do. Was it Nastasya? Was it anyone?"
+  ],
+  "lose": [
+   "O sofá estala. Do outro lado, a respiração se suspende. Alguém agora sabe que você está acordado a esta hora.",
+   "The sofa creaks. On the other side, the breathing stops. Someone now knows that you are awake at this hour."
+  ],
+  "win_fx": {
+   "dread": -14
+  },
+  "lose_fx": {
+   "dread": 10,
+   "suspicion": 3,
+   "paranoia": 3
+  },
+  "choices": [
+   {
+    "label": [
+     "Abrir a porta de uma vez",
+     "Throw the door open"
+    ],
+    "text": [
+     "O corredor está vazio. No chão, um pingo de cera ainda morno. Você fica olhando para ele até amanhecer.",
+     "The corridor is empty. On the floor, a drop of wax, still warm. You stare at it until dawn."
+    ],
+    "fx": {
+     "rationalism": 4,
+     "dread": 3
+    },
+    "log": [
+     "Alguém parou diante da minha porta de madrugada. Quando abri, só havia cera morna no chão.",
+     "Someone stood at my door in the night. When I opened it, there was only warm wax on the floor."
+    ]
+   },
+   {
+    "label": [
+     "Arrastar o sofá contra a porta",
+     "Drag the sofa against the door"
+    ],
+    "text": [
+     "Você passa a noite com as costas no móvel e os pés na parede, sustentando uma porta que ninguém empurra.",
+     "You spend the night with your back to the sofa and your feet to the wall, holding a door that no one pushes."
+    ],
+    "fx": {
+     "paranoia": 5,
+     "dread": -4
+    },
+    "log": [
+     "Passei a noite segurando a porta contra ninguém.",
+     "I spent the night holding the door against no one."
+    ]
+   },
+   {
+    "label": [
+     "Rezar a oração que sua mãe ensinou",
+     "Say the prayer your mother taught you"
+    ],
+    "text": [
+     "As palavras saem em ordem errada. Mesmo assim, em algum ponto entre elas, você adormece.",
+     "The words come out in the wrong order. Even so, somewhere among them, you fall asleep."
+    ],
+    "fx": {
+     "redemption": 4,
+     "pride": -3,
+     "dread": -5
+    },
+    "log": [
+     "Tentei rezar. Errei as palavras e adormeci no meio.",
+     "I tried to pray. I got the words wrong and fell asleep in the middle."
+    ]
+   }
+  ]
+ },
+ "2": {
+  "emo": "medo",
+  "game": "still",
+  "bg": "Garret",
+  "tint": [
+   58,
+   70,
+   112
+  ],
+  "skin": [
+   176,
+   192,
+   236
+  ],
+  "when": [
+   "Segunda noite, no quarto",
+   "Second night, in the room"
+  ],
+  "title": [
+   "A porta",
+   "The door"
+  ],
+  "beats": [
+   [
+    "A casa inteira dorme. Você está deitado de olhos abertos, vestido, ouvindo o próprio sangue.",
+    "The whole house is asleep. You lie with your eyes open, fully dressed, listening to your own blood."
+   ],
+   [
+    "Lá embaixo, uma porta. Depois um degrau. Depois outro. Treze degraus até o seu quarto. Você sempre os contou.",
+    "Down below, a door. Then a step. Then another. Thirteen steps up to your room. You have always counted them."
+   ],
+   [
+    "Os passos não param no andar de baixo. Continuam. A luz de uma vela escorre por baixo da porta.",
+    "The footsteps do not stop on the floor below. They continue. Candlelight seeps under the door."
+   ]
+  ],
+  "win": [
+   "A maçaneta gira meio dedo e volta. Os passos descem, devagar, contando os degraus como você. Era Nastácia? Era alguém?",
+   "The handle turns half a finger and goes back. The footsteps descend, slowly, counting the steps as you do. Was it Nastasya? Was it anyone?"
+  ],
+  "lose": [
+   "O sofá estala. Do outro lado, a respiração se suspende. Alguém agora sabe que você está acordado a esta hora.",
+   "The sofa creaks. On the other side, the breathing stops. Someone now knows that you are awake at this hour."
+  ],
+  "win_fx": {
+   "dread": -14
+  },
+  "lose_fx": {
+   "dread": 10,
+   "suspicion": 3,
+   "paranoia": 3
+  },
+  "choices": [
+   {
+    "label": [
+     "Abrir a porta de uma vez",
+     "Throw the door open"
+    ],
+    "text": [
+     "O corredor está vazio. No chão, um pingo de cera ainda morno. Você fica olhando para ele até amanhecer.",
+     "The corridor is empty. On the floor, a drop of wax, still warm. You stare at it until dawn."
+    ],
+    "fx": {
+     "rationalism": 4,
+     "dread": 3
+    },
+    "log": [
+     "Alguém parou diante da minha porta de madrugada. Quando abri, só havia cera morna no chão.",
+     "Someone stood at my door in the night. When I opened it, there was only warm wax on the floor."
+    ]
+   },
+   {
+    "label": [
+     "Arrastar o sofá contra a porta",
+     "Drag the sofa against the door"
+    ],
+    "text": [
+     "Você passa a noite com as costas no móvel e os pés na parede, sustentando uma porta que ninguém empurra.",
+     "You spend the night with your back to the sofa and your feet to the wall, holding a door that no one pushes."
+    ],
+    "fx": {
+     "paranoia": 5,
+     "dread": -4
+    },
+    "log": [
+     "Passei a noite segurando a porta contra ninguém.",
+     "I spent the night holding the door against no one."
+    ]
+   },
+   {
+    "label": [
+     "Rezar a oração que sua mãe ensinou",
+     "Say the prayer your mother taught you"
+    ],
+    "text": [
+     "As palavras saem em ordem errada. Mesmo assim, em algum ponto entre elas, você adormece.",
+     "The words come out in the wrong order. Even so, somewhere among them, you fall asleep."
+    ],
+    "fx": {
+     "redemption": 4,
+     "pride": -3,
+     "dread": -5
+    },
+    "log": [
+     "Tentei rezar. Errei as palavras e adormeci no meio.",
+     "I tried to pray. I got the words wrong and fell asleep in the middle."
+    ]
+   }
+  ]
+ },
+ "3": {
+  "emo": "vertigem",
+  "game": "balance",
+  "bg": "Stairwell",
+  "tint": [
+   92,
+   64,
+   104
+  ],
+  "skin": [
+   222,
+   196,
+   240
+  ],
+  "when": [
+   "Terceira noite, dentro do sonho",
+   "Third night, inside the dream"
+  ],
+  "title": [
+   "A escada que não termina",
+   "The endless staircase"
+  ],
+  "beats": [
+   [
+    "Você sobe. Já subiu esta escada, já contou estes degraus, já parou diante desta porta amarela.",
+    "You climb. You have climbed this staircase before, counted these steps, stopped before this yellow door."
+   ],
+   [
+    "A velha está sentada no canto, de cabeça baixa. Você ergue o machado e golpeia. Ela nem se mexe. Está rindo baixinho.",
+    "The old woman sits in the corner, her head bowed. You raise the axe and strike. She does not even stir. She is laughing, very softly."
+   ],
+   [
+    "Da escada vêm outras risadas. Há gente em cada patamar, até lá embaixo, todos olhando para cima. E o poço começa a girar.",
+    "More laughter rises from the stairs. There are people on every landing, all the way down, all looking up. And the stairwell begins to spin."
+   ]
+  ],
+  "win": [
+   "Você se agarra ao corrimão e ele é de madeira, só madeira. O riso se apaga degrau por degrau. Acorda com a mão fechada no ar.",
+   "You clutch the handrail and it is wood, only wood. The laughter goes out step by step. You wake with your hand closed on the air."
+  ],
+  "lose": [
+   "Você cai, e a queda não tem fundo, só andares. Em cada um deles a porta se abre e a velha ri. Acorda no assoalho.",
+   "You fall, and the fall has no bottom, only floors. On each of them the door opens and the old woman laughs. You wake on the floorboards."
+  ],
+  "win_fx": {
+   "dread": -14
+  },
+  "lose_fx": {
+   "dread": 10,
+   "guilt": 5,
+   "paranoia": 3
+  },
+  "choices": [
+   {
+    "label": [
+     "Dizer os nomes delas em voz alta",
+     "Say their names aloud"
+    ],
+    "text": [
+     "Aliona Ivánovna. Lizavéta Ivánovna. O quarto não responde, mas pela primeira vez você não disse 'a velha'.",
+     "Alyona Ivanovna. Lizaveta Ivanovna. The room does not answer, but for the first time you did not say 'the old woman'."
+    ],
+    "fx": {
+     "guilt": 6,
+     "redemption": 7
+    },
+    "log": [
+     "Sonhei com a escada. Ao acordar, disse o nome das duas.",
+     "I dreamed of the staircase. On waking, I said both their names."
+    ]
+   },
+   {
+    "label": [
+     "Repetir que foi só um princípio",
+     "Repeat that it was only a principle"
+    ],
+    "text": [
+     "Não matei uma pessoa, matei um princípio. Você repete até a frase perder o sentido. Ela perde depressa.",
+     "I did not kill a person, I killed a principle. You repeat it until the sentence loses its meaning. It loses it quickly."
+    ],
+    "fx": {
+     "pride": 6,
+     "rationalism": 4,
+     "dread": 4
+    },
+    "log": [
+     "Sonhei com a escada. Foi só um princípio, escrevi. Foi só um princípio.",
+     "I dreamed of the staircase. It was only a principle, I wrote. Only a principle."
+    ]
+   },
+   {
+    "label": [
+     "Lavar as mãos até o amanhecer",
+     "Wash your hands until dawn"
+    ],
+    "text": [
+     "A água da bacia continua limpa. É isso que o assusta.",
+     "The water in the basin stays clean. That is what frightens you."
+    ],
+    "fx": {
+     "paranoia": 4,
+     "guilt": 4,
+     "dread": -5
+    },
+    "log": [
+     "Lavei as mãos a noite inteira. A água não mudou de cor.",
+     "I washed my hands all night. The water never changed color."
+    ]
+   }
+  ]
+ },
+ "5": {
+  "emo": "paranoia",
+  "game": "eyes",
+  "bg": "Garret",
+  "tint": [
+   84,
+   66,
+   42
+  ],
+  "skin": [
+   240,
+   214,
+   170
+  ],
+  "when": [
+   "Quinta noite, no quarto",
+   "Fifth night, in the room"
+  ],
+  "title": [
+   "Os olhos na parede",
+   "The eyes in the wall"
+  ],
+  "beats": [
+   [
+    "O papel amarelo da parede tem um desenho que você nunca tinha notado. Pequenas amêndoas, em fileiras.",
+    "The yellow wallpaper has a pattern you had never noticed. Small almonds, in rows."
+   ],
+   [
+    "Você apaga a vela para não ver mais. No escuro, o desenho continua ali. E pisca.",
+    "You put out the candle so as not to see it. In the dark, the pattern is still there. And it blinks."
+   ],
+   [
+    "Porfíri disse que não ia prendê-lo, que você viria sozinho. Como a mariposa. Como é que as paredes ouviram isso?",
+    "Porfiry said he would not arrest you, that you would come on your own. Like the moth. How did the walls hear that?"
+   ]
+  ],
+  "win": [
+   "O último olho se fecha. Resta um papel velho, manchado de umidade, e um rapaz de vinte e três anos sentado na cama.",
+   "The last eye closes. What is left is old wallpaper stained with damp, and a young man of twenty-three sitting on a bed."
+  ],
+  "lose": [
+   "São muitos. Você cobre o rosto com o casaco e eles atravessam o casaco. De manhã, a vizinha dirá que ouviu alguém pedindo que parassem de olhar.",
+   "There are too many. You cover your face with your coat and they see through the coat. In the morning the neighbor will say she heard someone begging them to stop looking."
+  ],
+  "win_fx": {
+   "dread": -16,
+   "paranoia": -5
+  },
+  "lose_fx": {
+   "dread": 10,
+   "suspicion": 4,
+   "paranoia": 5
+  },
+  "choices": [
+   {
+    "label": [
+     "Arrancar o papel da parede",
+     "Tear the paper off the wall"
+    ],
+    "text": [
+     "Embaixo do papel há outro papel, com o mesmo desenho. Você para na terceira camada, com as unhas doendo.",
+     "Beneath the paper there is more paper, with the same pattern. You stop at the third layer, your nails aching."
+    ],
+    "fx": {
+     "paranoia": 5,
+     "suspicion": 2,
+     "dread": -3
+    },
+    "log": [
+     "Arranquei o papel da parede. Havia outro por baixo.",
+     "I tore the paper off the wall. There was more beneath."
+    ]
+   },
+   {
+    "label": [
+     "Deixar que olhem",
+     "Let them look"
+    ],
+    "text": [
+     "Você se senta no meio do quarto com as mãos abertas sobre os joelhos. Que vejam. É quase um alívio ser visto.",
+     "You sit in the middle of the room with your open hands on your knees. Let them see. It is almost a relief to be seen."
+    ],
+    "fx": {
+     "redemption": 6,
+     "guilt": 3,
+     "pride": -5,
+     "dread": -6
+    },
+    "log": [
+     "Deixei que olhassem. Foi quase um alívio.",
+     "I let them look. It was almost a relief."
+    ]
+   },
+   {
+    "label": [
+     "Fazer a lista de quem pode saber",
+     "List everyone who might know"
+    ],
+    "text": [
+     "Nove nomes. Você relê e acrescenta o décimo, que é o seu. É o único que pode ser provado.",
+     "Nine names. You read it over and add a tenth, your own. It is the only one that can be proven."
+    ],
+    "fx": {
+     "rationalism": 6,
+     "paranoia": 3
+    },
+    "log": [
+     "Fiz uma lista de quem pode saber. O último nome é o meu.",
+     "I made a list of who might know. The last name is mine."
+    ]
+   }
+  ]
+ }
 }

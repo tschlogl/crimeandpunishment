@@ -26,6 +26,7 @@ class GameState:
         self.lang, self.turns, self.turn_idx, self.day = lang, ['Morning','Afternoon','Evening','Night'], 0, 1
         self.dread, self.panic_day, self.search_lock, self.cleared_scenes, self.nights_done = 20, 0, [], [], []
         self.skills, self.points, self.insight, self.acts_used, self.beats_done, self.opened = dict(SKILL_START), 0, 0, [], [], ['Garret', 'Stairwell', 'Courtyard']
+        self.flags, self.papers, self.papers_read = [], [], []   # escolhas nas cenas do livro, jornais guardados e ja lidos
         self.suspicion, self.redemption, self.stage, self.razumikhin_visited, self.rubles, self.tea_bonus = 15, 10, 'initial_turmoil', False, 15, False
         self.traits = {'pride': 40, 'rationalism': 50, 'empathy': 20, 'guilt': 30, 'paranoia': 35}
         self.met_npcs = ['Dmitri Razumikhin', 'Pulcheria Alexandrovna Raskolnikova', 'Dunya Raskolnikova']
@@ -42,6 +43,10 @@ class GameState:
         for it in rask['inventory_items']:
             if it['name'] not in self.inventory: self.inventory.append(it['name']); self.collected_items.add(it['name'].lower())
         log_event('STATE_INIT', location=self.location, inv_count=len(self.inventory))
+    @property
+    def suspicion(self): return self._susp
+    @suspicion.setter
+    def suspicion(self, v): self._susp = max(0, min(100 if self.day > 5 else 95, v))   # ate a confissao do pintor, Porfiri prefere deixa-lo solto: ninguem perde o miolo do livro
     def date_str(self): return f'July {6 + self.day}, 1866 - {self.turns[self.turn_idx]}'
     def add_log(self, msg):
         entry = f'{self.date_str()}: {msg}'
@@ -62,11 +67,12 @@ class GameState:
             if key in n: return d.get(field, default)
         return default
     def porfiry_pact_ready(self):
-        return self.rel_stat('Porfiry', 'fam', 0) >= 75 and self.rel_stat('Porfiry', 'susp', 0) <= 45
+        return self.day >= 6 and self.rel_stat('Porfiry', 'fam', 0) >= 75 and self.rel_stat('Porfiry', 'susp', 0) <= 45
     def can_confess(self):
-        if self.traits.get('pride', 40) > 85 or self.day < 3: return False
+        if self.traits.get('pride', 40) > 85 or self.day < 6: return False
         g = self.traits.get('guilt', 30)
         if self.redemption >= 100 or (self.redemption >= 75 and g >= 80): return True
+        if self.day >= 7 and any('Sonya' in n for n in self.truth_told): return True   # como no livro: quem contou a Sonia pode ir ate a praca
         return self.rel_stat('Sonya', 'fam', 0) >= 70 and self.redemption >= 60 and g >= 60
     def load_lang(self, lang):
         self.lang = lang; sfx = '_pt' if lang == 'pt' else ''

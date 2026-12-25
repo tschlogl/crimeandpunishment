@@ -1,0 +1,382 @@
+{
+ "nastasya": {
+  "where": [
+   "Garret",
+   "Stairwell"
+  ],
+  "turns": [
+   0,
+   2,
+   3
+  ],
+  "hint": true,
+  "when": [
+   "Na porta do quarto",
+   "At the door of the room"
+  ],
+  "bye": [
+   "Obrigado, Nastácia.",
+   "Thank you, Nastasya."
+  ],
+  "hello": [
+   [
+    "Ainda dormindo? Levante, já passou das nove! Trouxe chá. Fraco, é o da patroa, mas é chá.",
+    "Still asleep? Get up, it is past nine! I have brought tea. Weak, it is the mistress's, but it is tea."
+   ],
+   [
+    "Olha só, em pé. E falando com gente. Está melhor, ou é a febre?",
+    "Well, look at you, on your feet. And talking to people. Are you better, or is it the fever?"
+   ],
+   [
+    "Antes você dava aula para crianças. E agora fica aí deitado, feito um saco. O que você faz?",
+    "You used to give lessons to children. And now you lie there like a sack. What is it you do?"
+   ]
+  ],
+  "dry": [
+   "Nada de novo. E o que podia haver de novo? Gente é gente.",
+   "Nothing new. And what new could there be? People are people."
+  ],
+  "gift": {
+   "ask": [
+    "Tem alguma coisa para comer?",
+    "Is there anything to eat?"
+   ],
+   "tx": [
+    "Tem sopa de repolho de ontem. Eu tinha guardado para você, mas você chegou tarde. Coma, coma. Doente é que não se cura de barriga vazia.",
+    "There is yesterday's cabbage soup. I had put it by for you, but you came in late. Eat, eat. No one ever got well on an empty belly."
+   ],
+   "fx": [
+    "dread-6",
+    "paranoia-3"
+   ]
+  },
+  "news": [
+   {
+    "tx": [
+     "Mataram a velha do quarto andar, a que emprestava dinheiro. E Lizavieta também! Ela vinha aqui, você não lembra? Remendou uma camisa sua.",
+     "They killed the old woman on the fourth floor, the one who lent money. And Lizaveta too! She used to come here, don't you remember? She mended a shirt for you."
+    ],
+    "to": 2,
+    "fx": [
+     "guilt+5"
+    ]
+   },
+   {
+    "tx": [
+     "Você estava delirando ontem. Queria as suas meias, implorava, e não largava uns fiapos de calça. Ninguém entendeu para quê.",
+     "You were raving yesterday. You wanted your socks, you begged for them, and you would not let go of some shreds of trouser hem. No one could make out why."
+    ],
+    "if": "day2",
+    "to": 3,
+    "fx": [
+     "paranoia+4"
+    ]
+   },
+   {
+    "tx": [
+     "A patroa diz que você não paga e que vai se queixar à polícia. Mas é só conversa, ela tem medo de homem estudado.",
+     "The mistress says you do not pay and she will complain to the police. But it is only talk, she is afraid of educated men."
+    ],
+    "to": 1
+   },
+   {
+    "tx": [
+     "Dizem que você deu tudo o que tinha à viúva do Marmeládov. Vinte rublos! Você é bobo ou é santo?",
+     "They say you gave all you had to Marmeladov's widow. Twenty roubles! Are you a fool or a saint?"
+    ],
+    "if": "helped",
+    "to": 5,
+    "fx": [
+     "redemption+2"
+    ]
+   },
+   {
+    "tx": [
+     "Um homem de roupão perguntou por você ao porteiro. Perguntou o nome, o andar, tudo. Eu não gostei da cara dele.",
+     "A man in a long robe asked the porter about you. He asked your name, the floor, everything. I did not like the look of him."
+    ],
+    "if": "day3",
+    "to": 4,
+    "fx": [
+     "paranoia+3"
+    ]
+   },
+   {
+    "tx": [
+     "O seu amigo, o comprido, só fala da sua irmã. Já me pediu duas vezes para escovar o casaco dele.",
+     "Your friend, the lanky one, talks of nothing but your sister. Twice already he has asked me to brush his coat."
+    ],
+    "if": "day3",
+    "to": 6
+   },
+   {
+    "tx": [
+     "Você grita dormindo. Ontem era alguém batendo na patroa, na escada. Ninguém bateu em ninguém. É o sangue. Quando o sangue não tem por onde sair, a gente começa a ver coisas.",
+     "You cry out in your sleep. Yesterday it was someone beating the mistress on the stairs. No one beat anyone. It is the blood. When blood has no way out, one begins to see things."
+    ],
+    "if": "day2",
+    "to": 5,
+    "fx": [
+     "dread+4"
+    ]
+   },
+   {
+    "tx": [
+     "Prenderam um pintor, o Nikolai. Acharam brincos com ele. É só um menino do campo, coitado.",
+     "They have arrested a painter, Nikolai. They found earrings on him. A country boy, that is all he is, poor thing."
+    ],
+    "if": "day3",
+    "to": 5,
+    "fx": [
+     "guilt+3"
+    ]
+   },
+   {
+    "tx": [
+     "O pintor confessou! Todo mundo na feira está dizendo. E eu acho que ele não matou nem uma galinha na vida.",
+     "The painter has confessed! Everyone at the market is saying so. And I think he has never killed so much as a chicken in his life."
+    ],
+    "if": "done:d5_porfiry",
+    "to": 7,
+    "fx": [
+     "guilt+4"
+    ]
+   },
+   {
+    "tx": [
+     "Puseram a viúva na rua no dia do enterro. No dia do enterro! Tem gente que não tem cruz no peito.",
+     "They turned the widow into the street on the day of the funeral. The day of the funeral! There are people with no cross on their breast."
+    ],
+    "if": "evicted",
+    "to": 6
+   },
+   {
+    "tx": [
+     "Uma moça de xale verde ficou parada lá embaixo, olhando para a sua janela. Não quis subir.",
+     "A girl in a green shawl stood down below, looking up at your window. She would not come up."
+    ],
+    "if": "day6",
+    "to": 7,
+    "fx": [
+     "redemption+2"
+    ]
+   }
+  ]
+ },
+ "razumikhin": {
+  "where": [
+   "Tavern"
+  ],
+  "turns": [
+   1
+  ],
+  "hint": true,
+  "when": [
+   "Numa mesa da taberna",
+   "At a tavern table"
+  ],
+  "bye": [
+   "Até logo, irmão.",
+   "See you later, brother."
+  ],
+  "hello": [
+   [
+    "Ródia! Sente. Eu pago a cerveja, vendi três folhas de tradução. O alemão é idiota, mas eu melhoro.",
+    "Rodya! Sit down. The beer is on me, I sold three sheets of translation. The German is an idiot, but I improve him."
+   ],
+   [
+    "Aí está você! Eu ia passar no seu quarto agora mesmo.",
+    "There you are! I was just going round to your room."
+   ]
+  ],
+  "dry": [
+   "Se eu soubesse mais, já teria gritado. Você me conhece.",
+   "If I knew any more I would have shouted it by now. You know me."
+  ],
+  "news": [
+   {
+    "tx": [
+     "Seguraram o Koch e o estudante, os que acharam os corpos! Justamente os dois que chamaram o porteiro! Não têm um fato, só essa psicologia de ovo podre.",
+     "They have held Koch and the student, the ones who found the bodies! The very two who called the porter! They have not one fact, only this rotten-egg psychology."
+    ],
+    "to": 2
+   },
+   {
+    "tx": [
+     "Eu provo que o pintor é inocente: ele e o amigo saíram rindo, rolando no chão feito crianças, com os corpos ainda quentes lá em cima. Assassino não rola no chão rindo!",
+     "I can prove the painter is innocent: he and his mate came out laughing, rolling on the ground like children, with the bodies still warm upstairs. A murderer does not roll on the ground laughing!"
+    ],
+    "if": "day2",
+    "to": 4,
+    "fx": [
+     "suspicion-1"
+    ]
+   },
+   {
+    "tx": [
+     "Porfíri é meu parente, primo de não sei que grau. Esperto, desconfiado, cético. Adora enganar as pessoas. No ano passado jurou que ia ser monge.",
+     "Porfiry is a relation of mine, a cousin of some degree. Clever, distrustful, a sceptic. He loves to take people in. Last year he swore he was going to be a monk."
+    ],
+    "if": "day2",
+    "to": 3,
+    "fx": [
+     "rationalism+2"
+    ]
+   },
+   {
+    "tx": [
+     "Eu disse a Porfíri o que penso dos métodos dele. Quase brigamos. Ele riu. Quando ele ri, Ródia, tome cuidado.",
+     "I told Porfiry what I think of his methods. We nearly quarrelled. He laughed. When he laughs, Rodya, be careful."
+    ],
+    "if": "done:d3_porfiry",
+    "to": 6
+   },
+   {
+    "tx": [
+     "A sua irmã leu a minha tradução. Inteira! E corrigiu uma vírgula. Era a vírgula errada, mesmo.",
+     "Your sister read my translation. All of it! And corrected a comma. It really was the wrong comma."
+    ],
+    "if": "day3",
+    "to": 7,
+    "fx": [
+     "razumikhin+2"
+    ]
+   }
+  ]
+ },
+ "zametov": {
+  "where": [
+   "Police"
+  ],
+  "turns": [
+   0,
+   1,
+   2
+  ],
+  "day": 2,
+  "when": [
+   "Na sala da delegacia, junto à janela",
+   "In the police office, by the window"
+  ],
+  "bye": [
+   "Só estava de passagem.",
+   "I was only passing."
+  ],
+  "hello": [
+   [
+    "O senhor de novo na delegacia, e por vontade própria. Isso é raro.",
+    "You at the police office again, and of your own will. That is rare."
+   ]
+  ],
+  "dry": [
+   "O senhor pergunta demais, sabia? Já me disseram isso do senhor.",
+   "You ask a great deal, did you know? People have told me so."
+  ],
+  "news": [
+   {
+    "tx": [
+     "Estão ouvindo todos os que deixaram penhores com a velha. Faltam poucos. Tenho uma lista.",
+     "They are questioning everyone who left pledges with the old woman. There are few left. I have a list."
+    ],
+    "to": 3,
+    "fx": [
+     "suspicion+3"
+    ]
+   },
+   {
+    "tx": [
+     "Prenderam uma quadrilha de moedeiros falsos em Moscou. Cinquenta pessoas! Bastava um falar bêbado. Um crime de verdade se faz sozinho, não acha?",
+     "They have caught a gang of coiners in Moscow. Fifty people! It only needed one to talk in his cups. A real crime is done alone, do you not think?"
+    ],
+    "to": 4,
+    "fx": [
+     "suspicion+3",
+     "paranoia+2"
+    ]
+   },
+   {
+    "tx": [
+     "Alguém tocou a sineta da velha outro dia, de noite. Perguntou pelo sangue. Deu até o nome. Imagine.",
+     "Someone rang the old woman's bell the other day, at night. He asked about the blood. He even gave his name. Imagine that."
+    ],
+    "if": "done:d2_scene",
+    "to": 5,
+    "fx": [
+     "suspicion+4",
+     "dread+5"
+    ]
+   },
+   {
+    "tx": [
+     "O pintor confessou, mas não sabe dizer onde estão as coisas. Porfíri Petróvitch está de muito mau humor.",
+     "The painter has confessed, but he cannot say where the things are. Porfiry Petrovich is in a very bad temper."
+    ],
+    "if": "done:d5_porfiry",
+    "to": 7,
+    "fx": [
+     "suspicion+2",
+     "rationalism+3"
+    ]
+   }
+  ]
+ },
+ "lebezyatnikov": {
+  "where": [
+   "Katerina"
+  ],
+  "turns": [
+   0,
+   1,
+   2
+  ],
+  "day": 2,
+  "when": [
+   "No corredor da casa de Katerina",
+   "In the passage at Katerina's"
+  ],
+  "bye": [
+   "Boa tarde.",
+   "Good day."
+  ],
+  "hello": [
+   [
+    "Ah, um homem instruído! Aqui ninguém leu Fourier. Eu poderia lhe emprestar uns folhetos.",
+    "Ah, an educated man! No one here has read Fourier. I could lend you some pamphlets."
+   ]
+  ],
+  "dry": [
+   "Eu sou contra bisbilhotice, por princípio. Mas ouço tudo, as paredes são de papelão.",
+   "I am opposed to tittle-tattle, on principle. But I hear everything, the walls are pasteboard."
+  ],
+  "news": [
+   {
+    "tx": [
+     "A senhoria quer pôr Katerina Ivánovna na rua. Ela tosse a noite toda e lava a única camisa das crianças enquanto dormem.",
+     "The landlady wants to turn Katerina Ivanovna out. She coughs all night, and washes the children's only shirt while they sleep."
+    ],
+    "to": 5,
+    "fx": [
+     "empathy+3"
+    ]
+   },
+   {
+    "tx": [
+     "Sófia Semiónovna? Eu a respeito profundamente. Na sociedade futura, a situação dela será perfeitamente normal. Ela não parece consolada com isso.",
+     "Sofya Semyonovna? I respect her deeply. In the society of the future her position will be perfectly normal. She does not seem consoled by it."
+    ],
+    "to": 6
+   },
+   {
+    "tx": [
+     "Divido o quarto com Piotr Petróvitch Lújin, meu antigo tutor. Ele passa o dia contando dinheiro na mesa e olhando para mim, para ver se fico com vontade.",
+     "I share my room with Pyotr Petrovich Luzhin, my former guardian. He spends the day counting money on the table and watching me, to see if I am tempted."
+    ],
+    "if": "day4",
+    "to": 5,
+    "fx": [
+     "rationalism+2"
+    ]
+   }
+  ]
+ }
+}
