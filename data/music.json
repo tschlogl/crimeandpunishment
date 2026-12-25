@@ -1,0 +1,9 @@
+{
+ "main_theme": ["main_theme"], "intro_theme": ["intro_theme"], "ending_theme": ["ending_theme"],
+ "confrontation_theme": ["confrontation_theme"], "svidrigailov": ["noite_beethoven", "confrontation_theme"],
+ "tension_theme": ["tension_theme"], "night": ["noite_beethoven"],
+ "explore_day": ["explore_day", "praca_borodin"], "explore_night": ["explore_night", "familia_chopin"],
+ "praca": ["praca_borodin", "explore_day"], "sonia": ["sonia_chopin", "familia_chopin"],
+ "familia": ["familia_chopin", "explore_night"], "usuraria": ["usuraria_mussorgsky", "explore_night"],
+ "gain": {"explore_day": 0.74, "confrontation_theme": 0.68, "intro_theme": 1.0, "sonia_chopin": 0.95}
+}

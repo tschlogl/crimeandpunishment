@@ -1,4 +1,6 @@
 import math, pygame
+from ornament import frame
+from old_photo import medallion
 from ui_widgets import C_GOLD, C_MUTED, wrap_text, draw_panel
 from dossier_rel import INK, INK_RED, draw_relations, draw_places
 from canon_tracker import canon_report
@@ -35,8 +37,8 @@ class ProfileView:
     def draw(self, surf, state, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,225)); surf.blit(s, (0,0))
         mx, my, mw, mh = 60, 72, w - 120, h - 102; bg = self.res.image('ui/bg_dossie.png', (mw, mh))
-        if bg: surf.blit(bg, (mx, my)); pygame.draw.rect(surf, C_GOLD, (mx, my, mw, mh), 1, border_radius=10)
-        else: draw_panel(surf, (mx,my,mw,mh), (20,18,16,252)); pygame.draw.rect(surf, C_GOLD, (mx,my,mw,mh), 1, border_radius=10)
+        if bg: surf.blit(bg, (mx, my)); frame(surf, (mx, my, mw, mh))
+        else: draw_panel(surf, (mx,my,mw,mh), (20,18,16,252)); frame(surf, (mx,my,mw,mh))
         draw_panel(surf, (mx + 22, my + 14, 370, 42), (16, 14, 12, 215))
         surf.blit(self.res.f_title.render(self.i18n.t('prof.dossier'), True, C_GOLD), (mx+34, my+20))
         self.btn_tab_psy = TabPill((mx + mw - 565, my + 18, 155, 36), self.i18n.t('prof.tab_psy'), self.res.f_ui_sm, self.tab == 'PSY')
@@ -48,16 +50,16 @@ class ProfileView:
         if self.tab == 'LOC': draw_places(self, surf, state, mx, my); return
         pt = (state.lang == 'pt'); traits = dict({'pride':40,'rationalism':50,'empathy':20,'guilt':30,'paranoia':35}, **getattr(state, 'traits', {}))
         dom = max([k for k, _, _ in SPECS], key=lambda k: traits.get(k, 0)); emo = [e for k, _, e in SPECS if k == dom][0]
-        spr = self.res.image(f'personagens/raskolnikov/raskolnikov_sem_chapeu_{emo}.png', (175, 232), True)
-        if spr: surf.blit(spr, spr.get_rect(center=(mx + 345, my + 275)))
-        draw_panel(surf, (mx + 185, my + 422, 320, 134), (18, 15, 12, 232)); pygame.draw.rect(surf, (92, 76, 44), (mx + 185, my + 422, 320, 134), 1, border_radius=6)
-        ar = self.res.f_italic.render(self.i18n.t(f'prof.arch_{dom}'), True, C_GOLD); surf.blit(ar, ar.get_rect(center=(mx + 345, my + 440)))
+        spr = medallion(self.res, f'personagens/raskolnikov/raskolnikov_sem_chapeu_{emo}.png')
+        if spr: surf.blit(spr, spr.get_rect(center=(mx + 370, my + 315)))
+        draw_panel(surf, (mx + 182, my + 462, 362, 98), (18, 15, 12, 236)); pygame.draw.rect(surf, (92, 76, 44), (mx + 182, my + 462, 362, 98), 1, border_radius=4)
+        ar = self.res.f_italic.render(self.i18n.t(f'prof.arch_{dom}'), True, C_GOLD); surf.blit(ar, ar.get_rect(center=(mx + 363, my + 477)))
         sk = getattr(state, 'chars', {}).get('Rodion Raskolnikov', {}).get('skills', {})
         sk_s = f"Acad {sk.get('Academia',1)} | Pers {sk.get('Persuasion',1)} | Obs {sk.get('Observation',1)} | {'Ruas' if pt else 'Street'} {sk.get('Streetwise',1)}"
         c_sc, c_vd, _ = canon_report(state); ok_c = state.can_confess() if hasattr(state, 'can_confess') else False
         st_c = ('Confissão: PRONTA' if ok_c else 'Confissão: dia 3+, redenção 75%, culpa 80%') if pt else ('Confession: READY' if ok_c else 'Confession: day 3+, redemption 75%, guilt 80%')
         for idx_s, (tx_s, cl_s) in enumerate([(f"{'Perícias (+8%/nv)' if pt else 'Skills (+8%/lv)'}: {sk_s}", (225,215,195)), (f"{'Cânone' if pt else 'Canon'}: {c_sc}% ({c_vd})", C_GOLD), (st_c, (110,205,135) if ok_c else (215,120,110))]):
-            surf.blit(self.res.f_ui_sm.render(tx_s, True, cl_s), (mx + 196, my + 462 + idx_s * 28))
+            surf.blit(self.res.f_ui_sm.render(tx_s, True, cl_s), (mx + 194, my + 491 + idx_s * 21))
         cx, cy, rad = mx + 762, my + 214, 62; angs = [-math.pi/2 + i * 2 * math.pi / 5 for i in range(5)]
         for pct in (0.33, 0.66, 1.0):
             r = rad * pct; pygame.draw.polygon(surf, (150, 132, 106), [(cx+r*math.cos(a), cy+r*math.sin(a)) for a in angs], 1)
@@ -68,7 +70,7 @@ class ProfileView:
         surf.blit(poly, (0,0)); pygame.draw.polygon(surf, INK_RED, pts, 2); hov_k = None
         for i, (k, col, _) in enumerate(SPECS):
             px, py = int(pts[i][0]), int(pts[i][1]); ca, sa = math.cos(angs[i]), math.sin(angs[i])
-            short_lbl = self.i18n.t(f'prof.{k}').split('&')[0].strip()
+            short_lbl = self.i18n.t(f'prof.{k}').split('&')[0].strip().title()
             lb = self.res.f_ui_sm.render(f'{short_lbl} {traits.get(k,0)}%', True, tuple(int(c * 0.7) for c in col))
             lx = cx + (rad + 10) * ca - (lb.get_width()//2 if abs(ca)<0.2 else (lb.get_width() if ca<0 else 0))
             ly = cy + (rad + 10) * sa - (18 if sa < -0.5 else (2 if sa > 0.5 else 8))

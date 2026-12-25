@@ -5,7 +5,7 @@ from dialogue_flow import send_ai, tell_truth, start_talk
 from inventory_view import item_label
 from item_effects import is_used
 from menu_events import handle_menu_group
-from achievements import check_achievements, unlock_many
+from achievements import unlock_many
 
 def handle_modal_event(g, ev):
     if handle_menu_group(g, ev): return
@@ -29,32 +29,6 @@ def handle_modal_event(g, ev):
             g.travel(g.v_map.sel_loc, g.v_map.sel_cost); return
         for lname, r in g.v_map.pins:
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r.collidepoint(ev.pos): g.v_map.sel_loc = g.v_map.pinned = lname
-    elif g.mode == 'ITEMS':
-        if g.v_srch.btn_close and g.v_srch.btn_close.clicked(ev): g.v_srch.open_ts = 0; g.mode = 'EXP'
-        elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and g.v_srch.scene_r.collidepoint(ev.pos):
-            hit = False; g.v_srch.ping = (ev.pos, pygame.time.get_ticks())
-            for kind, k, lbl, r, extra in g.v_srch.spots:
-                if r.collidepoint(ev.pos):
-                    hit = True; g.res.play_sfx('sfx_item'); axe_k = [x for x in g.state.items if 'axe' in x][0]
-                    if kind == 'AXE_HIDE':
-                        if axe_k not in g.state.inventory: g.state.inventory.append(axe_k)
-                        g.state.collected_items.add(axe_k.lower()); g.state.suspicion = min(100, g.state.suspicion+10); g.state.add_log('Found the hidden axe under the sofa.'); g.notify('Encontrou o machado (+10% Suspeita).' if g.state.lang=='pt' else 'Found the axe (+10% Suspicion).'); g.mode = 'EXP'
-                    elif kind == 'ITEM':
-                        if k not in g.state.inventory: g.state.inventory.append(k)
-                        g.state.collected_items.add(k.lower()); g.state.add_log(f'Picked up {k}.'); g.notify(('Recolheu: ' if g.state.lang=='pt' else 'Picked up: ') + lbl); g.mode = 'EXP'
-                    else:
-                        g.state.searched_clues.append(k); desc_c, stat, val = extra; g.state.add_log(desc_c); g.notify(desc_c)
-                        if stat == 'susp': g.state.suspicion = min(100, g.state.suspicion + val)
-                        elif stat == 'rubles': g.state.rubles = getattr(g.state, 'rubles', 0) + val
-                        elif stat == 'calm': g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - val)
-                        elif stat in g.state.traits: g.state.traits[stat] = min(100, g.state.traits.get(stat, 0) + val)
-                    if kind != 'trap' and g.v_srch.bonus_left() > 0:
-                        g.state.rubles = getattr(g.state, 'rubles', 0) + 1; g.state.traits['paranoia'] = max(0, g.state.traits.get('paranoia', 0) - 2)
-                        g.notify(('Bônus Rapidez: +1 R e -2% Paranoia!' if g.state.lang=='pt' else 'Speed Bonus: +1 R & -2% Paranoia!'))
-                    for a in check_achievements(g.state): g.notify(('Conquista: ' if g.state.lang=='pt' else 'Achievement: ') + a)
-                    save_game(g.state); break
-            if not hit:
-                g.notify('Apenas poeira antiga e sombras.' if g.state.lang=='pt' else 'Only old dust and shadows.')
     elif g.mode == 'PAUSE':
         for k, b in g.v_mod.buttons:
             if b.clicked(ev):

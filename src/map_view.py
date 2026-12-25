@@ -1,5 +1,6 @@
 import math, pygame
 from game_state import SCENES, CHARS_DIR, match_asset, loc_label, npc_label
+from ornament import frame
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 
@@ -41,7 +42,7 @@ class MapView:
     def draw(self, surf, state, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0))
         mx, my, mw, mh = 60, 72, w - 120, h - 102; draw_panel(surf, (mx,my,mw,mh), (22,19,16,252))
-        pygame.draw.rect(surf, C_GOLD, (mx,my,mw,mh), 1, border_radius=10); pt = (state.lang == 'pt')
+        frame(surf, (mx,my,mw,mh)); pt = (state.lang == 'pt')
         surf.blit(self.res.f_title.render(self.i18n.t('map.title'), True, C_GOLD), (mx+32, my+20))
         self.btn_close = CloseSeal((mx+mw-58, my+18, 36, 36), self.res.f_sub, (34,26,22), (175,145,95)); self.btn_close.draw(surf, mpos)
         map_r = pygame.Rect(mx+32, my+76, 730, mh-108); bg = self.res.image('cenarios/mapa_sao_petersburgo.png', (map_r.w, map_r.h))

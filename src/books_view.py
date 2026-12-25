@@ -1,4 +1,5 @@
 import pygame
+from ornament import frame
 from ui_widgets import C_GOLD, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 from manuscript import list_books
@@ -16,7 +17,7 @@ class BooksView:
     def draw(self, surf, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,232)); surf.blit(s, (0,0))
         bx, by, bw, bh = 74, 68, w - 148, h - 100; bg = self.res.image('ui/bg_livro_aberto.png', (bw, bh))
-        if bg: surf.blit(bg, (bx, by)); pygame.draw.rect(surf, C_GOLD, (bx, by, bw, bh), 1, border_radius=12)
+        if bg: surf.blit(bg, (bx, by)); frame(surf, (bx, by, bw, bh))
         else: draw_panel(surf, (bx, by, bw, bh), (48, 28, 20, 255)); pygame.draw.rect(surf, PAGE, (bx+18, by+16, bw-36, bh-32), border_radius=8)
         lx, rx, pw_pg, py, ph = (bx + 242, bx + 592, 272, by + 90, bh - 150) if bg else (bx + 46, bx + bw // 2 + 28, (bw - 36) // 2 - 58, by + 34, bh - 64)
         pt = (self.i18n.lang == 'pt')

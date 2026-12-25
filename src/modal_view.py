@@ -1,4 +1,5 @@
 import pygame
+from ornament import frame
 from ui_widgets import C_GOLD, C_SUSP, C_TEXT, Button, draw_panel
 class ModalView:
     def __init__(self, res, i18n):
@@ -6,7 +7,7 @@ class ModalView:
     def draw(self, surf, title, opts, mpos, show_back=True, empty=''):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,215)); surf.blit(s, (0,0))
         mw, mh = 640, min(620, (150 if show_back else 90) + len(opts)*52); mx, my = (w-mw)//2, (h-mh)//2
-        draw_panel(surf, (mx,my,mw,mh), (22,19,17,252)); pygame.draw.rect(surf, C_GOLD, (mx,my,mw,mh), 1, border_radius=8)
+        draw_panel(surf, (mx,my,mw,mh), (22,19,17,252)); frame(surf, (mx,my,mw,mh))
         surf.blit(self.res.f_title.render(title, True, C_GOLD), (mx+28, my+20)); self.buttons = list(); yb = my + 70
         if not opts and empty: surf.blit(self.res.f_italic.render(empty, True, C_TEXT), (mx+28, my+56))
         for k, lbl, fg in opts:

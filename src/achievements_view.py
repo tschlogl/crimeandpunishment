@@ -1,4 +1,5 @@
 import pygame
+from ornament import frame
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, wrap_text, draw_panel
 from profile_view import CloseSeal
 from achievements import CATALOG, load_unlocked
@@ -10,7 +11,7 @@ class AchievementsView:
         if pygame.time.get_ticks() - self.un_t > 1500: self.un, self.un_t = load_unlocked(), pygame.time.get_ticks()
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,232)); surf.blit(s, (0,0))
         mx, my, mw, mh = 70, 56, w - 140, h - 92; draw_panel(surf, (mx,my,mw,mh), (20,18,16,252))
-        pygame.draw.rect(surf, C_GOLD, (mx,my,mw,mh), 1, border_radius=10); pt = (self.i18n.lang == 'pt')
+        frame(surf, (mx,my,mw,mh)); pt = (self.i18n.lang == 'pt')
         un = self.un; tot = len(CATALOG); cnt = sum(1 for c in CATALOG if c[0] in un)
         tit = f"{'CONQUISTAS & FINAIS' if pt else 'ACHIEVEMENTS & ENDINGS'}  ({cnt}/{tot})"
         surf.blit(self.res.f_title.render(tit, True, C_GOLD), (mx+32, my+18))

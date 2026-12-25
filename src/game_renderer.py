@@ -3,14 +3,19 @@ from game_state import npc_label
 from save_system import has_save
 from game_actions import W, H, fit_rect
 from dialogue_flow import pump_inbox, special_opts
+import search_events
 from ui_widgets import C_GOLD, C_TEXT, C_SUSP, wrap_text, draw_panel
 
 def draw_scene(g, sc, mode, mpos):
     """Atras de telas cheias a cena quase nao aparece: redesenha so 3x por segundo e poupa a CPU."""
-    if mode in ('EXP', 'DIA', 'TALK', 'PAUSE'): g.v_exp.draw_bg_hud(sc, g.state, mpos); g.snap = None; return
+    if mode in ('EXP', 'DIA', 'TALK', 'PAUSE'): g.v_exp.draw_bg_hud(sc, g.state, mpos, lambda: g.mind.scene(sc, g.state, mpos, g.cfg.soft_fx, mode == 'DIA')); g.snap = None; return
     now = pygame.time.get_ticks()
     if getattr(g, 'snap', None) is None or now - g.snap[1] > 350: g.v_exp.draw_bg_hud(sc, g.state, mpos); g.snap = (sc.copy(), now)
     else: sc.blit(g.snap[0], (0, 0))
+
+def draw_search(g, sc, mpos):
+    search_events.tick(g, mpos)
+    if g.mode == 'ITEMS': g.v_srch.draw(sc, g.state, mpos)
 
 def draw_mode(g, sc, mode, mpos):
     if g.state is None:
@@ -20,6 +25,7 @@ def draw_mode(g, sc, mode, mpos):
         elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
         return
     if mode == 'INTRO': g.v_intro.draw(sc, mpos)
+    elif mode == 'NIGHT': g.v_night.tick(mpos); g.v_night.draw(sc, g.state, mpos, g.mind, g.cfg.soft_fx)
     elif mode == 'DAWN': g.v_story.draw_dawn(sc, g.state, mpos)
     elif mode in ('END', 'BOOKS'):
         g.v_story.draw_end(sc, g.state, mpos)
@@ -31,7 +37,7 @@ def draw_mode(g, sc, mode, mpos):
         elif mode == 'PROF': g.v_prof.draw(sc, g.state, mpos)
         elif mode == 'JRN': g.v_jrn.draw(sc, g.state, mpos)
         elif mode == 'MOVE': g.v_map.draw(sc, g.state, mpos)
-        elif mode == 'ITEMS': g.v_srch.draw(sc, g.state, mpos)
+        elif mode == 'ITEMS': draw_search(g, sc, mpos)
         elif mode == 'PAUSE':
             opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
             g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False)

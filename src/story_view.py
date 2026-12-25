@@ -3,6 +3,7 @@ import json, pygame
 from game_state import BASE, SCENES, match_asset, loc_label
 from manuscript import epilogue_prose
 from canon_tracker import canon_report
+from ornament import frame
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, Button, wrap_text, draw_panel
 
 W, H = 1280, 720
@@ -61,7 +62,7 @@ class StoryView:
 
     def draw_confirm(self, surf, g, mpos):
         title, text, yes, _ = g.confirm; s = pygame.Surface((W, H), pygame.SRCALPHA); s.fill((8, 7, 6, 205)); surf.blit(s, (0, 0)); lines = wrap_text(text, self.res.f_text, 560); h = 150 + 28 * len(lines); x, y = W // 2 - 320, H // 2 - h // 2
-        draw_panel(surf, (x, y, 640, h), (22, 19, 17, 252)); pygame.draw.rect(surf, C_GOLD, (x, y, 640, h), 1, border_radius=8); self._center(surf, self.res.f_title, title, y + 36, C_GOLD)
+        draw_panel(surf, (x, y, 640, h), (22, 19, 17, 252)); frame(surf, (x, y, 640, h), 38); self._center(surf, self.res.f_title, title, y + 36, C_GOLD)
         for i, l in enumerate(lines): self._center(surf, self.res.f_text, l, y + 78 + i * 28, C_TEXT)
         self.btns = [('YES', Button((x + 28, y + h - 60, 284, 42), yes, self.res.f_ui, fg=C_SUSP, align='center')), ('NO', Button((x + 328, y + h - 60, 284, 42), self.i18n.t('btn.back'), self.res.f_ui, fg=C_TEXT, align='center'))]
         for _, b in self.btns: b.draw(surf, mpos)

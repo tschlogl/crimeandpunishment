@@ -23,6 +23,7 @@ def npc_label(name, pt): return match_asset(PT_NPCS, name or '', name or '') if 
 class GameState:
     def __init__(self, lang='en'):
         self.lang, self.turns, self.turn_idx, self.day = lang, ['Morning','Afternoon','Evening','Night'], 0, 1
+        self.dread, self.panic_day, self.search_lock, self.cleared_scenes, self.nights_done = 20, 0, [], [], []
         self.suspicion, self.redemption, self.stage, self.razumikhin_visited, self.rubles, self.tea_bonus = 15, 10, 'initial_turmoil', False, 15, False
         self.traits = {'pride': 40, 'rationalism': 50, 'empathy': 20, 'guilt': 30, 'paranoia': 35}
         self.met_npcs = ['Dmitri Razumikhin', 'Pulcheria Alexandrovna Raskolnikova', 'Dunya Raskolnikova']
@@ -92,6 +93,7 @@ class GameState:
         for _ in range(periods):
             if self.turn_idx < 3: self.next_turn()
             else: self.sleep_next_day()
+            __import__('mind').drift(self)
         return self.day != day
     def npcs_here(self):
         t = self.turns[self.turn_idx]

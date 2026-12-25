@@ -1,5 +1,6 @@
 """Barras que deslizam ate o valor novo e numeros que sobem quando algo muda."""
 import pygame
+from ornament import BRASS, BRASS_LO, BRASS_HI
 
 
 class HudFX:
@@ -21,6 +22,10 @@ class HudFX:
         lo, hi = min(sh, real), max(sh, real)
         if hi - lo > 0.5: pygame.draw.rect(surf, (245, 235, 205), (x, y, int(w * hi / 100), 8), border_radius=4)
         pygame.draw.rect(surf, col, (x, y, int(w * lo / 100), 8), border_radius=4)
+        if lo > 4: pygame.draw.line(surf, tuple(min(255, c + 70) for c in col), (x + 4, y + 2), (x + int(w * lo / 100) - 4, y + 2), 1)
+        for i in range(1, 4): pygame.draw.line(surf, (14, 10, 8), (x + w * i // 4, y + 1), (x + w * i // 4, y + 6), 1)
+        pygame.draw.rect(surf, BRASS, (x - 1, y - 1, w + 2, 10), 1, border_radius=5)
+        for ex in (x - 4, x + w): pygame.draw.rect(surf, BRASS_LO, (ex, y - 3, 5, 14), border_radius=2); pygame.draw.rect(surf, BRASS_HI, (ex, y - 3, 5, 14), 1, border_radius=2)
 
     def draw_floats(self, surf, font):
         now = pygame.time.get_ticks(); self.floats = [f for f in self.floats if now - f[2] < 1900]

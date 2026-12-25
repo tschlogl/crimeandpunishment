@@ -2,6 +2,7 @@ import sys, pygame
 from game_actions import apply_display, map_pos, refresh_env, pass_time, switch_lang
 from dialogue_flow import send_ai, leave_talk, do_special
 from modal_events import handle_modal_event
+import search_events
 
 DEAD_KEYS = {'~', '´', '`', '^', '¨'}
 
@@ -25,6 +26,8 @@ def handle_event(g, ev, mpos):
         esc = ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE; act = next((k for k, b in g.v_story.btns if b.clicked(ev)), 'NO' if esc else None)
         if act: g.mode = g.confirm[3]; (g.confirm_fn() if act == 'YES' else None)
         return
+    if g.mode == 'NIGHT': g.v_night.handle(g, ev); return
+    if g.mode == 'ITEMS': search_events.handle(g, ev); return
     if g.mode == 'DAWN':
         if g.v_story.ready() and (ev.type == pygame.MOUSEBUTTONDOWN or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_ESCAPE))): g.mode = 'EXP'
         return
@@ -33,7 +36,7 @@ def handle_event(g, ev, mpos):
         if g.mode == 'ACH': g.mode = 'MENU'; return
         if g.mode == 'DIA' and not g.v_dia.waiting: talk_pick(g, 'EXIT_CHAT', 'EXIT'); return
         if g.mode == 'BOOKS': g.mode = g.books_return
-        elif g.mode in ('PROF','JRN','INV','MOVE','TALK','ITEMS'):
+        elif g.mode in ('PROF','JRN','INV','MOVE','TALK'):
             g.mode = g.sub_return if g.mode in ('PROF','JRN') else ('DIA' if (g.mode=='INV' and g.v_inv.npc_mode) else 'EXP')
         elif g.mode in ('EXP','PAUSE'): g.mode = 'PAUSE' if g.mode == 'EXP' else 'EXP'
     if g.state and ev.type == pygame.KEYDOWN and g.mode in ('EXP','INV','PROF','JRN','MOVE'):
@@ -57,6 +60,7 @@ def handle_event(g, ev, mpos):
                 elif act == 'SLEEP':
                     g.res.play_sfx('sfx_relogio'); pass_time(g, 1)
                 elif act == 'CONFESS': g.ask_end('public_confession')
+                elif act == 'ITEMS': search_events.begin(g)
                 else: g.mode = act
                 return
     elif g.mode == 'DIA':

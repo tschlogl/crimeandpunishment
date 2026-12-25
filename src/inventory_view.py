@@ -1,6 +1,7 @@
 import pygame
 from game_state import ITEMS_IMG, match_asset
 from item_effects import is_used
+from ornament import frame
 from ui_widgets import C_GOLD, C_TEXT, C_SUSP, C_MUTED, Button, wrap_text, draw_panel
 PT_ITEMS = {"mother's letter":'Carta de Pulkhéria', 'copper coins':'Moedas de Cobre', 'kopek':'Moedas de Copeque', 'rag':'Trapo Ensanguentado', 'axe':'Machado de Carpinteiro', 'vodka':'Garrafa de Vodca', 'coin':'Copeques Gastos', 'handkerchief':'Lenço Desfiado', 'bottle':'Garrafa Empoeirada', 'old newspaper':'Jornal Antigo', 'fresh newspaper':'Jornal de Hoje', 'note':'Bilhete Policial', 'testament':'Novo Testamento', 'cross':'Cruz de Cipreste', 'bundle':'Trouxa Penhorada'}
 EFF_INFO = {
@@ -32,7 +33,7 @@ class InventoryView:
         mx, my, mw, mh = 120, 60, 1040, 600; bg = self.res.image('ui/bg_mochila.png', (mw, mh))
         if bg: surf.blit(bg, (mx, my))
         else: draw_panel(surf, (mx,my,mw,mh), (22,19,17,252))
-        pygame.draw.rect(surf, C_GOLD, (mx,my,mw,mh), 1, border_radius=8)
+        frame(surf, (mx,my,mw,mh))
         draw_panel(surf, (mx+22, my+16, 440, 42), (16, 14, 12, 220))
         rub = getattr(state, 'rubles', 15); pt = (state.lang == 'pt')
         surf.blit(self.res.f_title.render(self.i18n.t('inv.title'), True, C_GOLD), (mx+34, my+21))

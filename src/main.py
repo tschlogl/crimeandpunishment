@@ -15,9 +15,11 @@ from achievements_view import AchievementsView
 from map_view import MapView
 from search_view import SearchView
 from story_view import StoryView
+from night_view import NightView
+from mind_fx import MindFX
 from settings_manager import SettingsManager
 from telemetry import install_crash_hook
-from game_actions import W, H, apply_display, map_pos, trigger_ending, new_day, refresh_env
+from game_actions import W, H, apply_display, map_pos, trigger_ending, new_day, refresh_env, night_then
 from save_system import save_game
 from event_handlers import handle_event
 from game_renderer import render_frame
@@ -36,7 +38,7 @@ class Game:
         self.v_mod = ModalView(self.res, self.i18n); self.v_intro = IntroView(self.res, self.i18n)
         self.v_opt = OptionsView(self.res, self.i18n); self.v_prof = ProfileView(self.res, self.i18n)
         self.v_jrn = JournalView(self.res, self.i18n); self.v_books = BooksView(self.res, self.i18n); self.v_ach = AchievementsView(self.res, self.i18n)
-        self.v_map = MapView(self.res, self.i18n); self.v_srch = SearchView(self.res, self.i18n); self.v_story = StoryView(self.res, self.i18n)
+        self.v_map = MapView(self.res, self.i18n); self.v_srch = SearchView(self.res, self.i18n); self.v_story = StoryView(self.res, self.i18n); self.v_night, self.mind = NightView(self.res, self.i18n), MindFX(self.res)
         self.inbox, self.dia_token, self.lm_warned, self.confirm, self.toast_queue = queue.Queue(), 0, False, None, []
         self.opt_return = self.sub_return = self.books_return = 'MENU'
         self.mode, self.toast, self.toast_until = 'MENU', '', 0
@@ -55,9 +57,9 @@ class Game:
         self.ask(title, text, 'SIM' if pt else 'YES', lambda: trigger_ending(self, end))
     def travel(self, dest, cost): self.res.play_sfx('sfx_passos'); self.fade_ts, self.fade_next, self.fade_cost, self.mode = pygame.time.get_ticks(), dest, cost, 'EXP'
     def arrive(self):
-        s, dest, cost = self.state, self.fade_next, self.fade_cost; self.fade_next = None; turned = s.advance(cost)
+        s, dest, cost, day = self.state, self.fade_next, self.fade_cost, self.state.day; self.fade_next = None; turned = s.advance(cost)
         s.location = dest; s.known_locs.add(dest); s.known_locs.update(s.locs[dest].get('exits', {})); s.add_log(f'Arrived at {dest}.')
-        if turned: self.fade_ts = 0; new_day(self)
+        if turned: self.fade_ts = 0; night_then(self, day, lambda: new_day(self))
         else: save_game(s); refresh_env(self, True)
     def run(self):
         while True:

@@ -1,3 +1,11 @@
+## Patch 033 (2026-12-25) - Busca com Peso, Noites de Delirio & Visual de Epoca
+* **Vasculhar (search_*.py, data/search_profiles.json):** o achado aparece numa carta na tela, com o cronometro parado, e so entra na mochila ou no diario depois da confirmacao. A janela continua aberta. Agora se segura o botao para remexer, e a lente esquenta perto do que esta escondido. Cinco tipos de busca conforme o lugar (calma, no escuro com fosforos, na multidao, com passos se aproximando e sob vigia), cada um com tempo, risco e recompensa proprios.
+* **Mente (mind.py, night_view.py, mind_games.py, mind_fx.py):** pavor que sobe com suspeita, culpa, paranoia e madrugada. Quatro noites obrigatorias (dias 1, 3, 5 e 6: medo, vertigem, paranoia e panico), cada uma com cena, prova curta e tres escolhas. Ataque de panico quando o pavor passa do limite, no maximo um por dia. Sussurros, olhos, vultos, tontura e achados que nao existem. Opcao "Reduzir Tontura e Tremor".
+* **Expressoes:** 54 retratos novos. Todos os personagens tem as seis emocoes com rosto proprio (Razumikhin ja tinha), e Raskolnikov ganhou medo, panico, vertigem, paranoia, exaustao e choro para as noites.
+* **Visual de epoca (ornament.py, old_photo.py):** botoes de couro e latao, molduras ornamentadas, barras em tubo, diario com texto nas linhas do papel e foto presa por clipe, dossie com medalhao no oval pintado, objetos sem sombra branca.
+* **Trilha (dynamic_audio.py, data/music.json):** cinco gravacoes novas (Borodin, Chopin, Beethoven e Mussorgsky), listas por lugar, quatro camadas de ambiente e dez efeitos. Creditos em assets/audio/CREDITOS.md.
+* **Correcao:** a cena do machado aparecia tambem na escadaria.
+
 ## Patch 032 (2026-12-25) - Partida Jogavel do Comeco ao Fim, Retratos Vivos & Tres Finais
 * **Personagens:** Dunia e Pulqueria usam os proprios retratos (antes aparecia o de Rodion), so entram a partir do dia 2, e o vinculo delas voltou a contar. Nomes em portugues na interface. Recorte limpo em todos os retratos: sem moldura branca, sem furos no xale e sem o fundo branco do oficial Volkov (portrait_cut.py).
 * **Dialogo (dialogue_flow.py, dialogue_view.py, data/dialogue_beats.json):** opcoes sempre presentes e sem repetir na mesma conversa, saudacoes que variam, falas escritas por personagem quando a IA falha ou se repete, resposta da IA aplicada so na thread principal.

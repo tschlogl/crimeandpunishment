@@ -6,7 +6,7 @@ from search_clues import legacy_clues
 SAVE_PATH = (Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent) / 'saves' / 'slot1.json'
 def has_save(): return SAVE_PATH.exists()
 BACKUP = SAVE_PATH.with_name('slot1_anterior.json')
-FIELDS = ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations','searched_clues','truth_told','talk_used','talk_count')
+FIELDS = ('lang','day','turn_idx','location','suspicion','redemption','stage','razumikhin_visited','rubles','tea_bonus','inventory','journal','chronicle','traits','met_npcs','relations','searched_clues','truth_told','talk_used','talk_count','dread','panic_day','search_lock','cleared_scenes','nights_done')
 OLD_NAMES = {'Pulcheria Raskolnikova':'Pulcheria Alexandrovna Raskolnikova','Avdotya (Dunya) Raskolnikova':'Dunya Raskolnikova'}
 def read_save():
     try: return json.loads(SAVE_PATH.read_text(encoding='utf-8'))

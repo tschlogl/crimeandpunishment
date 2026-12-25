@@ -14,11 +14,9 @@ class ResourceManager:
         self.f_text = pygame.font.Font(str(fp), 21) if fp.exists() else pygame.font.SysFont('georgia', 20)
         self.f_sub = pygame.font.Font(str(fp), 18) if fp.exists() else pygame.font.SysFont('georgia', 17)
         self.f_italic = pygame.font.Font(str(fi), 20) if fi.exists() else pygame.font.SysFont('georgia', 19, italic=True)
-        self.f_ui = pygame.font.SysFont('segoeui', 15, bold=True)
-        self.f_ui_sm = pygame.font.SysFont('segoeui', 13)
-        for n in ['sfx_item', 'sfx_passos', 'sfx_pena', 'sfx_porta', 'sfx_relogio', 'sfx_coracao', 'sfx_sino']:
-            p = ASSETS / 'audio' / f'{n}.wav'
-            if p.exists(): self.sounds[n] = pygame.mixer.Sound(str(p))
+        self.f_ui = pygame.font.Font(str(fp), 19) if fp.exists() else pygame.font.SysFont('georgia', 16)
+        self.f_ui_sm = pygame.font.Font(str(fp), 16) if fp.exists() else pygame.font.SysFont('georgia', 14)
+        for p in (ASSETS / 'audio').glob('sfx_*.wav'): self.sounds[p.stem] = pygame.mixer.Sound(str(p))
         if 'sfx_pena' in self.sounds: self.sounds['sfx_pena'].set_volume(0.25)
     def path(self, rel): return ASSETS / 'images' / rel
     def play_sfx(self, n, vol=1.0):

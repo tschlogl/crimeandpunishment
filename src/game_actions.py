@@ -2,7 +2,9 @@ import os, pygame
 from manuscript import archive_book
 from achievements import check_achievements
 from save_system import save_game
+from game_state import SCENES
 from story_view import apply_day
+import mind
 
 W, H = 1280, 720
 
@@ -33,7 +35,8 @@ def refresh_env(g, reset=True):
     if g.state.suspicion >= 100: trigger_ending(g, 'captured'); return
     t = g.state.turns[g.state.turn_idx]; info = g.state.locs[g.state.location]
     eff = info.get('time_effects', {}).get(t, '')
-    g.v_exp.set_text(info['description'] + (' ' + eff if eff else ''), reset)
+    if reset and mind.panic_due(g.state): panic(g)
+    g.v_exp.set_text(info['description'] + (' ' + eff if eff else ''), reset, mind.intrusion(g.state))
 
 def new_day(g):
     """Depois de virar o dia: evento, cartela e auto-save. O oitavo dia nunca chega."""
@@ -41,7 +44,20 @@ def new_day(g):
     if g.state.suspicion >= 100 or not ev: refresh_env(g, True); return
     save_game(g.state); refresh_env(g, True); g.res.play_sfx('sfx_sino', 0.8); g.v_story.open(); g.mode = 'DAWN'
 
+def panic(g):
+    """Ataque de panico: no maximo um por dia, quando o pavor transborda."""
+    g.state.panic_day = g.state.day; key = next((k for k in SCENES if k in g.state.location), 'Garret')
+    g.v_night.open(dict(mind.DATA['panic'], bg=key), lambda: (save_game(g.state), refresh_env(g, True))); g.mode = 'NIGHT'
+
+def night_then(g, day, fn):
+    """Algumas noites Raskolnikov nao atravessa dormindo: a cena acontece antes de o dia virar na tela."""
+    n = mind.night_for(g.state, day)
+    if not n: fn(); return
+    g.state.nights_done.append(str(day)); away = 'Garret' not in g.state.location
+    g.v_night.open(n, fn, ('Você volta ao quarto pelas ruas vazias e se deita sem tirar o casaco.', 'You go back to your room through empty streets and lie down without taking off your coat.') if away else None); g.mode = 'NIGHT'
+
 def pass_time(g, periods):
+    if g.state.turn_idx == 3 and mind.night_for(g.state, g.state.day): night_then(g, g.state.day, lambda: pass_time(g, periods)); return
     if g.state.advance(periods): new_day(g)
     else: save_game(g.state); refresh_env(g, True)
 
