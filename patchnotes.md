@@ -1,3 +1,9 @@
+## Patch 041 (2026-12-26) - O Caminho do Pacto
+* **Dossie, aba Destino:** a confissao dizia "Dia 3 em diante", mas a regra e o dia 6. Corrigido. O pacto agora tambem mostra o dia 6 e como propor. A nota da confissao inclui o caminho do setimo dia, para quem contou a verdade a Sonia.
+* **Aviso:** quando Porfiri passa a aceitar a proposta, o jogo avisa uma vez e anota no diario.
+* **Cena da visita:** se o vinculo ainda nao basta, Porfiri convida voce a procura-lo antes do fim (fala nova, com voz).
+* **Dificuldade mantida:** em partidas automaticas sem IA, quem buscou o pacto chegou a ele em 14 de 14; quem errava metade das falas, em 2 de 4; com poucas visitas, em 1 de 4; sendo grosseiro, em nenhuma de 4.
+
 ## Patch 040 (2026-12-25) - A Cozinha da Patroa & o Jardim de Verao
 * **Dois lugares novos no mapa:** a cozinha da patroa, na mesma casa do quarto (nao gasta periodo), e o Jardim de Verao, que se abre no terceiro dia. Cada um com pintura de dia e de noite, texto proprio, regra de busca e pistas (agora sao 33 no total).
 * **Cenas:** a historia do tiro de 4 de abril de 1866 no jardim, o prego vazio na cozinha e uma cena nova em que Praskovia Pavlovna fala da promissoria e da filha que morreu.

@@ -73,16 +73,17 @@ def mark(surf, ok, x, y):
 
 def draw_fate(v, surf, state, mx, my, mpos):
     pt = state.lang == 'pt'; f = v.res; x, w = mx + 614, 330; t = state.traits; L = lambda a, b: a if pt else b; bond = state.rel_stat
+    day6 = (state.day >= 6, L(f'Dia 6 em diante (hoje: {state.day})', f'Day 6 onward (today: {state.day})'))
     groups = [(L('Confissão pública', 'Public confession'), L('Na praça, na delegacia ou com Sônia.', 'In the square, at the station or with Sonya.'),
-               [(state.day >= 3, L(f'Dia 3 em diante (hoje: {state.day})', f'Day 3 onward (today: {state.day})')), (t['pride'] <= 85, L(f"Orgulho até 85% (agora {t['pride']}%)", f"Pride up to 85% (now {t['pride']}%)")),
+               [day6, (t['pride'] <= 85, L(f"Orgulho até 85% (agora {t['pride']}%)", f"Pride up to 85% (now {t['pride']}%)")),
                 (state.redemption >= 75, L(f'Redenção 75% (agora {state.redemption}%)', f'Redemption 75% (now {state.redemption}%)')), (t['guilt'] >= 80, L(f"Culpa 80% (agora {t['guilt']}%)", f"Guilt 80% (now {t['guilt']}%)"))]),
-              (L('Pacto com Porfíri', 'Pact with Porfiry'), L('Ele arquiva o caso. Você carrega o resto.', 'He closes the case. You carry the rest.'),
-               [(bond('Porfiry') >= 75, L(f"Vínculo 75% (agora {bond('Porfiry')}%)", f"Bond 75% (now {bond('Porfiry')}%)")), (bond('Porfiry', 'susp') <= 45, L(f"Desconfiança dele até 45% (agora {bond('Porfiry', 'susp')}%)", f"His distrust up to 45% (now {bond('Porfiry', 'susp')}%)"))])]
+              (L('Pacto com Porfíri', 'Pact with Porfiry'), L('Proponha a ele, numa conversa.', 'Offer it to him, in conversation.'),
+               [day6, (bond('Porfiry') >= 75, L(f"Vínculo 75% (agora {bond('Porfiry')}%)", f"Bond 75% (now {bond('Porfiry')}%)")), (bond('Porfiry', 'susp') <= 45, L(f"Desconfiança dele até 45% (agora {bond('Porfiry', 'susp')}%)", f"His distrust up to 45% (now {bond('Porfiry', 'susp')}%)"))])]
     y = my + 94
     for title, sub, rows in groups:
         y = heading(surf, f.f_text, title, x, y, w); y = para(surf, f.f_italic, sub, x, y, w, INK, 21)
         for ok, txt in rows: mark(surf, ok, x + 2, y); surf.blit(f.f_sub.render(txt, True, INK), (x + 24, y - 1)); y += 23
-        if rows is groups[0][2]: y = para(surf, f.f_ui_sm, L('Com 70% de vínculo com Sônia, bastam 60% de redenção e de culpa. Com 100% de redenção, a culpa não conta.', 'With a 70% bond with Sonya, 60% redemption and guilt are enough. At 100% redemption, guilt does not matter.'), x, y, w, (92, 66, 42), 18)
+        if rows is groups[0][2]: y = para(surf, f.f_ui_sm, L('Com 70% de vínculo com Sônia, bastam 60% de redenção e de culpa. Com 100% de redenção, a culpa não conta. No dia 7, basta ter contado a verdade a ela.', 'With a 70% bond with Sonya, 60% redemption and guilt are enough. At 100% redemption, guilt does not matter. On day 7, having told her the truth is enough.'), x, y, w, (92, 66, 42), 18)
         y += 8
     y = heading(surf, f.f_text, L('Captura', 'Arrest'), x, y, w); para(surf, f.f_sub, L(f'Se a suspeita chegar a 100% (agora {state.suspicion}%) ou o sétimo dia acabar sem decisão.', f'If suspicion reaches 100% (now {state.suspicion}%) or the seventh day ends undecided.'), x, y, w, INK, 21)
     sc, verdict, _ = canon_report(state); lx, ly, lw = mx + 176, my + 88, 384; surf.blit(leather(lw, 456, (26, 20, 16, 238), 10), (lx, ly)); pygame.draw.rect(surf, BRASS, (lx + 5, ly + 5, lw - 10, 446), 1)

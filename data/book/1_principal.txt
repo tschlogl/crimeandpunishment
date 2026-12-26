@@ -377,6 +377,7 @@ porfiry/triste: Quem sou eu? Um homem acabado, só isso. Um homem que talvez sin
 * {pact}E se ninguém jamais souber? || And if no one ever knows? ~ rationalism+2
   porfiry/desconfiado: O senhor me propõe um silêncio de dois. Sabe o que é isso, Rodion Románovitch? É carregarmos os dois, até o fim. Eu acabado, e o senhor também. Pense bem, e venha ao meu gabinete. || You are offering me a silence for two. Do you know what that is, Rodion Romanovich? It means that we both carry it, to the end. I finished, and you too. Think it over, and come to my office.
 * {pact}Fico com um dia ou dois || I will take my day or two
+{!pact}porfiry/triste: Se antes disso quiser só conversar, sem protocolo, sabe onde me encontrar. Eu durmo pouco. || If before then you should only wish to talk, off the record, you know where to find me. I sleep little.
 porfiry/neutro: Dou-lhe um dia ou dois para passear. Reze a Deus, meu caro. E, se nesse tempo a noite parecer comprida demais, lembre-se do que eu disse do sol. || I give you a day or two to walk about. Pray to God, my dear fellow. And if in that time the night should seem too long, remember what I said about the sun.
 - Ele sai um pouco curvado, evitando olhar para você. Da janela, você espera que ele dobre a rua. || He goes out a little stooped, avoiding your eyes. From the window you wait until he has turned the corner.
 log: Porfíri veio ao meu quarto e disse o que sabia: "O senhor é o assassino." Deu-me um dia ou dois. || Porfiry came to my room and said what he knew: "You are the murderer." He gave me a day or two.

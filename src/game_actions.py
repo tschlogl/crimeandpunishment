@@ -33,6 +33,8 @@ def map_pos(win_surf, pos):
 def refresh_env(g, reset=True):
     if g.state.stage in ('public_confession', 'porfiry_pact'): trigger_ending(g, g.state.stage); return
     if g.state.suspicion >= 100: trigger_ending(g, 'captured'); return
+    if g.state.porfiry_pact_ready() and 'pact_hint' not in g.state.flags:
+        g.state.flags.append('pact_hint'); m = 'Porfíri baixou a guarda. Talvez aceite ouvir uma proposta sua.' if g.state.lang == 'pt' else 'Porfiry has lowered his guard. He might hear out a proposal from you.'; g.state.add_log(m); g.notify(m)
     t = g.state.turns[g.state.turn_idx]; info = g.state.locs[g.state.location]
     eff = info.get('time_effects', {}).get(t, '')
     if reset and mind.panic_due(g.state): panic(g)

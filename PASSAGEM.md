@@ -1,6 +1,6 @@
 # PASSAGEM DE BASTAO - CRIME AND PUNISHMENT (RPG / VISUAL NOVEL)
 
-## 1. ESTADO ATUAL (PATCH 040 CONCLUIDO)
+## 1. ESTADO ATUAL (PATCH 041 CONCLUIDO)
 * **Branch de trabalho:** `claude/project-thread-29aljo` (PR 1, ainda nao mesclada em `main`).
 * **Engine:** Python 3.12 + pygame-ce, 1280x720 interno, modulos de ate 120 linhas em `src/`, PT/EN, LM Studio local com falas escritas de reserva.
 * **Executavel:** gerar com `build.bat` (os saves ao lado do .exe sao preservados).
@@ -17,6 +17,7 @@
 * Novidades de Nastacia, Razumikhin, Zamiotov e Lebeziatnikov: `data/gossip.json` e `src/hub.py`. Jornais e "Fala Periodica": `data/press.json` e `src/press_view.py`.
 * Lugar novo no mapa: `SCENES` e `PT_LOCS` (`src/game_state.py`), `COORDS` (`src/travel.py`), `data/locations.json` e `locations_pt.json`, `places.json`, `clues.json`, `search_profiles.json`, luzes em `src/scene_fx.py`, som em `src/dynamic_audio.py` e quem o abre em `data/story.json`.
 * Texto dos lugares no mapa e o que muda de dia e de noite: `data/places.json`.
+* Regras dos finais: `GameState.can_confess` e `porfiry_pact_ready` (`src/game_state.py`). A aba Destino (`draw_fate` em `src/dossier_psy.py`) repete os numeros a mao: mudou a regra, mude la tambem.
 * A suspeita para em 95% ate o quinto dia (`GameState.suspicion`), e confissao publica e pacto so abrem a partir do sexto, para o miolo do livro caber na partida.
 * Passagens narradas: textos, ceu e clima em `data/journeys.json`; voz em `assets/audio/narr/<passagem>_<linha>.ogg` (Kokoro, voz `bm_lewis`, velocidade 0.86; mudou o texto em ingles, gere o audio de novo); camadas em `assets/images/jornada` e `src/journey_land.py`.
 * Vozes das cenas: `assets/audio/voz/<codigo>.ogg`, tocadas por `SceneView._speak`. O codigo sai de quem fala e do texto em ingles (`book_text.voice_id`): mudou o texto, a voz some ate rodar `python tools/vozes.py <pasta do Kokoro>`, que so gera o que falta. Voz e velocidade de cada personagem em `CAST`, no mesmo arquivo.
