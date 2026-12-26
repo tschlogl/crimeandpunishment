@@ -2,8 +2,8 @@ import json, pygame
 from pathlib import Path
 from mind import feeling, level
 
-INDOOR = ('Garret', 'Sonya', 'Katerina', 'Pulcheria', 'Lodging', 'Porfiry', 'Pawnbroker', 'Stairwell', 'Police')
-PLACES = (('Sonya', 'sonia'), ('Katerina', 'familia'), ('Pulcheria', 'familia'), ('Pawnbroker', 'usuraria'), ('Building', 'usuraria'), ('Haymarket', 'praca'), ('Bridge', 'praca'), ('Lodging', 'svidrigailov'))
+INDOOR = ('Garret', 'Sonya', 'Katerina', 'Pulcheria', 'Lodging', 'Porfiry', 'Pawnbroker', 'Stairwell', 'Police', 'Kitchen')
+PLACES = (('Sonya', 'sonia'), ('Katerina', 'familia'), ('Pulcheria', 'familia'), ('Pawnbroker', 'usuraria'), ('Building', 'usuraria'), ('Haymarket', 'praca'), ('Bridge', 'praca'), ('Lodging', 'svidrigailov'), ('Garden', 'sonia'))
 LAYERS = ('st_petersburg_ambience', 'amb_chuva', 'amb_vento', 'amb_zumbido', 'amb_multidao')
 
 

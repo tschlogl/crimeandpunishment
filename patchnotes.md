@@ -1,3 +1,12 @@
+## Patch 040 (2026-12-25) - A Cozinha da Patroa & o Jardim de Verao
+* **Dois lugares novos no mapa:** a cozinha da patroa, na mesma casa do quarto (nao gasta periodo), e o Jardim de Verao, que se abre no terceiro dia. Cada um com pintura de dia e de noite, texto proprio, regra de busca e pistas (agora sao 33 no total).
+* **Cenas:** a historia do tiro de 4 de abril de 1866 no jardim, o prego vazio na cozinha e uma cena nova em que Praskovia Pavlovna fala da promissoria e da filha que morreu.
+* **Minigames (scene_games3.py):** "As fontes", projetar tres fontes que alcancem todas as pracas, e "Tres, sete, as", seguir o as nas cartas de Hermann.
+* **Rostos:** o sonhador, o homem do subsolo, o principe, Hermann, Akaki, a patroa, o jornaleiro, Polenka, o escrivao, a gente da praca e o desconhecido.
+* **Pinturas de cena:** o vagao de terceira classe no sonho do principe, o quarto vazio ao lado do de Sonia e o campo no sonho do cavalinho.
+* **Conquistas:** duas novas em "Encontros" e medalhas de bronze no lugar das que eram desenhadas por codigo.
+* **Partidas antigas:** a cozinha ja aparece aberta em jornadas salvas antes deste patch.
+
 ## Patch 039 (2026-12-25) - Vozes & Gente de Outros Livros
 * **Vozes nas cenas (tools/vozes.py, assets/audio/voz):** as falas das cenas do livro, da narracao e das novidades ganharam voz em ingles, uma por personagem, com legenda. A musica abaixa enquanto alguem fala. Opcao "Vozes das cenas".
 * **Encontros (data/book/4_encontros.txt):** o sonhador de "Noites Brancas" na ponte, o homem do subsolo na taberna, o principe de "O Idiota" num sonho, Hermann de Puchkin na delegacia, o capote de Gogol no patio e o quarto vazio ao lado do de Sonia. Nao aparecem nos objetivos: Nastacia, Razumikhin e Zamiotov deixam escapar a pista.

@@ -2,11 +2,11 @@
  "1": {
   "emo": "panico",
   "game": "breath",
-  "bg": "Haymarket",
+  "bg": "Dream",
   "tint": [
-   96,
-   78,
-   70
+   150,
+   140,
+   132
   ],
   "skin": [
    236,

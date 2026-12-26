@@ -194,5 +194,7 @@
    "Ele não acendeu a luz. Diz que assim se ouve melhor.",
    "He has not lit the lamp. He says that one hears better that way."
   ]
- }
+ },
+ "Landlady's Kitchen": {"map": ["Onde Nastácia reina e a senhoria se esconde. Passa-se por aqui para sair à rua.", "Where Nastasya reigns and the landlady hides. One passes through here to reach the street."], "day": ["Ao lado do forno, na altura da mão, há um prego sem nada pendurado. Você conhece esse prego.", "Beside the stove, at the height of a hand, there is a nail with nothing hanging from it. You know that nail."], "night": ["As brasas ainda respiram. Na sombra, atrás da lenha, qualquer coisa comprida parece um cabo.", "The embers are still breathing. In the shadow, behind the firewood, anything long looks like a handle."]},
+ "Summer Garden": {"map": ["Tílias, estátuas e o rio. Foi junto a este portão que atiraram no tsar, em abril.", "Lime trees, statues and the river. It was by this gate that they fired at the Tsar, in April."], "day": ["Você se senta num banco e, por alguns minutos, ninguém é velha, nem piolho, nem juiz. São só pessoas tomando a fresca.", "You sit down on a bench and, for a few minutes, no one is an old woman, or a louse, or a judge. They are only people taking the air."], "night": ["Entre as árvores as estátuas são mais numerosas do que de dia. Você conta de novo e dá outro número.", "Among the trees there are more statues than by day. You count again and get another number."]}
 }

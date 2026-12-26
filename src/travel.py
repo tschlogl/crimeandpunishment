@@ -2,7 +2,7 @@
 import math, pygame
 
 # posicao dentro do quadro do mapa (730x510), sobre ruas e canais da gravura
-COORDS = {'Stairwell':(240,276),'Garret':(218,262),'Courtyard':(334,316),'Haymarket':(388,258),'Tavern':(440,322),'Bridge':(291,186),'Apartment Building':(170,366),'Pawnbroker':(100,334),'Sonya':(104,196),'Katerina':(152,150),'Porfiry':(566,150),'Police Station':(484,196),'Pulcheria':(560,284),'Lodging':(78,274)}
+COORDS = {'Stairwell':(240,276),'Garret':(218,262),'Courtyard':(334,316),'Haymarket':(388,258),'Tavern':(440,322),'Bridge':(291,186),'Apartment Building':(170,366),'Pawnbroker':(100,334),'Sonya':(104,196),'Katerina':(152,150),'Porfiry':(566,150),'Police Station':(484,196),'Pulcheria':(560,284),'Lodging':(78,274),'Kitchen':(186,292),'Garden':(500,32)}
 INK = (112, 26, 22)
 TRIP = (650, 2.6, 1700)  # base ms, ms por pixel, teto
 
@@ -13,15 +13,18 @@ def loc_xy(name):
     return (388, 258)
 
 
-def home(l): return 'Garret' if 'Garret' in l else l
+HOUSE = ('Garret', 'Stairwell', 'Kitchen')
 
 
-def same_house(a, b): return all('Garret' in x or 'Stairwell' in x for x in (a, b))
+def home(l): return 'Garret' if any(k in l for k in HOUSE) else l
+
+
+def same_house(a, b): return home(a) == home(b) == 'Garret'
 
 
 def travel_cost(src, dst, exits, streets=0):
     """0 no mesmo quarteirao, 1 ou 2 periodos conforme a distancia. Quem conhece as ruas (nivel 3) corta caminho."""
-    if src == dst or dst in exits or home(src) == home(dst) or ('Garret' in dst and 'Haymarket' in src) or ('Garret' in src and 'Haymarket' in dst): return 0
+    if src == dst or dst in exits or home(src) == home(dst) or (home(dst) == 'Garret' and 'Haymarket' in src) or (home(src) == 'Garret' and 'Haymarket' in dst): return 0
     (x1, y1), (x2, y2) = loc_xy(src), loc_xy(dst); c = 1 if math.hypot(x2 - x1, y2 - y1) < 400 else 2
     return max(1, c - 1) if streets >= 3 else c
 

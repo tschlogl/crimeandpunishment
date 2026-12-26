@@ -5,7 +5,7 @@ WHO = {'eu': ('Raskólnikov', 'Raskolnikov'), 'porfiry': ('Porfíri Petróvitch'
        'razumikhin': ('Razumíkhin', 'Razumikhin'), 'svidrigailov': ('Svidrigáilov', 'Svidrigailov'), 'katerina': ('Katerina Ivánovna', 'Katerina Ivanovna'), 'ilya': ('Iliá Petróvitch', 'Ilya Petrovich'), 'volkov': ('Oficial Volkov', 'Officer Volkov'),
        'nastasya': ('Nastácia', 'Nastasya'), 'zametov': ('Zamiótov', 'Zametov'), 'marmeladov': ('Marmeládov', 'Marmeladov'), 'luzhin': ('Lújin', 'Luzhin'), 'nikolai': ('Nikolai', 'Nikolai'), 'stranger': ('O desconhecido', 'The stranger'),
        'lebezyatnikov': ('Lebeziátnikov', 'Lebezyatnikov'), 'polenka': ('Pólenka', 'Polenka'), 'crowd': ('Alguém na multidão', 'Someone in the crowd'), 'clerk': ('O escrivão', 'The clerk'), 'vendor': ('O jornaleiro', 'The newsboy'),
-       'dreamer': ('O sonhador', 'The dreamer'), 'mole': ('O homem do subsolo', 'The man from underground'), 'prince': ('O príncipe', 'The prince'), 'hermann': ('Hermann', 'Hermann'), 'akaky': ('Akáki Akákievitch', 'Akaky Akakievich')}
+       'dreamer': ('O sonhador', 'The dreamer'), 'mole': ('O homem do subsolo', 'The man from underground'), 'prince': ('O príncipe', 'The prince'), 'hermann': ('Hermann', 'Hermann'), 'landlady': ('Praskóvia Pávlovna', 'Praskovya Pavlovna'), 'akaky': ('Akáki Akákievitch', 'Akaky Akakievich')}
 NPC = {'porfiry': 'Porfiry', 'sonya': 'Sonya', 'dunya': 'Dunya', 'pulcheria': 'Pulcheria', 'razumikhin': 'Razumikhin', 'svidrigailov': 'Svidrigailov', 'katerina': 'Katerina', 'ilya': 'Ilya', 'volkov': 'Volkov'}
 FX = re.compile(r'^([a-z]+)(\??)([+-]\d+)$')
 

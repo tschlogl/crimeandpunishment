@@ -191,5 +191,7 @@
         "time_effects": {
             "Night": " The rooms are often quiet, but a faint light might be seen under his door, suggesting his late hours and restless thoughts."
         }
-    }
+    },
+    "Landlady's Kitchen": {"description": "Your landlady's kitchen, one flight below the garret. The door almost always stands open, and there is no reaching the street without passing it. It smells of cabbage, soap and birch smoke. The great whitewashed stove takes up half the room; the samovar takes up the rest of the conversation.", "exits": {"Stairwell (Outside Raskolnikov's Garret)": "Up the thirteen steps, quickly, before anyone asks about the rent.", "Haymarket Square": "Past the porter's lodge and out into the square.", "Quiet Courtyard": "Out by the back way, into the yard."}, "items_present": [], "time_effects": {"Night": " The fire has been left to die down. One candle, and the clock behind the wall."}},
+    "Summer Garden": {"description": "The Summer Garden, by the Neva. Lime trees white with dust, Italian goddesses with chipped noses, nurses, officers, students. Behind the famous railing the river goes by, wide and indifferent. Here, for once, no one stinks of vodka, and no one looks at you: they look at your clothes, and then away.", "exits": {"Haymarket Square": "Walk back along Sadovaya, from the leaves to the dust."}, "items_present": [], "time_effects": {"Evening": " The guards ring the bell for closing, and no one hurries.", "Night": " The gates ought to be locked. The July night is so light that the statues seem about to say something."}}
 }

@@ -1,5 +1,5 @@
 {
- "start": ["Garret", "Stairwell", "Courtyard"],
+ "start": ["Garret", "Stairwell", "Courtyard", "Kitchen"],
  "days": {
   "1": [
    {"id": "d1_raz", "kind": "talk", "who": ["Razumikhin"], "until": 0, "opens": ["Haymarket", "Police Station"], "pt": ["Falar com Razumíkhin", "Ele está no seu quarto e só vai embora à tarde."], "en": ["Talk to Razumikhin", "He is in your room and leaves by afternoon."]},
@@ -53,6 +53,9 @@
   {"id": "e_prince", "kind": "visit", "loc": "Garret", "scene": "prince", "secret": true, "act": ["Fechar os olhos", "Close your eyes"], "opens": [], "pt": ["Um cochilo", "No sofá."], "en": ["A doze", "On the sofa."], "from": 0, "day": 5, "to": 6},
   {"id": "e_hermann", "kind": "visit", "loc": "Police Station", "scene": "hermann", "secret": true, "act": ["O velho do banco", "The old man waiting"], "opens": [], "pt": ["Um velho conta cartas", "No banco da delegacia."], "en": ["An old man counts cards", "On the station bench."], "from": 1, "day": 2, "to": 6},
   {"id": "e_overcoat", "kind": "visit", "loc": "Courtyard", "scene": "overcoat", "secret": true, "act": ["Alguém no arco", "Someone in the arch"], "opens": [], "pt": ["Alguém puxa golas", "No pátio, à noite."], "en": ["Someone tugs at collars", "In the yard, at night."], "from": 3, "day": 2, "to": 7},
-  {"id": "e_chair", "kind": "visit", "loc": "Lodging", "scene": "emptyroom", "secret": true, "act": ["O quarto do meio", "The room between"], "opens": [], "pt": ["O quarto vazio", "Entre o quarto de Sônia e o dele."], "en": ["The empty room", "Between Sonya's room and his."], "from": 2, "day": 6, "to": 7, "need": "truth"}
+  {"id": "e_chair", "kind": "visit", "loc": "Lodging", "scene": "emptyroom", "secret": true, "act": ["O quarto do meio", "The room between"], "opens": [], "pt": ["O quarto vazio", "Entre o quarto de Sônia e o dele."], "en": ["The empty room", "Between Sonya's room and his."], "from": 2, "day": 6, "to": 7, "need": "truth"},
+  {"id": "s_garden", "kind": "visit", "loc": "Garden", "scene": "garden", "opens": ["Garden"], "pt": ["Tomar ar no Jardim de Verão", "Meia hora entre árvores, longe da Sennáia."], "en": ["Take the air in the Summer Garden", "Half an hour among trees, far from the Haymarket."], "from": 1, "day": 3, "to": 6},
+  {"id": "e_kitchen", "kind": "visit", "loc": "Kitchen", "scene": "kitchen", "opens": [], "secret": true, "act": ["O prego na parede", "The nail in the wall"], "pt": ["O prego vazio", "Na cozinha da senhoria."], "en": ["The empty nail", "In the landlady's kitchen."], "from": 0, "day": 2, "to": 5},
+  {"id": "e_landlady", "kind": "visit", "loc": "Kitchen", "scene": "landlady", "opens": [], "secret": true, "act": ["A patroa", "The landlady"], "pt": ["A patroa", "Ela espera na cozinha."], "en": ["The landlady", "She is waiting in the kitchen."], "from": 2, "day": 4, "to": 6}
  ]
 }

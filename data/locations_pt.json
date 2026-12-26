@@ -191,5 +191,7 @@
         "time_effects": {
             "Night": "Um fio de luz passa por baixo da porta. Ele também não dorme."
         }
-    }
+    },
+    "Landlady's Kitchen": {"description": "A cozinha da sua senhoria, um lance abaixo do quartinho. A porta está quase sempre aberta, e não há como chegar à rua sem passar por ela. Cheira a repolho, sabão e fumaça de bétula. O grande forno caiado ocupa metade do cômodo; o samovar ocupa o resto da conversa.", "exits": {"Stairwell (Outside Raskolnikov's Garret)": "Subir os treze degraus, depressa, antes que alguém fale do aluguel.", "Haymarket Square": "Passar pelo cubículo do porteiro e sair para a praça.", "Quiet Courtyard": "Sair pelos fundos, para o pátio."}, "items_present": [], "time_effects": {"Night": " Deixaram o fogo morrer aos poucos. Uma vela, e o relógio atrás da parede."}},
+    "Summer Garden": {"description": "O Jardim de Verão, à beira do Nevá. Tílias brancas de poeira, deusas italianas de nariz lascado, amas, oficiais, estudantes. Atrás do famoso gradil passa o rio, largo e indiferente. Aqui, por uma vez, ninguém fede a vodca, e ninguém olha para você: olham para a sua roupa, e depois para o outro lado.", "exits": {"Haymarket Square": "Voltar pela Sadóvaia, das folhas para a poeira."}, "items_present": [], "time_effects": {"Evening": " Os guardas tocam a sineta do fechamento, e ninguém se apressa.", "Night": " Os portões deviam estar trancados. A noite de julho é tão clara que as estátuas parecem prestes a dizer alguma coisa."}}
 }

@@ -12,5 +12,7 @@
  "Pawnbroker":     {"rule":"steps","secs":22,"hold":950,"reward":{"rationalism":3},"clear":{"guilt":4,"rubles":2},"pt":"Alguém sobe a escada, como naquela noite. Saia antes que chegue.","en":"Someone is climbing the stairs, as on that night. Leave before they arrive."},
  "Lodging":        {"rule":"steps","secs":24,"hold":800,"reward":{"rubles":2},"clear":{"rationalism":4},"pt":"Svidrigáilov assobia do outro lado da porta.","en":"Svidrigailov is whistling on the other side of the door."},
  "Porfiry":        {"rule":"watched","hold":1000,"reward":{"rationalism":3},"clear":{"suspicion":-4},"pt":"Porfíri finge ler. Só mexa em algo quando ele baixar os olhos.","en":"Porfiry pretends to read. Touch things only when he lowers his eyes."},
- "Police Station": {"rule":"watched","hold":900,"reward":{"suspicion":-2},"clear":{"suspicion":-4},"pt":"O escrivão ergue a cabeça de tempos em tempos. Espere.","en":"The clerk raises his head from time to time. Wait."}
+ "Police Station": {"rule":"watched","hold":900,"reward":{"suspicion":-2},"clear":{"suspicion":-4},"pt":"O escrivão ergue a cabeça de tempos em tempos. Espere.","en":"The clerk raises his head from time to time. Wait."},
+ "Kitchen": {"rule": "calm", "secs": 18, "hold": 800, "reward": {"empathy": 1}, "clear": {"paranoia": -3}, "pt": "Nastácia foi buscar água. Você tem até o balde encher.", "en": "Nastasya has gone for water. You have until the bucket is full."},
+ "Garden": {"rule": "crowd", "tries": 5, "hold": 600, "reward": {"empathy": 1}, "clear": {"paranoia": -5}, "pt": "Desde abril os guardas do jardim olham duas vezes para cada estudante.", "en": "Since April the garden guards look twice at every student."}
 }

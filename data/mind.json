@@ -227,7 +227,9 @@
         "A oferta sobe enquanto a paciência dele acaba. Clique para fechar antes que ele guarde a bolsa.",
         "The offer rises while his patience runs out. Click to close before he puts the purse away."
       ]
-    }
+    },
+  "fountains": {"name": ["As fontes", "The fountains"], "how": ["Clique para pôr três fontes. O frescor delas tem de alcançar todas as praças empoeiradas.", "Click to place three fountains. Their coolness must reach every dusty square."]},
+  "cards": {"name": ["Três, sete, ás", "Three, seven, ace"], "how": ["Decore onde está o ás. Quando as cartas pararem, clique nele.", "Remember where the ace is. When the cards stop, click it."]}
   },
   "panic": {
     "emo": "panico",

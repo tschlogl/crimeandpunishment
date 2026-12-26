@@ -43,7 +43,7 @@ mole: Agora vá embora. Amanhã vou odiar o senhor por ter me escutado. || Now g
 - Da porta, você olha para trás. Ele escreve depressa num caderno, com um sorriso feio, e tapa a folha com o braço. || From the door you look back. He is writing quickly in a notebook, with an ugly smile, and he covers the page with his arm. ~ paranoia+3 ach:egg_mole
 log: Conversei com um homem que se trancou no subsolo por vontade própria. Tive a impressão de olhar para o meu quarto daqui a vinte anos. || I talked with a man who has shut himself underground of his own free will. I had the feeling that I was looking at my own room, twenty years from now.
 
-== prince | Garret | trem
+== prince | Train | trem
 when: Um cochilo, talvez um minuto || A doze, a minute perhaps
 title: O passageiro da terceira classe || The Passenger in Third Class
 - Você só fechou os olhos. Mas o sofá balança, há neve na janela, e o banco é de madeira. Diante de você, um rapaz muito louro, de barbicha quase branca e capa fina demais para novembro, segura no colo uma trouxinha de pano. || You only closed your eyes. But the sofa is swaying, there is snow at the window, and the bench is wooden. Opposite you a very fair young man, with a little beard almost white and a cloak too thin for November, holds on his knees a small bundle tied in a cloth.
@@ -77,6 +77,11 @@ hermann: O senhor também tem uma velha. Não negue. Vê-se pelo jeito de olhar 
   - Você pensa. É exatamente o que você tem repetido ao espelho: que o erro foi de execução. || You think of it. It is exactly what you have been telling the mirror: that the fault lay in the execution.
 * Afastar-se do banco || Move away from the bench ~ paranoia+3 pride+2
   - Ele se inclina e fala mais alto, para que você ouça até a porta. || He leans over and speaks louder, so that you will hear him as far as the door.
+- Ele tira do bolso do roupão três cartas ensebadas e as deita viradas sobre o banco. || He takes three greasy cards from the pocket of his hospital gown and lays them face down on the bench.
+hermann: Ache o ás. Só uma vez. Eu nunca mais consegui. || Find the ace. Only once. I have never managed it again.
+!cards
++ hermann: O ás! O senhor tem a mão certa. É assim que começa. Tenha cuidado. || The ace! You have the right hand. That is how it begins. Be careful. ~ pride+3 rationalism+2
+x hermann: A dama. Sempre a dama. O senhor calculou tudo, não foi? || The queen. Always the queen. You had calculated everything, had you not? ~ dread+4 guilt+3
 hermann: Ela veio depois, sabe? De branco, arrastando os chinelos. E no dia do jogo, com toda a cidade olhando, virei a carta, e a dama de espadas piscou para mim. Era ela! Elas sempre riem, no fim. || She came afterwards, you know. In white, shuffling her slippers. And on the day of the game, with the whole town watching, I turned up the card, and the queen of spades winked at me. It was she! They always laugh, in the end.
 - Os guardas o levantam pelos cotovelos, com cuidado, como quem leva um móvel antigo. Já na rua ele ainda murmura, muito depressa, os três números. || The attendants raise him by the elbows, carefully, as one carries an old piece of furniture. Out in the street he is still muttering, very fast, the three numbers. ~ dread+5 ach:egg_hermann
 log: Na delegacia, um velho louco me falou da sua condessa. Também ele tinha calculado tudo. || At the station, a mad old man told me of his countess. He too had calculated everything.
@@ -102,8 +107,7 @@ akaky: Deixem-me. Por que me ofendem? Era só o que eu dizia, sabe? E às vezes 
 - Um guarda bate com o cassetete num portão, longe. Quando você olha de novo, sob o arco só há tijolos e uma mancha de tinta. || A watchman raps on a gate, far off. When you look again, there is nothing under the arch but bricks, and an ink stain. ~ guilt+3 ach:egg_overcoat
 log: Um morto me pediu o casaco no pátio. Ele só queria que alguém não gritasse com ele. || A dead man asked me for my coat in the yard. All he wanted was for someone not to shout at him.
 
-# garden e kitchen esperam a pintura do lugar: nenhum passo de data/story.json as chama ainda
-== garden | Summer Garden | tarde
+== garden | Garden | tarde
 when: Uma tarde junto ao Nevá || An afternoon by the Neva
 title: Quatro de abril || The Fourth of April
 - Tílias cobertas de poeira, deusas italianas de nariz quebrado, amas empurrando carrinhos. Junto ao portão, um cercado de tábuas e pedreiros comendo pão: ali se ergue uma capela. Quem passa tira o chapéu. || Dusty lime trees, Italian goddesses with broken noses, nurses pushing perambulators. By the gate, a fence of planks and masons eating bread: a chapel is going up there. Those who pass take off their hats.
@@ -119,7 +123,11 @@ vendor: Um estudante! Expulso da universidade, por não pagar. Karakózov. Está
   vendor: Enforcar, ora. Mas primeiro vão julgar, tudo nas regras. Agora temos tribunais novos, com advogado e jurados, abertos ao público. Se bem que, para esse aí, arranjaram um tribunal à parte, de portas fechadas. || Hang him, of course. But first they will try him, all according to rule. We have new courts now, with lawyers and juries, open to the public. Though for that one they have found a separate court, behind closed doors.
 * Era um homem extraordinário, ou um piolho? || Was he an extraordinary man, or a louse? ~ pride+5 guilt+3
   vendor: Hein? Era um infeliz, meu senhor. Tinha no bolso um papel endereçado "aos amigos trabalhadores". Nenhum deles sabia ler. || Eh? He was a poor wretch, sir. He had a paper in his pocket addressed to his friends the workers. Not one of them could read.
-- Você caminha entre as estátuas. Sem querer, começa a planejar fontes altas, que refrescariam o ar em todas as praças, e o jardim estendido até o Campo de Marte, unido ao do palácio. Seria belo e útil. É a primeira coisa boa em que você pensa há um mês. || You walk among the statues. Without meaning to, you begin to plan tall fountains that would freshen the air in all the squares, and the garden stretching as far as the Field of Mars, joined to that of the palace. It would be a beautiful thing, and a useful one. It is the first good thing you have thought of in a month. ~ dread-6 ach:egg_garden
+- Você caminha entre as estátuas. Sem querer, começa a planejar: fontes altas, que refrescassem o ar em todas as praças da cidade. Com um graveto, risca a planta na areia. || You walk among the statues. Without meaning to, you begin to plan: tall fountains that would freshen the air in all the squares of the city. With a twig you scratch the plan in the sand.
+!fountains
++ - Três fontes, e a poeira cede. Depois o jardim cresce até o Campo de Marte e se une ao do palácio. Seria belo e útil. É a primeira coisa boa em que você pensa há um mês. || Three fountains, and the dust gives way. Then the garden grows as far as the Field of Mars and joins that of the palace. It would be beautiful, and useful. It is the first good thing you have thought of in a month. ~ dread-10 redemption+4
+x - Sempre sobra uma praça na poeira. Você apaga o desenho com o pé. Mesmo assim, por meia hora, não pensou em nada mais. || One square is always left in the dust. You rub out the drawing with your foot. All the same, for half an hour, you thought of nothing else. ~ dread-5
+- Um guarda para ao seu lado e olha o desenho, depois as suas botas. "Estudante?" Você já está no portão. || A guard stops beside you and looks at the drawing, and then at your boots. "A student?" You are already at the gate. ~ paranoia+2 ach:egg_garden
 log: No Jardim de Verão, onde em abril um estudante atirou no tsar, passei uma hora projetando fontes. || In the Summer Garden, where in April a student fired at the Tsar, I spent an hour designing fountains.
 
 == kitchen | Kitchen | manha
@@ -139,10 +147,10 @@ eu/exausto: Não foi a razão. Foi o diabo. || It was not reason. It was the dev
 * Comer a sopa e não dizer nada || Eat the soup and say nothing ~ dread-6 paranoia-3
   - Sopa de repolho, pão preto, sal. Ela se senta em frente e olha você comer com a satisfação de quem ganhou uma discussão. || Cabbage soup, black bread, salt. She sits down opposite and watches you eat with the satisfaction of one who has won an argument.
 nastasya: E tire esse casaco, que eu costuro. Tem uma tira de pano pendurada aí por dentro, para que serve isso? || And take off that coat and I will mend it. There is a strip of cloth hanging inside, what is that for?
-eu/panico: Para nada! Deixe. Eu mesmo arranco. || For nothing! Leave it. I will tear it out myself. ~ paranoia+4 suspicion-3
+eu/panico: Para nada! Deixe. Eu mesmo arranco. || For nothing! Leave it. I will tear it out myself. ~ paranoia+4 suspicion-3 ach:egg_kitchen
 log: Na cozinha da patroa, olhei o prego onde ficava a machadinha. Nastácia me deu sopa e quis costurar meu casaco. || In my landlady's kitchen I looked at the nail where the hatchet used to hang. Nastasya gave me soup and wanted to mend my coat.
 
-== emptyroom | Lodging | noite
+== emptyroom | Empty Room | noite
 when: Atrás da porta fechada || Behind the closed door
 title: A cadeira || The Chair
 - Entre o quarto de Sônia e o de Svidrigáilov há um terceiro, que todos dizem vazio. A porta cede. Papel de parede solto, uma janela sem cortina, poeira. E, encostada à porta que dá para o quarto dela, uma cadeira. || Between Sonya's room and Svidrigailov's there is a third, which everyone says is empty. The door gives. Peeling paper, a window without curtains, dust. And, set against the door that leads to her room, a chair.
@@ -157,3 +165,25 @@ title: A cadeira || The Chair
   - Ela só tem duas, e uma balança. Você a deixa diante da porta, bate e se afasta antes que ela abra. || She has only two, and one of them wobbles. You leave it at her door, knock, and go away before she opens.
 - No pó do peitoril, alguém desenhou com o dedo uma palmeira, um elefante e, embaixo, uma palavra em letra redonda e alegre: "América". || In the dust of the sill someone has drawn with a finger a palm tree, an elephant and, beneath, a word in a round and cheerful hand: "America". ~ dread+4 ach:egg_chair
 log: Achei o quarto vazio ao lado do de Sônia. Ele levou uma cadeira para me ouvir confessar. || I found the empty room next to Sonya's. He had brought a chair, to hear me confess.
+
+== landlady | Kitchen | noite
+when: Ao entardecer, na cozinha || At dusk, in the kitchen
+title: A senhoria || The Landlady
+- Praskóvia Pávlovna está de pé junto ao samovar, de luvas, como quem vai fazer uma visita na própria casa. Quando você entra, ela cora até as sobrancelhas. || Praskovya Pavlovna is standing by the samovar with her gloves on, like someone paying a call in her own house. When you come in, she blushes to the eyebrows.
+landlady: Rodion Románovitch... Eu não vim por causa do dinheiro. Quer dizer, é por causa do dinheiro. Mas não é como o senhor pensa. || Rodion Romanovitch... I have not come about the money. That is, it is about the money. But not as you think.
+landlady: Aquela promissória... os cento e quinze rublos. Eu não devia ter passado adiante. Um conselheiro me explicou que era o costume, e eu sou uma mulher sozinha. Seu amigo Razumíkhin trouxe o papel de volta. Rasgou diante de mim. E depois riu, e eu também ri, não sei por quê. || That promissory note... the hundred and fifteen roubles. I ought not to have passed it on. A councillor explained to me that it was the custom, and I am a woman alone. Your friend Razumihin brought the paper back. He tore it up in front of me. And then he laughed, and I laughed too, I do not know why.
+eu/desconfiado: Por isso me mandaram à delegacia. Naquele dia. || That is why they sent for me to the police station. On that day.
+- Você ri alto demais. Um papel de cento e quinze rublos. Foi por causa dele que você desmaiou diante de todos. || You laugh too loudly. A note for a hundred and fifteen roubles. It was because of that that you fainted in front of everyone.
+landlady: O senhor ainda pensa nela? Na minha menina? || Do you still think of her? Of my girl?
+- Há mais de um ano você prometeu casar com a filha dela. Era doente, falava em entrar para um convento, gostava de dar esmola. Morreu de tifo. || More than a year ago you promised to marry her daughter. She was sickly, she talked of entering a convent, she liked to give to beggars. She died of typhus.
+?
+* Ela era feia. Não sei por que me afeiçoei || She was plain. I do not know why I grew fond of her ~ empathy+6 redemption+3
+  landlady: Se fosse manca ou corcunda, o senhor teria gostado ainda mais. Ela me disse isso. Ria muito quando dizia. || If she had been lame or hunchbacked, you would have liked her better still. She told me so. She laughed a great deal when she said it.
+  - Você também ria. Falava com ela das suas ideias, tarde da noite. Foi a única pessoa que ouviu o artigo antes de ele ser escrito, e não concordou. || You laughed too. You used to talk to her of your ideas, late at night. She was the only one who heard the article before it was written, and she did not agree.
+* Às vezes esqueço que ela morreu || Sometimes I forget that she is dead ~ guilt+5
+  landlady: Eu ponho a xícara dela na mesa. Aos domingos. Nastácia não diz nada. || I put her cup on the table. On Sundays. Nastasya says nothing.
+* Não. Tenho outras mortas em que pensar || No. I have other dead women to think of ~ paranoia+5 dread+4 suspicion+2
+  - Ela pensa que é uma frase de estudante. Leva a mão enluvada à boca e olha para o ícone. || She takes it for a student's phrase. She puts a gloved hand to her mouth and looks towards the icon.
+landlady: O quarto é seu. Pague quando puder. Só não... não vá embora sem se despedir, como todo mundo. || The room is yours. Pay when you can. Only do not... do not go away without saying goodbye, like everyone else.
+- Ela lhe deixa dois rublos debaixo do pires e sai depressa, esbarrando na porta. || She leaves two roubles for you under the saucer and hurries out, bumping against the door. ~ rubles+2 dread-6
+log: A senhoria veio me pedir desculpas pela promissória e falar da filha, com quem eu ia me casar. Deixou dois rublos debaixo do pires. || My landlady came to apologise for the note and to speak of her daughter, whom I was to have married. She left two roubles under the saucer.

@@ -3,7 +3,7 @@ import math, random, pygame
 from game_state import SCENES, match_asset
 
 W, H, MX, MY = 1280, 720, 26, 16
-OUT = ('Haymarket', 'Bridge', 'Courtyard')
+OUT = ('Haymarket', 'Bridge', 'Courtyard', 'Garden')
 TINT = {'out': {'Morning': (255, 252, 244), 'Afternoon': (255, 240, 212), 'Evening': (196, 184, 204), 'Night': (92, 104, 148)},
         'in': {'Morning': (250, 248, 244), 'Afternoon': (255, 240, 218), 'Evening': (206, 188, 184), 'Night': (138, 132, 156)}}
 WARM = (255, 176, 84)
@@ -13,7 +13,8 @@ LIGHTS = {'bg_tavern.png': [(0.24, 0.28, 120), (0.77, 0.27, 130), (0.085, 0.34, 
 NIGHT_LIGHTS = {'bg_bridge.png': [(0.45, 0.345, 130), (0.313, 0.37, 80), (0.724, 0.365, 90), (0.503, 0.375, 50)], 'bg_garret.png': [(0.058, 0.23, 130)],
                 'bg_porfiry_office.png': [(0.352, 0.56, 130)], 'bg_police_station.png': [(0.856, 0.60, 120), (0.60, 0.44, 60)], 'bg_katerina.png': [(0.89, 0.57, 110)],
                 'bg_stairwell.png': [(0.758, 0.44, 120)], 'bg_pawnbroker_apt.png': [(0.48, 0.48, 120), (0.81, 0.447, 50)], 'bg_haymarket.png': [(0.944, 0.455, 80), (0.138, 0.452, 80), (0.961, 0.402, 60), (0.768, 0.478, 50), (0.198, 0.471, 50)],
-                'bg_courtyard.png': [(0.305, 0.487, 120), (0.602, 0.236, 60)], 'bg_pawnbroker_building.png': [(0.362, 0.415, 170)]}
+                'bg_courtyard.png': [(0.305, 0.487, 120), (0.602, 0.236, 60)], 'bg_pawnbroker_building.png': [(0.362, 0.415, 170)],
+                'bg_kitchen.png': [(0.535, 0.55, 150), (0.80, 0.585, 90)], 'bg_garden.png': [(0.523, 0.505, 50), (0.612, 0.505, 50)]}
 MOON = {'Evening': (222, 210, 220), 'Night': (244, 244, 255)}   # a pintura noturna ja e escura: so um tom por cima
 
 

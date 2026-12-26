@@ -17,7 +17,7 @@ def current(s):
     return next((b for b in DAYS.get(str(s.day), []) if b['id'] not in s.beats_done), None)
 
 
-def is_open(s, loc): return loc == s.location or any(matches(k, loc) for k in s.opened)
+def is_open(s, loc): return loc == s.location or any(matches(k, loc) for k in (*DATA['start'], *s.opened))
 def open_locs(s): return [l for l in s.locs if is_open(s, l)]
 
 

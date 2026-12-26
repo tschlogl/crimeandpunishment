@@ -13,7 +13,7 @@ CAST = {'': ({'bm_lewis': 1}, 0.92), 'eu': ({'bm_fable': 1}, 0.96), 'porfiry': (
         'dunya': ({'bf_emma': 1}, 0.96), 'pulcheria': ({'bf_alice': 1}, 0.92), 'katerina': ({'bf_isabella': 1}, 1.08), 'razumikhin': ({'am_fenrir': 1}, 1.08), 'zametov': ({'am_liam': 1}, 1.0), 'luzhin': ({'am_eric': 1}, 0.92),
         'marmeladov': ({'am_santa': 1}, 0.86), 'ilya': ({'am_onyx': 1}, 1.1), 'volkov': ({'am_adam': 1}, 1.0), 'nikolai': ({'am_puck': 1}, 0.9), 'stranger': ({'am_onyx': 1}, 0.78), 'lebezyatnikov': ({'am_echo': 1}, 1.06),
         'polenka': ({'af_sky': 1}, 1.0), 'crowd': ({'af_sarah': 1}, 1.04), 'clerk': ({'bm_daniel': 1}, 1.0), 'vendor': ({'am_puck': 1}, 1.06), 'nastasya': ({'af_bella': 1}, 1.02), 'dreamer': ({'am_michael': .6, 'bm_fable': .4}, 0.94),
-        'mole': ({'bm_daniel': .6, 'am_adam': .4}, 1.04), 'prince': ({'am_liam': .5, 'bm_fable': .5}, 0.86), 'hermann': ({'am_santa': .5, 'bm_george': .5}, 0.9), 'akaky': ({'am_echo': 1}, 0.82)}
+        'mole': ({'bm_daniel': .6, 'am_adam': .4}, 1.04), 'prince': ({'am_liam': .5, 'bm_fable': .5}, 0.86), 'hermann': ({'am_santa': .5, 'bm_george': .5}, 0.9), 'akaky': ({'am_echo': 1}, 0.82), 'landlady': ({'af_kore': .5, 'bf_alice': .5}, 0.9)}
 
 
 def spoken(step):

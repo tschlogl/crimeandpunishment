@@ -2,6 +2,7 @@
 import math, random, pygame
 from mind_games import Game, W, H, CX, CY
 from scene_games2 import Torn, Candle, Haggle, INK, PAPER
+from scene_games3 import Fountains, Cards
 from ui_widgets import C_GOLD, C_TEXT, C_SUSP, C_REDEMP, wrap_text
 
 
@@ -108,4 +109,4 @@ class Crowd(Game):
         surf.set_clip((0, 48, W, H - 96)); self.meter(surf, self.hits / 4, C_SUSP if self.hits > 1 else C_GOLD)
 
 
-MORE = {'duel': Duel, 'headlines': Headlines, 'stone': Stone, 'crowd': Crowd, 'torn': Torn, 'candle': Candle, 'haggle': Haggle}
+MORE = {'duel': Duel, 'headlines': Headlines, 'stone': Stone, 'crowd': Crowd, 'torn': Torn, 'candle': Candle, 'haggle': Haggle, 'fountains': Fountains, 'cards': Cards}

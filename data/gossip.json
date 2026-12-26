@@ -2,7 +2,7 @@
  "nastasya": {
   "where": [
    "Garret",
-   "Stairwell"
+   "Stairwell", "Kitchen"
   ],
   "turns": [
    0,
@@ -162,7 +162,8 @@
     ]
    },
    {"tx": ["O porteiro jura que viu um funcionário morto no pátio, de noite, puxando a gola dos outros. Bebe, o porteiro.", "The porter swears he saw a dead clerk in the yard at night, tugging at people's collars. He drinks, the porter."], "if": "day2", "to": 7},
-   {"tx": ["Lá na ponte, de noite, anda um moço que cumprimenta as casas. Educado! Mais do que você.", "Down on the bridge, at night, there is a young fellow who says good evening to the houses. Polite! More than you are."], "if": "day2", "to": 5}
+   {"tx": ["Lá na ponte, de noite, anda um moço que cumprimenta as casas. Educado! Mais do que você.", "Down on the bridge, at night, there is a young fellow who says good evening to the houses. Polite! More than you are."], "if": "day2", "to": 5},
+   {"tx": ["A patroa anda rondando a cozinha de tardinha. Quer falar com você e tem vergonha. Vergonha dela, imagine, com você devendo!", "The mistress has been hovering about the kitchen of an evening. She wants to speak to you and is ashamed. She, ashamed, imagine, when it is you who owe the money!"], "if": "day4", "to": 6}
   ]
  },
  "razumikhin": {

@@ -5,7 +5,7 @@ from telemetry import log_event
 from skills import START as SKILL_START
 BASE = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
 DATA = BASE / 'data'
-SCENES = {'Stairwell':'bg_stairwell.png','Garret':'bg_garret.png','Haymarket':'bg_haymarket.png','Tavern':'bg_tavern.png','Sonya':'bg_sonya_room.png','Porfiry':'bg_porfiry_office.png','Police Station':'bg_police_station.png','Apartment Building':'bg_pawnbroker_building.png','Pawnbroker':'bg_pawnbroker_apt.png','Bridge':'bg_bridge.png','Pulcheria':'bg_pulcheria.png','Katerina':'bg_katerina.png','Courtyard':'bg_courtyard.png','Lodging':'bg_svidrigailov.png'}
+SCENES = {'Stairwell':'bg_stairwell.png','Garret':'bg_garret.png','Haymarket':'bg_haymarket.png','Tavern':'bg_tavern.png','Sonya':'bg_sonya_room.png','Porfiry':'bg_porfiry_office.png','Police Station':'bg_police_station.png','Apartment Building':'bg_pawnbroker_building.png','Pawnbroker':'bg_pawnbroker_apt.png','Bridge':'bg_bridge.png','Pulcheria':'bg_pulcheria.png','Katerina':'bg_katerina.png','Courtyard':'bg_courtyard.png','Lodging':'bg_svidrigailov.png','Kitchen':'bg_kitchen.png','Garden':'bg_garden.png','Empty Room':'bg_empty.png','Train':'bg_train.png','Dream':'bg_dream.png'}
 CHARS_DIR = {'Sonya':'sonya','Porfiry':'porfiry','Dunya':'dunya','Svidrigailov':'svidrigailov','Razumikhin':'razumikhin','Pulcheria':'pulcheria','Katerina':'katerina','Ilya':'ilya','Volkov':'volkov','Raskolnikov':'raskolnikov'}
 ITEMS_IMG = {'coin':'item_coin.png','handkerchief':'item_handkerchief.png','bottle':'item_bottle.png','old newspaper':'item_old_newspaper.png','Fresh Newspaper':'item_fresh_newspaper.png','Note':'item_note.png','axe':'item_axe.png','Testament':'item_bible.png','Cross':'item_cross.png','rag':'item_rag.png','letter':'item_letter.png','vodka':'item_vodka.png','bundle':'item_bundle.png'}
 def match_asset(table, key, default):
@@ -13,7 +13,7 @@ def match_asset(table, key, default):
         if k in key: return v
     return default
 
-PT_LOCS = {'Stairwell':'Escadaria','Garret':'Quarto de Raskólnikov','Courtyard':'Pátio Tranquilo','Haymarket':'Praça Sennáia','Tavern':'Taberna','Bridge':'Ponte Voznesensky','Apartment Building':'Prédio da Usurária','Pawnbroker':'Apto. da Usurária','Sonya':'Quarto de Sônia','Katerina':'Casa de Katerina','Porfiry':'Gabinete de Porfíri','Police Station':'Delegacia de Polícia','Pulcheria':'Pensão de Pulkhéria','Lodging':'Quarto de Svidrigáilov'}
+PT_LOCS = {'Stairwell':'Escadaria','Garret':'Quarto de Raskólnikov','Courtyard':'Pátio Tranquilo','Haymarket':'Praça Sennáia','Tavern':'Taberna','Bridge':'Ponte Voznesensky','Apartment Building':'Prédio da Usurária','Pawnbroker':'Apto. da Usurária','Sonya':'Quarto de Sônia','Katerina':'Casa de Katerina','Porfiry':'Gabinete de Porfíri','Police Station':'Delegacia de Polícia','Pulcheria':'Pensão de Pulkhéria','Lodging':'Quarto de Svidrigáilov','Kitchen':'Cozinha da Patroa','Garden':'Jardim de Verão'}
 def loc_label(name, pt):
     if pt:
         for k, v in PT_LOCS.items():

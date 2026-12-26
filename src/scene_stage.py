@@ -31,11 +31,11 @@ class Stage:
         if self.stage in ('GAME', 'RULES'): v = pygame.Surface((W, H)); v.set_alpha(170); surf.blit(v, (0, 0))
 
     def _train(self, surf, t):
-        """Sonho: o quarto anda. Neve de lado e a luz dos postes passando pela parede."""
+        """Sonho: o quarto anda. A luz dos postes passando pela parede."""
         x = W + 300 - (t * 900) % (W + 1500); g = pygame.Surface((260, H), pygame.SRCALPHA)
         for i in range(130): pygame.draw.line(g, (255, 226, 170, int(38 * i / 130)), (i, 0), (i, H)); pygame.draw.line(g, (255, 226, 170, int(38 * i / 130)), (259 - i, 0), (259 - i, H))
         surf.blit(g, (x, 0))
-        for i in range(90): v = 140 + (i * 37) % 160; r = 1 + i % 3; pygame.draw.circle(surf, (226, 234, 248), (int((i * 211 - t * v) % (W + 40)) - 20, int((i * 97 + t * (40 + i % 5 * 14) + 16 * math.sin(t + i)) % H)), r)
+        for i in range(0 if 'Train' in self.sc['bg'] else 90): v = 140 + (i * 37) % 160; r = 1 + i % 3; pygame.draw.circle(surf, (226, 234, 248), (int((i * 211 - t * v) % (W + 40)) - 20, int((i * 97 + t * (40 + i % 5 * 14) + 16 * math.sin(t + i)) % H)), r)
 
     def _line(self, surf, font, txt, y, col, a=255):
         for o, c in ((2, (4, 3, 3)), (0, col)): s = font.render(txt, True, c); s.set_alpha(a); surf.blit(s, s.get_rect(center=(W // 2 + o, y + o)))
