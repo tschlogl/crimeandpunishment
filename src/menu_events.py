@@ -24,6 +24,7 @@ def handle_opt(g, ev):
             elif k == 'TAGS': g.cfg.show_tags=not g.cfg.show_tags; g.cfg.save()
             elif k == 'EASY': g.cfg.easy_games=not g.cfg.easy_games; g.cfg.save()
             elif k == 'NARR': g.cfg.narrator=not g.cfg.narrator; g.cfg.save()
+            elif k == 'VOICE': g.cfg.voices=not g.cfg.voices; g.cfg.save()
             elif k == 'OWN': g.cfg.own_words=not g.cfg.own_words; g.cfg.save()
             elif k == 'SOFT': g.cfg.soft_fx=not g.cfg.soft_fx; g.cfg.save()
             elif k == 'RESET': g.cfg.reset(True); g.cfg.apply(g.res); g.i18n.load(g.cfg.lang); g.win_surf=apply_display(g.cfg)
@@ -47,6 +48,7 @@ def handle_menu_group(g, ev):
     if g.mode == 'SLOTS': slots_view.handle(g, ev); return True
     if g.mode == 'OPT': handle_opt(g, ev); return True
     if g.mode == 'ACH':
+        g.v_ach.handle(ev)
         if g.v_ach.btn_close and g.v_ach.btn_close.clicked(ev): g.mode = 'MENU'
         return True
     if g.mode == 'BOOKS':

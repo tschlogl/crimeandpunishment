@@ -1,113 +1,126 @@
 {
  "1": {
-  "emo": "medo",
-  "game": "still",
-  "bg": "Garret",
+  "emo": "panico",
+  "game": "breath",
+  "bg": "Haymarket",
   "tint": [
-   58,
-   70,
-   112
+   96,
+   78,
+   70
   ],
   "skin": [
-   176,
-   192,
-   236
+   236,
+   206,
+   190
   ],
   "when": [
-   "Segunda noite, no quarto",
-   "Second night, in the room"
+   "Primeira noite, dentro de um sonho",
+   "First night, inside a dream"
   ],
   "title": [
-   "A porta",
-   "The door"
+   "O cavalinho",
+   "The Little Horse"
   ],
   "beats": [
    [
-    "A casa inteira dorme. Você está deitado de olhos abertos, vestido, ouvindo o próprio sangue.",
-    "The whole house is asleep. You lie with your eyes open, fully dressed, listening to your own blood."
+    "Você tem sete anos. É dia de festa, um dia cinzento e abafado, e você vai de mão dada com seu pai pela estrada que leva ao cemitério.",
+    "You are seven years old. It is a holiday, a grey and stifling day, and you are walking hand in hand with your father along the road that leads to the graveyard."
    ],
    [
-    "Lá embaixo, uma porta. Depois um degrau. Depois outro. Treze degraus até o seu quarto. Você sempre os contou.",
-    "Down below, a door. Then a step. Then another. Thirteen steps up to your room. You have always counted them."
+    "Na porta da taberna há uma carroça enorme, dessas que pedem cavalos de carga. E atrelada a ela, uma eguinha magra, baia, de camponês.",
+    "At the door of the tavern stands an enormous cart, the kind that calls for great dray horses. And harnessed to it is a thin little peasant's mare, a sorrel."
    ],
    [
-    "Os passos não param no andar de baixo. Continuam. A luz de uma vela escorre por baixo da porta.",
-    "The footsteps do not stop on the floor below. They continue. Candlelight seeps under the door."
+    "Os homens sobem rindo, todos de uma vez. Ela puxa com toda a força e mal sai do lugar. \"É minha!\", grita o dono. \"Faço com ela o que eu quiser!\"",
+    "The men climb on, laughing, all at once. She pulls with all her strength and scarcely moves from the spot. \"She's mine!\" shouts the owner. \"I'll do what I like with her!\""
+   ],
+   [
+    "\"Papai, o que eles estão fazendo?\" \"Vamos embora, vamos. Não olhe.\" Mas você solta a mão dele e corre, e abraça o pescoço dela, e então tudo fica muito quieto.",
+    "\"Papa, what are they doing?\" \"Come away, come along. Do not look.\" But you let go of his hand and run, and put your arms round her neck, and then everything goes very quiet."
+   ],
+   [
+    "Seu pai ergue você no colo. \"Por que eles fizeram isso com o cavalinho?\", você quer perguntar, mas falta o ar, e as palavras saem do peito apertado como gritos.",
+    "Your father lifts you in his arms. \"Why did they do that to the poor little horse?\" you try to ask, but there is no air, and the words come out of your tight chest as cries."
    ]
   ],
   "win": [
-   "A maçaneta gira meio dedo e volta. Os passos descem, devagar, contando os degraus como você. Era Nastácia? Era alguém?",
-   "The handle turns half a finger and goes back. The footsteps descend, slowly, counting the steps as you do. Was it Nastasya? Was it anyone?"
+   "Um gole de ar, depois outro. Graças a Deus, foi só um sonho! A estrada se desfaz. Sobram o quarto, a noite e o seu peito, que ainda sabe subir e descer.",
+   "One sip of air, then another. Thank God, it was only a dream! The road dissolves. What remains is the room, the night, and your chest, which still knows how to rise and fall."
   ],
   "lose": [
-   "O sofá estala. Do outro lado, a respiração se suspende. Alguém agora sabe que você está acordado a esta hora.",
-   "The sofa creaks. On the other side, the breathing stops. Someone now knows that you are awake at this hour."
+   "Você grita dentro do sonho e o grito sai do lado de fora. Quando acorda, a casa inteira está em silêncio, escutando.",
+   "You scream inside the dream and the scream comes out on the outside. When you wake, the whole house is silent, listening."
   ],
   "win_fx": {
-   "dread": -14
+   "dread": -18,
+   "paranoia": -4
   },
   "lose_fx": {
-   "dread": 10,
-   "suspicion": 3,
-   "paranoia": 3
+   "dread": 8,
+   "suspicion": 5,
+   "guilt": 4
   },
   "choices": [
    {
     "label": [
-     "Abrir a porta de uma vez",
-     "Throw the door open"
+     "Pedir perdão ao animal",
+     "Ask the animal for forgiveness"
     ],
     "text": [
-     "O corredor está vazio. No chão, um pingo de cera ainda morno. Você fica olhando para ele até amanhecer.",
-     "The corridor is empty. On the floor, a drop of wax, still warm. You stare at it until dawn."
+     "Perdão, você diz, para o cavalinho, para Lizavieta, que também não fez mal a ninguém. Você chora como não chorava desde os sete anos.",
+     "Forgive me, you say, to the little horse, to Lizaveta, who never harmed anyone either. You weep as you have not wept since you were seven."
     ],
     "fx": {
-     "rationalism": 4,
-     "dread": 3
+     "redemption": 9,
+     "guilt": 5,
+     "empathy": 6
     },
     "log": [
-     "Alguém parou diante da minha porta de madrugada. Quando abri, só havia cera morna no chão.",
-     "Someone stood at my door in the night. When I opened it, there was only warm wax on the floor."
+     "Sonhei com o cavalinho de quando eu era menino. Pedi perdão.",
+     "I dreamed of the little horse from my childhood. I asked for forgiveness."
     ]
    },
    {
     "label": [
-     "Arrastar o sofá contra a porta",
-     "Drag the sofa against the door"
+     "Lembrar que você também está atrelado",
+     "Remember that you are in harness as well"
     ],
     "text": [
-     "Você passa a noite com as costas no móvel e os pés na parede, sustentando uma porta que ninguém empurra.",
-     "You spend the night with your back to the sofa and your feet to the wall, holding a door that no one pushes."
+     "Carga demais, e todos rindo em cima. Você também puxa, e mal sai do lugar. Mas naquela carroça, ontem, quem ergueu o braço foi você.",
+     "Too great a load, and everyone laughing on top. You too pull, and scarcely move. But on that cart, yesterday, the arm that was raised was yours."
     ],
     "fx": {
+     "empathy": 4,
+     "guilt": -3,
+     "dread": -6
+    },
+    "log": [
+     "Sonhei com o cavalinho. Também estou atrelado a algo grande demais.",
+     "I dreamed of the little horse. I too am harnessed to something far too large."
+    ]
+   },
+   {
+    "label": [
+     "Jurar que nunca mais vai sonhar",
+     "Swear never to dream again"
+    ],
+    "text": [
+     "Você fica acordado, sentado, os olhos secos. Ao amanhecer descobre que é possível sonhar assim também.",
+     "You stay awake, sitting up, dry-eyed. At dawn you discover that one can dream like that too."
+    ],
+    "fx": {
+     "pride": 5,
      "paranoia": 5,
-     "dread": -4
+     "dread": 5
     },
     "log": [
-     "Passei a noite segurando a porta contra ninguém.",
-     "I spent the night holding the door against no one."
-    ]
-   },
-   {
-    "label": [
-     "Rezar a oração que sua mãe ensinou",
-     "Say the prayer your mother taught you"
-    ],
-    "text": [
-     "As palavras saem em ordem errada. Mesmo assim, em algum ponto entre elas, você adormece.",
-     "The words come out in the wrong order. Even so, somewhere among them, you fall asleep."
-    ],
-    "fx": {
-     "redemption": 4,
-     "pride": -3,
-     "dread": -5
-    },
-    "log": [
-     "Tentei rezar. Errei as palavras e adormeci no meio.",
-     "I tried to pray. I got the words wrong and fell asleep in the middle."
+     "Jurei não dormir mais. Sonhei acordado.",
+     "I swore not to sleep again. I dreamed awake."
     ]
    }
-  ]
+  ],
+  "ach": "horse",
+  "face": "choro"
  },
  "2": {
   "emo": "medo",

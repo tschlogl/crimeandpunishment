@@ -18,10 +18,14 @@ class SceneView(Stage):
 
     def open(self, state, sc, fn):
         self.sc, self.fn, self.q, self.cur, self.fx, self.cast = sc, fn, list(sc['steps']), None, {}, {'eu': None, 'npc': None}
-        self.btns, self.held, self.game = [], False, None; self.last = pygame.time.get_ticks(); self._go('TITLE'); self.res.play_sfx('sfx_pagina', 0.8)
+        self.btns, self.held, self.game, self.voiced = [], False, None, 0; self.last = pygame.time.get_ticks(); self._go('TITLE'); self.res.play_sfx('sfx_pagina', 0.8)
 
     def L(self, v): return v[0 if self.i18n.lang == 'pt' else 1]
     def _go(self, st): self.stage, self.shown, self.t0 = st, 0.0, pygame.time.get_ticks()
+
+    def _speak(self, g, st):
+        """Voz gravada da fala, em ingles. Fala nova corta a anterior; sem arquivo ou com a opcao desligada, fica so o texto."""
+        self.res.audio.hush(120); self.voiced = self.res.audio.say('voz/' + book.voice_id(st['who'], st['tx'][1]), g.cfg.sfx_vol) if g.cfg.voices else 0
 
     def next(self, g):
         while self.q:
@@ -31,12 +35,12 @@ class SceneView(Stage):
             if st['t'] == 'line':
                 self.fx = book.apply(g, st['fx'])
                 if st['who']: self.cast['eu' if st['who'] == 'eu' else 'npc'] = (st['who'], st['face'])
-                self._go('LINE')
+                self._go('LINE'); self._speak(g, st)
             elif st['t'] == 'choice':
                 self.opts = [o for o in st['opts'] if book.ok(g.state, o['if'])]; self._go('CHOICE')
             else: self._go('RULES')
             return
-        fn, self.fn = self.fn, None; g.mode = 'EXP'; fn()
+        self.res.audio.hush(300); fn, self.fn = self.fn, None; g.mode = 'EXP'; fn()
 
     def pick(self, g, o):
         st = self.cur; self.res.play_sfx('sfx_pagina', 0.7); fx = book.apply(g, [t for t in o['fx'] if t != 'out']); rep = [dict(r) for r in o['reply']]
@@ -71,7 +75,7 @@ class SceneView(Stage):
         now = pygame.time.get_ticks(); dt = min(50, now - self.last); self.last = now; self.easy = g.cfg.easy_games
         if self.stage == 'LINE':
             old = self.shown; self.shown += dt / max(1, g.cfg.char_delay()) if g.cfg.char_delay() else 9999
-            if old < len(self.L(self.cur['tx'])) and g.cfg.char_delay(): self.res.type_key(0.5)
+            if old < len(self.L(self.cur['tx'])) and g.cfg.char_delay(): self.res.type_key(0.12 if self.voiced else 0.5)
         elif self.stage == 'GAME':
             self.game.tick(dt, mpos, self.held)
             if self.game.done: won = self.game.won; self.last_offer = int(getattr(self.game, 'offer', 0)); self.res.play_sfx('sfx_campainha' if won else 'sfx_batida', 0.6); self.resolve(won); self.next(g)

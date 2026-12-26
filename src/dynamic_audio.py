@@ -25,8 +25,8 @@ class DynamicAudioManager:
     def _v(self): return self.vol * self.gain.get(self.name, 1.0) * self.duck
 
     def say(self, name, vol):
-        """Toca uma fala do narrador e devolve quantos milissegundos ela dura (0 se nao houver som). A musica abaixa enquanto ele fala."""
-        p = self.dir / 'narr' / f'{name}.ogg'
+        """Toca uma fala (narrador em narr/, personagens em voz/) e devolve quantos milissegundos ela dura (0 se nao houver som). A musica abaixa enquanto ele fala."""
+        p = self.dir / f"{name if '/' in name else 'narr/' + name}.ogg"
         if not pygame.mixer.get_init() or not p.exists() or vol <= 0: return 0
         s = pygame.mixer.Sound(str(p)); self.voice.play(s); self.voice.set_volume(min(1.0, vol * 1.4)); return int(s.get_length() * 1000)
     def hush(self, ms): self.voice.fadeout(ms) if pygame.mixer.get_init() and self.voice.get_busy() else None

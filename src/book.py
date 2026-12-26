@@ -1,45 +1,10 @@
 """Cenas do livro (data/book/*.txt): leitura do texto, condicoes, efeitos e o momento em que cada uma acontece."""
 import re, story
 from game_state import BASE
+from book_text import WHO, NPC, FX, parse, voice_id
 from impact import LAW
+from achievements import unlock_many
 from search_rules import apply_fx, NAMES
-
-WHO = {'eu': ('Raskólnikov', 'Raskolnikov'), 'porfiry': ('Porfíri Petróvitch', 'Porfiry Petrovich'), 'sonya': ('Sônia', 'Sonya'), 'dunya': ('Dúnia', 'Dunya'), 'pulcheria': ('Pulkhéria Aleksándrovna', 'Pulcheria Alexandrovna'),
-       'razumikhin': ('Razumíkhin', 'Razumikhin'), 'svidrigailov': ('Svidrigáilov', 'Svidrigailov'), 'katerina': ('Katerina Ivánovna', 'Katerina Ivanovna'), 'ilya': ('Iliá Petróvitch', 'Ilya Petrovich'), 'volkov': ('Oficial Volkov', 'Officer Volkov'),
-       'nastasya': ('Nastácia', 'Nastasya'), 'zametov': ('Zamiótov', 'Zametov'), 'marmeladov': ('Marmeládov', 'Marmeladov'), 'luzhin': ('Lújin', 'Luzhin'), 'nikolai': ('Nikolai', 'Nikolai'), 'stranger': ('O desconhecido', 'The stranger'),
-       'lebezyatnikov': ('Lebeziátnikov', 'Lebezyatnikov'), 'polenka': ('Pólenka', 'Polenka'), 'crowd': ('Alguém na multidão', 'Someone in the crowd'), 'clerk': ('O escrivão', 'The clerk'), 'vendor': ('O jornaleiro', 'The newsboy')}
-NPC = {'porfiry': 'Porfiry', 'sonya': 'Sonya', 'dunya': 'Dunya', 'pulcheria': 'Pulcheria', 'razumikhin': 'Razumikhin', 'svidrigailov': 'Svidrigailov', 'katerina': 'Katerina', 'ilya': 'Ilya', 'volkov': 'Volkov'}
-FX = re.compile(r'^([a-z]+)(\??)([+-]\d+)$')
-
-
-def two(t): a, _, b = t.partition('||'); return [a.strip(), (b or a).strip()]
-
-
-def line(raw):
-    """'{cond} quem/rosto: pt || en' ou '- narracao pt || en'. Efeitos no fim, depois de ' ~ '."""
-    m = re.match(r'^\{([^}]+)\}\s*(.*)$', raw); cond, raw = (m.group(1), m.group(2)) if m else ('', raw)
-    raw, _, fx = raw.partition(' ~ '); st = {'t': 'line', 'if': cond, 'fx': fx.split(), 'who': '', 'face': 'neutro'}
-    if raw.startswith('- '): st['tx'] = two(raw[2:]); return st
-    head, _, body = raw.partition(': '); st['who'], _, face = head.partition('/'); st['face'] = face or 'neutro'; st['tx'] = two(body); return st
-
-
-def parse(txt):
-    out, sc, ch, tail = {}, None, None, None
-    for full in txt.splitlines():
-        raw = full.strip()
-        if not raw or raw.startswith('#'): continue
-        if raw.startswith('== '):
-            p = [x.strip() for x in raw[3:].split('|')]; sc = {'id': p[0], 'bg': p[1], 'emo': p[2] if len(p) > 2 else '', 'when': ['', ''], 'title': ['', ''], 'steps': [], 'log': None}; out[p[0]] = sc; ch = tail = None
-        elif raw.startswith(('when: ', 'title: ', 'log: ')): k, _, v = raw.partition(': '); sc[k] = two(v)
-        elif re.match(r'^(\{[^}]+\})?\?', raw): ch = {'t': 'choice', 'opts': [], 'if': raw[1:raw.index('}')] if raw[0] == '{' else '', 'loop': 'loop' in raw}; sc['steps'].append(ch); tail = None
-        elif raw.startswith('* '):
-            o = line('- ' + re.sub(r'^(\{[^}]+\})\s*', '', raw[2:])); m = re.match(r'^\{([^}]+)\}', raw[2:]); o.update({'if': m.group(1) if m else '', 'reply': [], 'out': 'out' in o['fx']}); ch['opts'].append(o)
-        elif raw.startswith('!'): ch = None; tail = {'t': 'game', 'if': '', 'g': raw[1:].strip(), 'win': [], 'lose': []}; sc['steps'].append(tail)
-        elif raw[:2] in ('+ ', 'x ') and tail: tail['win' if raw[0] == '+' else 'lose'].append(line(raw[2:]))
-        elif full.startswith('  ') and ch: ch['opts'][-1]['reply'].append(line(raw))
-        else: ch = tail = None; sc['steps'].append(line(raw))
-    return out
-
 
 SCENES = {}
 for _p in sorted((BASE / 'data' / 'book').glob('*.txt')): SCENES.update(parse(_p.read_text(encoding='utf-8')))
@@ -74,6 +39,7 @@ def apply(g, toks):
             if k not in s.inventory: s.inventory.append(k); s.collected_items.add(k.lower())
         elif t.startswith('lose:'): s.inventory[:] = [i for i in s.inventory if t[5:].lower() not in i.lower()]
         elif t.startswith('press:') and t[6:] not in s.papers: s.papers.append(t[6:])
+        elif t.startswith('ach:'): award(g, t[4:])
         elif t.startswith('open:'): story.unlock(s, [t[5:]])
         elif t.startswith('sfx_'): g.res.play_sfx(t)
         elif t == '@truth':
@@ -81,6 +47,11 @@ def apply(g, toks):
             if n not in s.truth_told: __import__('truth').tell_truth(g, n, False)
         elif t == '@pact': s.flags.append('pact_sealed')
     apply_fx(s, shown); s.suspicion = min(99, s.suspicion); return shown
+
+
+def award(g, k):
+    pt = g.state.lang == 'pt'
+    for n in unlock_many([k], pt): g.notify(('Conquista: ' if pt else 'Achievement: ') + n)
 
 
 def play(g, sc, fn):

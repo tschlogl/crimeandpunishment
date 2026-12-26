@@ -160,7 +160,9 @@
     "fx": [
      "redemption+2"
     ]
-   }
+   },
+   {"tx": ["O porteiro jura que viu um funcionário morto no pátio, de noite, puxando a gola dos outros. Bebe, o porteiro.", "The porter swears he saw a dead clerk in the yard at night, tugging at people's collars. He drinks, the porter."], "if": "day2", "to": 7},
+   {"tx": ["Lá na ponte, de noite, anda um moço que cumprimenta as casas. Educado! Mais do que você.", "Down on the bridge, at night, there is a young fellow who says good evening to the houses. Polite! More than you are."], "if": "day2", "to": 5}
   ]
  },
  "razumikhin": {
@@ -241,7 +243,8 @@
     "fx": [
      "razumikhin+2"
     ]
-   }
+   },
+   {"tx": ["Na taberna há um sujeito no canto que discutiu comigo duas horas que dois e dois podiam ser cinco. Ganhou, o desgraçado!", "In the tavern there is a fellow in the corner who argued with me for two hours that twice two might be five. He won, the devil!"], "if": "day3", "to": 7}
   ]
  },
  "zametov": {
@@ -317,7 +320,8 @@
      "suspicion+2",
      "rationalism+3"
     ]
-   }
+   },
+   {"tx": ["Temos um velho na delegacia que só sabe dizer três cartas. Foge do hospital toda primavera. Um caso triste.", "We have an old man at the station who can say nothing but three cards. He runs away from the hospital every spring. A sad case."], "if": "day2", "to": 6}
   ]
  },
  "lebezyatnikov": {

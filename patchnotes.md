@@ -1,3 +1,9 @@
+## Patch 039 (2026-12-25) - Vozes & Gente de Outros Livros
+* **Vozes nas cenas (tools/vozes.py, assets/audio/voz):** (geracao em andamento: as falas sem arquivo ficam so no texto) as falas das cenas do livro, da narracao e das novidades ganharam voz em ingles, uma por personagem, com legenda. A musica abaixa enquanto alguem fala. Opcao "Vozes das cenas".
+* **Encontros (data/book/4_encontros.txt):** o sonhador de "Noites Brancas" na ponte, o homem do subsolo na taberna, o principe de "O Idiota" num sonho, Hermann de Puchkin na delegacia, o capote de Gogol no patio e o quarto vazio ao lado do de Sonia. Nao aparecem nos objetivos: Nastacia, Razumikhin e Zamiotov deixam escapar a pista.
+* **Conquistas:** segunda pagina, "Encontros", com sete medalhas novas. Enquanto trancadas, mostram so um boato.
+* **Correcao:** o sonho do cavalinho, anunciado no Patch 037, tinha ficado de fora e a mesma noite se repetia. Agora ele abre a primeira noite, reescrito sem nada explicito.
+
 ## Patch 038 (2026-12-25) - Narrador, Gravuras & Gente na Cena
 * **Passagens narradas (journey_view.py, journey_land.py, data/journeys.json):** entre um dia e outro a paisagem corre em camadas e o narrador conta, em ingles com legenda, o que o jogador nao viu. Oito passagens: abertura, seis amanheceres e a estrada da Siberia. Espaco avanca, ESC pula, e ha a opcao "Narrador" para desligar so a voz. A musica abaixa enquanto ele fala.
 * **Gente na cena (scene_cast.py):** quem esta no lugar aparece em pe, na luz da hora. Passar o mouse mostra o nome; clicar comeca a conversa.

@@ -19,7 +19,7 @@ def today(s): return next((p for p in PRESS if p.get('day') == s.day), None)
 
 
 def available(s):
-    i = 0 if s.lang == 'pt' else 1; out = [(f"SIDE:{b['id']}", ('Cena paralela', 'Side scene')[i], True) for b in story.side_here(s)[:2]]; w = teller(s); p = today(s)
+    i = 0 if s.lang == 'pt' else 1; out = [(f"SIDE:{b['id']}", (b['act'][i] if b.get('act') else ('Cena paralela', 'Side scene')[i]), True) for b in story.side_here(s)[:2]]; w = teller(s); p = today(s)
     if w: out.append((f'NEWS:{w}', book.WHO[w][i], True))
     if p and any(k in s.location for k in ('Haymarket', 'Tavern')) and p['id'] not in s.papers: out.append(('PAPER', ('Jornal (1 R)', 'Paper (1 R)')[i], s.rubles >= 1))
     if 'Haymarket' in s.location and f'haggle{s.day}' not in s.flags and s.turn_idx < 3: out.append(('HAGGLE', ('Pechinchar', 'Haggle')[i], True))

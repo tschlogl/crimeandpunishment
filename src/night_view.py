@@ -1,6 +1,7 @@
 """Noites sozinho e ataques de panico: texto, prova, resultado e escolha. Conteudo em data/nights.json e data/mind.json."""
 import math, pygame
 from game_state import SCENES
+from book import award
 from mind import DATA, LABEL, settle
 from skills import gain
 from mind_games import GAMES
@@ -26,7 +27,7 @@ class NightView:
 
     def face(self):
         """Rosto de Raskolnikov: o medo da noite, o alivio ou a queda depois da prova, e o cansaco no fim."""
-        if self.stage == 'BEATS': return self.n['emo'] if self.i or self.n['emo'] == 'panico' else 'exausto'
+        if self.stage == 'BEATS': return self.n.get('face') or self.n['emo'] if self.i or self.n['emo'] == 'panico' else 'exausto'
         if self.stage == 'RESULT' and not self.game.won: return {'medo': 'panico', 'paranoia': 'panico'}.get(self.n['emo'], 'choro')
         if self.stage == 'AFTER': return 'exausto' if self.game.won else 'choro'
         return self.n['emo'] if self.stage == 'CHOICE' else 'exausto'
@@ -65,7 +66,7 @@ class NightView:
         if self.stage == 'GAME': return
         if self.stage == 'CHOICE':
             i = next((i for i, b in enumerate(self.btns) if b.clicked(ev)), ev.key - pygame.K_1 if key and pygame.K_1 <= ev.key < pygame.K_1 + len(self.btns) else None)
-            if i is not None and self.btns: self.choice = self.n['choices'][i]; self.fx = settle(g.state, self.n, self.game.won, self.choice); self.res.play_sfx('sfx_pagina'); gain(g, 'night'); self._go('AFTER')
+            if i is not None and self.btns: self.choice = self.n['choices'][i]; self.fx = settle(g.state, self.n, self.game.won, self.choice); self.res.play_sfx('sfx_pagina'); gain(g, 'night'); award(g, self.n['ach']) if self.n.get('ach') else None; self._go('AFTER')
         elif click or (key and ev.key in GO): self.advance(g)
 
     def tick(self, mpos):

@@ -71,9 +71,9 @@ def places(s, b):
     return out
 
 
-def sides(s):
-    """Missoes paralelas abertas hoje."""
-    ok = __import__('book').ok; return [b for b in SIDES if b['day'] <= s.day <= b['to'] and b['id'] not in s.beats_done and ok(s, b.get('need', ''))]
+def sides(s, secret=False):
+    """Missoes paralelas abertas hoje. Os encontros (secret) nao aparecem na lista de objetivos: so quem esta no lugar certo os ve."""
+    ok = __import__('book').ok; return [b for b in SIDES if (secret or not b.get('secret')) and b['day'] <= s.day <= b['to'] and b['id'] not in s.beats_done and ok(s, b.get('need', ''))]
 
 
 def place_text(s, loc, k):
@@ -81,7 +81,7 @@ def place_text(s, loc, k):
     d = next((v for n, v in PLACES.items() if n == loc or loc.startswith(n + ' (')), None); return d[k or ('night' if s.turn_idx > 1 else 'day')][0 if s.lang == 'pt' else 1] if d else ''
 
 
-def side_here(s): return [b for b in sides(s) if matches(b['loc'], s.location) and s.turn_idx >= b.get('from', 0)]
+def side_here(s): return [b for b in sides(s, True) if matches(b['loc'], s.location) and s.turn_idx >= b.get('from', 0)]
 
 
 def reachable(s, loc):

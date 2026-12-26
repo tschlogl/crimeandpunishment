@@ -1,6 +1,6 @@
 # PASSAGEM DE BASTAO - CRIME AND PUNISHMENT (RPG / VISUAL NOVEL)
 
-## 1. ESTADO ATUAL (PATCH 038 CONCLUIDO)
+## 1. ESTADO ATUAL (PATCH 039 CONCLUIDO)
 * **Branch de trabalho:** `claude/project-thread-29aljo` (PR 1, ainda nao mesclada em `main`).
 * **Engine:** Python 3.12 + pygame-ce, 1280x720 interno, modulos de ate 120 linhas em `src/`, PT/EN, LM Studio local com falas escritas de reserva.
 * **Executavel:** gerar com `build.bat` (os saves ao lado do .exe sao preservados).
@@ -13,13 +13,15 @@
 * Leitura da fala digitada (traco, neutro ou sem sentido): `src/line_reader.py`. A IA so classifica; os efeitos sao os mesmos de uma fala pronta, em `src/impact.py`.
 * Roteiro dos sete dias (passos obrigatorios e o que cada um abre): `data/story.json`, logica em `src/story.py`. Acoes de cada lugar (cha, esmola, ajuda) e onde se pode esperar: `src/local_acts.py`; barra de acoes: `src/action_bar.py`.
 * Tracos: mudar sempre por `psyche.shift` (opostos e soma maxima). Falas da voz dominante: `data/voice_lines.json`. Pericias, precos e ganho de lucidez: `src/skills.py`.
-* Cenas do livro: textos em `data/book/*.txt` (formato explicado no alto de `src/book.py`), tela em `src/scene_view.py` e `src/scene_stage.py`, minigames em `src/scene_games.py` e `src/scene_games2.py`. A cena so roda quando um passo de `data/story.json` aponta para ela; missoes paralelas ficam na lista `sides`.
+* Cenas do livro: textos em `data/book/*.txt` (lido por `src/book_text.py`), tela em `src/scene_view.py` e `src/scene_stage.py`, minigames em `src/scene_games.py` e `src/scene_games2.py`. A cena so roda quando um passo de `data/story.json` aponta para ela; missoes paralelas ficam na lista `sides`.
 * Novidades de Nastacia, Razumikhin, Zamiotov e Lebeziatnikov: `data/gossip.json` e `src/hub.py`. Jornais e "Fala Periodica": `data/press.json` e `src/press_view.py`.
 * Texto dos lugares no mapa e o que muda de dia e de noite: `data/places.json`.
 * A suspeita para em 95% ate o quinto dia (`GameState.suspicion`), e confissao publica e pacto so abrem a partir do sexto, para o miolo do livro caber na partida.
 * Passagens narradas: textos, ceu e clima em `data/journeys.json`; voz em `assets/audio/narr/<passagem>_<linha>.ogg` (Kokoro, voz `bm_lewis`, velocidade 0.86; mudou o texto em ingles, gere o audio de novo); camadas em `assets/images/jornada` e `src/journey_land.py`.
+* Vozes das cenas: `assets/audio/voz/<codigo>.ogg`, tocadas por `SceneView._speak`. O codigo sai de quem fala e do texto em ingles (`book_text.voice_id`): mudou o texto, a voz some ate rodar `python tools/vozes.py <pasta do Kokoro>`, que so gera o que falta. Voz e velocidade de cada personagem em `CAST`, no mesmo arquivo.
+* Encontros secretos: missoes com `"secret": true` em `data/story.json` (nao aparecem na lista de objetivos; `act` e o texto do botao). Efeito `ach:<id>` numa fala da a conquista. Os boatos que dao a pista ficam em `data/gossip.json`.
 * Personagens em pe na cena: `src/scene_cast.py` (tamanho e posicao de cada um). Versao noturna de um lugar: `assets/images/cenarios/noite/<mesmo nome>.jpg`; sem ela o jogo so escurece a pintura do dia.
-* Icones, medalhas e gravuras: `assets/images/ui/icones`, `medalhas` (nome = id da conquista) e `finais`. A medalha `horse.png` esta guardada para uma conquista secreta.
+* Icones, medalhas e gravuras: `assets/images/ui/icones`, `medalhas` (nome = id da conquista) e `finais`.
 * Jornadas salvas: caminhos em `SLOTS` (`src/save_system.py`), tela em `src/slots_view.py`. `slot1.json` e o salvamento automatico.
 * Molduras, couro e latao da interface: `src/ornament.py`. Fotos do diario e do dossie: `src/old_photo.py`.
 * Peso de cada tom de fala: `src/impact.py`. Falas de reserva: `data/dialogue_beats.json`. Eventos do amanhecer: `data/day_events.json`.
@@ -30,4 +32,6 @@
 * Sentir na mao a dificuldade das quatro provas e o ritmo do pavor; os numeros estao nos JSON acima.
 * Para outros livros: separar em uma pasta por livro os dados, imagens e trilha que hoje ficam em `data/` e `assets/`.
 * Conferir de ouvido o volume do narrador em relacao a musica. Os seis rostos novos so tem a expressao neutra.
-* Patch 039: mais comodos e lugares, referencias historicas e de outros livros, vozes em ingles.
+* Cozinha da patroa e Jardim de Verao: as cenas `kitchen` e `garden` ja estao escritas em `data/book/4_encontros.txt`, mas nada as chama ainda. Faltam as pinturas `bg_kitchen` e `bg_garden`, os lugares no mapa e um passo em `data/story.json`.
+* Retratos do sonhador, do homem do subsolo, do principe, de Hermann e de Akaki. As medalhas `egg_*.png` foram desenhadas por codigo.
+* Ouvir as vozes das cenas: escolha de cada voz e volume em relacao a musica. As conversas livres com a IA continuam sem voz.

@@ -1,0 +1,159 @@
+# Encontros: gente de outros livros russos, a historia de 1866 e os comodos novos. Nada aqui muda a linha principal.
+# Dostoievski: Noites Brancas (1848), Memorias do Subsolo (1864), O Idiota (1868-69). Puchkin: A Dama de Espadas (1834). Gogol: O Capote (1842).
+
+== dreamer | Bridge | noite
+when: Noite clara, junto ao canal || A light night, by the canal
+title: O sonhador || The Dreamer
+- A noite de julho não chega a escurecer de todo. Um rapaz está encostado ao parapeito, de casaco escovado e chapéu na mão, e cumprimenta com a cabeça uma casa cor-de-rosa do outro lado, como quem cumprimenta uma conhecida. || The July night never quite grows dark. A young man is leaning on the parapet, his coat brushed, his hat in his hand, and he nods to a pink house on the other side as one nods to an acquaintance.
+dreamer: Perdão. O senhor deve ter me achado louco. É que conheço todas as casas daqui. Esta me disse ontem que vão pintá-la de amarelo. Fiquei desolado. || Forgive me. You must have thought me mad. It is only that I know all the houses here. This one told me yesterday that they are going to paint her yellow. I was heartbroken.
+eu/desconfiado: O senhor fala com casas. || You talk to houses.
+dreamer: Moro há oito anos em Petersburgo e não consegui travar conhecimento com ninguém. As casas foram mais acessíveis. || I have lived eight years in Petersburg and have not managed to make a single acquaintance. The houses were more approachable.
+?
+* E a quem o senhor espera? || And whom are you waiting for? ~ empathy+4
+  dreamer: Ninguém. Faz muito tempo que não espero. Houve uma moça, neste mesmo lugar. Chorava. Eu a acompanhei para casa, e durante quatro noites fui uma pessoa como as outras. || No one. It is a long time since I waited. There was a girl, in this very place. She was crying. I walked her home, and for four nights I was a person like any other.
+  eu/neutro: E depois? || And then?
+  dreamer: Depois voltou aquele de quem ela gostava. Ela largou o meu braço, correu para ele, e então voltou correndo, me deu um beijo, e foi embora de vez. O senhor não imagina como fui feliz. || Then the one she loved came back. She let go of my arm, ran to him, and then came running back, kissed me, and was gone for good. You cannot imagine how happy I was.
+* Eu também moro num canto e invento coisas || I too live in a corner and invent things ~ guilt+5 redemption+3
+  dreamer: Então tome cuidado. Quem sonha sozinho por muito tempo acaba achando que tem direito a tudo, já que nada lhe foi dado. O meu sonho, graças a Deus, só fazia mal a mim. || Then be careful. A man who dreams alone too long comes to think he has a right to everything, since nothing was ever given him. My dream, thank God, harmed no one but myself.
+  - Ele diz isso sem a menor intenção. Você olha para a água. || He says it without meaning anything by it. You look at the water.
+* Isso é doença. Arranje um emprego || That is an illness. Find yourself a post ~ pride+4
+  dreamer: Tenho um. Copio papéis das nove às três. Mas o senhor acha que alguém vive das nove às três? || I have one. I copy papers from nine to three. But do you suppose that anyone lives from nine to three?
+dreamer: Um minuto inteiro de felicidade! Será pouco, mesmo para toda a vida de um homem? || A whole minute of happiness! Is that too little, even for the whole of a man's life?
+- Ele põe o chapéu, faz uma reverência à casa cor-de-rosa e segue pela margem, conversando baixinho. || He puts on his hat, bows to the pink house and goes off along the bank, talking under his breath. ~ dread-6 ach:egg_dreamer
+log: Na ponte, um rapaz que cumprimentava as casas me falou de quatro noites. Um minuto de felicidade, disse ele, basta para uma vida. || On the bridge, a young man who greeted the houses told me of four nights. One minute of happiness, he said, is enough for a life.
+
+== mole | Tavern | noite
+when: Numa mesa sem vela || At a table without a candle
+title: O homem do subsolo || The Man from Underground
+- No canto mais escuro da taberna, um funcionário aposentado, amarelo, de uns quarenta anos, bebe chá e olha para todos como se todos lhe devessem uma explicação. Há uma cadeira livre na mesa dele. Só nela. || In the darkest corner of the tavern, a retired clerk of about forty, sallow, is drinking tea and looking at everyone as if everyone owed him an explanation. There is a free chair at his table. Only there.
+mole: Sente-se. Ou não se sente. Fique sabendo que sou um homem doente. Um homem mau. Acho que é do fígado. Não me trato, de pura maldade. || Sit down. Or do not sit. Let me tell you that I am a sick man. A spiteful man. I think it is my liver. I do not have it treated, out of pure spite.
+eu/desconfiado: Maldade contra quem? || Spite against whom?
+mole: Contra os médicos, é claro. Sei muito bem que o prejudicado sou eu. E daí? Que doa mais. || Against the doctors, naturally. I know perfectly well that I am the only one to suffer by it. What of it? Let it hurt more.
+mole: O senhor tem cara de estudante. Deve acreditar nos algarismos. No palácio de cristal, onde tudo estará calculado, e ninguém mais fará bobagem, porque a tabela dirá que não vale a pena. || You have a student's face. You must believe in figures. In the crystal palace, where everything will be reckoned up, and no one will do anything foolish any more, because the table will say it does not pay.
+?
+* Um ato pode ser certo por aritmética || A deed can be right by arithmetic ~ rationalism+6 guilt+4
+  eu/paranoia: Cem vidas salvas em troca de uma que não vale nada. Isso é aritmética. || A hundred lives saved in exchange for one that is worth nothing. That is arithmetic.
+  mole: Dois e dois são quatro. Coisa excelente. Mas já não é a vida, meu senhor, é o começo da morte. E quem fez a sua conta esqueceu uma parcela: o sujeito que segura o lápis. || Twice two makes four. An excellent thing. But it is no longer life, sir, it is the beginning of death. And whoever did your sum left out one item: the fellow who holds the pencil.
+* E o que o senhor põe no lugar dos algarismos? || And what do you put in place of figures? ~ pride+4
+  mole: A minha vontade. Boba, prejudicial, minha. O homem fará uma asneira de propósito, só para provar que é homem e não tecla de piano. || My will. Foolish, harmful, my own. A man will do something idiotic on purpose, just to prove that he is a man and not a piano key.
+  - Você já ouviu isso antes. Demora um instante para perceber que foi na sua própria voz. || You have heard this before. It takes you a moment to realise that it was in your own voice.
+* O senhor devia sair mais || You ought to go out more ~ empathy+3
+  mole: Já saí. Durante dois anos planejei esbarrar num oficial na Névski, para não lhe ceder passagem. Mandei pôr uma gola nova no casaco. Esbarrei. Ele nem virou a cabeça. Foi o dia mais glorioso da minha vida. || I have been out. For two years I planned to bump into an officer on the Nevsky, so as not to give way to him. I had a new collar put on my coat. I bumped into him. He did not so much as turn his head. It was the most glorious day of my life.
+mole: Agora vá embora. Amanhã vou odiar o senhor por ter me escutado. || Now go away. Tomorrow I shall hate you for having listened to me.
+- Da porta, você olha para trás. Ele escreve depressa num caderno, com um sorriso feio, e tapa a folha com o braço. || From the door you look back. He is writing quickly in a notebook, with an ugly smile, and he covers the page with his arm. ~ paranoia+3 ach:egg_mole
+log: Conversei com um homem que se trancou no subsolo por vontade própria. Tive a impressão de olhar para o meu quarto daqui a vinte anos. || I talked with a man who has shut himself underground of his own free will. I had the feeling that I was looking at my own room, twenty years from now.
+
+== prince | Garret | trem
+when: Um cochilo, talvez um minuto || A doze, a minute perhaps
+title: O passageiro da terceira classe || The Passenger in Third Class
+- Você só fechou os olhos. Mas o sofá balança, há neve na janela, e o banco é de madeira. Diante de você, um rapaz muito louro, de barbicha quase branca e capa fina demais para novembro, segura no colo uma trouxinha de pano. || You only closed your eyes. But the sofa is swaying, there is snow at the window, and the bench is wooden. Opposite you a very fair young man, with a little beard almost white and a cloak too thin for November, holds on his knees a small bundle tied in a cloth.
+prince: Está com frio? Eu também. Tinha esquecido como aqui faz frio. Venho da Suíça. Estive doente. Muitos anos. || Are you cold? So am I. I had forgotten how cold it is here. I have come from Switzerland. I have been ill. For many years.
+eu/exausto: Eu estou sonhando. || I am dreaming.
+prince: Pode ser. No livro em que eu moro, ninguém escreveu ainda a primeira página. || It may be. In the book where I live, no one has yet written the first page.
+prince: Conheci um homem que foi levado ao cadafalso. Leram a sentença, e vinte minutos depois veio o perdão. Ele me contou que, quando faltavam cinco minutos, aquilo lhe pareceu uma riqueza imensa. Dividiu: dois para se despedir dos companheiros, dois para pensar em si, um para olhar em volta. || I knew a man who was led out to the scaffold. They read him the sentence, and twenty minutes later came the pardon. He told me that when five minutes were left, it seemed to him an immense wealth. He divided them: two to take leave of his comrades, two to think about himself, one to look around him.
+?
+* E o que ele viu, olhando em volta? || And what did he see, looking around him? ~ guilt+4 redemption+4
+  prince: A cúpula dourada de uma igreja, brilhando ao sol. Não conseguia tirar os olhos dela. Achava que aqueles raios eram a sua nova natureza, e que em três minutos ia se misturar com eles. || The gilded dome of a church, shining in the sun. He could not take his eyes from it. It seemed to him that those rays were his new nature, and that in three minutes he would be mingled with them.
+* E o que fez com a vida que ganhou? || And what did he do with the life he was given? ~ rationalism+4 guilt+5
+  prince: Perguntei a mesma coisa. Ele tinha jurado que faria de cada minuto um século. E confessou que não. Que perdeu muitos, muitos minutos. || I asked the same. He had sworn he would turn every minute into an age. And he confessed that he had not. That he had wasted many, many minutes.
+* Quem mata também merece esses cinco minutos? || Does one who kills deserve those five minutes too? ~ empathy+5 guilt+6
+  prince: Matar por ter matado é um castigo muito maior que o crime. Quem é atacado à noite, no mato, tem esperança até o fim. Tirar de alguém a última esperança... Não. Não se pode fazer isso com um homem. || To kill for murder is a punishment far greater than the crime. A man attacked at night, in a wood, hopes until the very end. To take from anyone his last hope... No. One must not treat a man so.
+prince: O senhor é muito infeliz. Mas olhe, uma vez, em Basileia, eu estava num abatimento horrível, e foi o zurro de um burro, na feira, que me acordou. Desde então gosto muito de burros. Quem sabe o que vai acordar o senhor? || You are very unhappy. But do you know, once, in Basel, I was in a dreadful gloom, and it was the bray of an ass, in the market, that woke me. I have been very fond of asses ever since. Who knows what will wake you?
+- Ele ri, e é um riso tão sem defesa que você ri junto. O trem apita. Você está no sofá, com o rosto molhado, e lá embaixo, na rua, um burro de verdade reclama da carroça. || He laughs, and it is so defenceless a laugh that you laugh too. The train whistles. You are on the sofa, your face wet, and down in the street a real donkey is complaining of its cart. ~ dread-14 redemption+4 ach:egg_prince
+log: Sonhei com um trem, com neve em julho e com um homem que não sabia odiar. Acordei rindo. || I dreamed of a train, of snow in July, and of a man who did not know how to hate. I woke up laughing.
+
+== hermann | Police Station | tarde
+when: No banco da delegacia || On the bench at the police station
+title: Três, sete, ás || Three, Seven, Ace
+- No banco dos que esperam, entre um bêbado e uma mulher de luto, há um velho de perfil duro, os braços cruzados e a testa franzida, igual a um retrato de Napoleão que alguém tivesse deixado na chuva. Dois guardas do hospital Obúkhov preenchem um papel. || On the bench for those who wait, between a drunkard and a woman in mourning, there is an old man with a hard profile, arms folded, brow knitted, like a portrait of Napoleon that someone has left out in the rain. Two attendants from the Obukhov hospital are filling in a form.
+clerk: Quarto dezessete. Foge toda primavera e vem parar aqui. Era engenheiro militar, dizem, no tempo do outro tsar. Não faz mal a ninguém. || Ward seventeen. He runs away every spring and ends up here. He was an engineer officer, they say, in the other Tsar's time. He does no harm to anyone.
+hermann: Três, sete, ás. Três, sete, dama. || Three, seven, ace. Three, seven, queen.
+hermann: O senhor também tem uma velha. Não negue. Vê-se pelo jeito de olhar para as portas. || You have an old woman too. Do not deny it. One can see it by the way you look at doors.
+?
+* Que velha? || What old woman? ~ paranoia+6
+  hermann: A minha era condessa. Oitenta e sete anos. Tinha um segredo que não lhe servia mais para nada. Eu só queria pedir. A pistola não estava carregada. Ela morreu sem me dizer, por capricho. || Mine was a countess. Eighty-seven years old. She had a secret that was no more use to her. I only meant to ask. The pistol was not loaded. She died without telling me, out of caprice.
+* E o senhor se arrepende? || And do you repent? ~ guilt+6
+  hermann: Do quê? Eu tinha calculado tudo. Cálculo, moderação, trabalho: essas eram as minhas três cartas. Só uma coisa me atormentava: ter perdido o segredo. Pense nisso, meu jovem. Só isso. || Of what? I had calculated everything. Calculation, moderation, industry: those were my three cards. One thing alone tormented me: that I had lost the secret. Think of that, young man. That alone.
+  - Você pensa. É exatamente o que você tem repetido ao espelho: que o erro foi de execução. || You think of it. It is exactly what you have been telling the mirror: that the fault lay in the execution.
+* Afastar-se do banco || Move away from the bench ~ paranoia+3 pride+2
+  - Ele se inclina e fala mais alto, para que você ouça até a porta. || He leans over and speaks louder, so that you will hear him as far as the door.
+hermann: Ela veio depois, sabe? De branco, arrastando os chinelos. E no dia do jogo, com toda a cidade olhando, virei a carta, e a dama de espadas piscou para mim. Era ela! Elas sempre riem, no fim. || She came afterwards, you know. In white, shuffling her slippers. And on the day of the game, with the whole town watching, I turned up the card, and the queen of spades winked at me. It was she! They always laugh, in the end.
+- Os guardas o levantam pelos cotovelos, com cuidado, como quem leva um móvel antigo. Já na rua ele ainda murmura, muito depressa, os três números. || The attendants raise him by the elbows, carefully, as one carries an old piece of furniture. Out in the street he is still muttering, very fast, the three numbers. ~ dread+5 ach:egg_hermann
+log: Na delegacia, um velho louco me falou da sua condessa. Também ele tinha calculado tudo. || At the station, a mad old man told me of his countess. He too had calculated everything.
+
+== overcoat | Courtyard | noite
+when: Depois da meia-noite, sob o arco || After midnight, beneath the arch
+title: O capote || The Overcoat
+- Alguém puxa você pela gola. Não com força. Com a paciência de quem já puxou muitas golas. || Someone is tugging at your collar. Not hard. With the patience of one who has tugged at many collars.
+akaky: Ah... aqui está você, enfim. Eu, de certo modo, peguei você pela gola. É do seu capote que eu preciso. || Ah... so here you are at last. I have, in a manner of speaking, caught you by the collar. It is your overcoat I need.
+- É um homenzinho de uniforme gasto, meio calvo, com dedos manchados de tinta. Dá para ver, através dele, os tijolos do arco. || He is a little man in a worn uniform, half bald, his fingers stained with ink. One can see, through him, the bricks of the arch.
+eu/medo: O senhor é da polícia? || Are you from the police?
+akaky: Eu? Eu copiava papéis. Conselheiro titular. Economizei um ano, à noite sem vela, sem chá, andando na ponta dos pés para não gastar a sola. E tive um capote. Tive, veja bem, um dia. || I? I copied papers. A titular councillor. I saved for a year, no candle at night, no tea, walking on tiptoe to spare my soles. And I had an overcoat. I had it, mark you, for one day.
+akaky: Tiraram de mim na praça. Fui a uma pessoa importante. Ele gritou comigo. Só isso. Gritou. E eu fui para casa e morri. || They took it from me in the square. I went to an important person. He shouted at me. That was all. He shouted. And I went home and died.
+?
+* Dar-lhe o seu casaco || Give him your coat ~ redemption+10 empathy+8
+  - Ele veste o seu casaco esfarrapado. Fica grande. Ele passa a mão pela manga, devagar, e o rosto dele se ilumina como uma janela. Depois o tira, dobra com cuidado e devolve. || He puts on your ragged coat. It is too big. He strokes the sleeve, slowly, and his face lights up like a window. Then he takes it off, folds it with care and gives it back.
+  akaky: Não, não. O senhor vai precisar. Dizem que lá, para onde o senhor vai, faz muito frio. || No, no. You will be needing it. They say that where you are going, it is very cold.
+* Ela também só tinha isso, a velha: o que guardava || She too had only that, the old woman: what she hoarded ~ guilt+8
+  akaky: Pois é. Todo mundo tem o seu capote. Alguns são de pano. || Just so. Everyone has an overcoat. Some of them are made of cloth.
+* Soltar-se e correr || Break free and run ~ paranoia+5 dread+4
+  - Você corre até a rua. Ninguém o segue. Mas a voz, muito baixa, sem raiva nenhuma, continua ao seu lado. || You run as far as the street. No one follows you. But the voice, very low, without any anger, goes on beside you.
+akaky: Deixem-me. Por que me ofendem? Era só o que eu dizia, sabe? E às vezes alguém ouvia dentro disso outras palavras: eu sou teu irmão. || Leave me alone. Why do you insult me? That was all I ever said, you know. And sometimes someone would hear other words in it: I am your brother.
+- Um guarda bate com o cassetete num portão, longe. Quando você olha de novo, sob o arco só há tijolos e uma mancha de tinta. || A watchman raps on a gate, far off. When you look again, there is nothing under the arch but bricks, and an ink stain. ~ guilt+3 ach:egg_overcoat
+log: Um morto me pediu o casaco no pátio. Ele só queria que alguém não gritasse com ele. || A dead man asked me for my coat in the yard. All he wanted was for someone not to shout at him.
+
+# garden e kitchen esperam a pintura do lugar: nenhum passo de data/story.json as chama ainda
+== garden | Summer Garden | tarde
+when: Uma tarde junto ao Nevá || An afternoon by the Neva
+title: Quatro de abril || The Fourth of April
+- Tílias cobertas de poeira, deusas italianas de nariz quebrado, amas empurrando carrinhos. Junto ao portão, um cercado de tábuas e pedreiros comendo pão: ali se ergue uma capela. Quem passa tira o chapéu. || Dusty lime trees, Italian goddesses with broken noses, nurses pushing perambulators. By the gate, a fence of planks and masons eating bread: a chapel is going up there. Those who pass take off their hats.
+vendor: Foi aqui, meu senhor! Quatro de abril, passava das três da tarde. O soberano ia subir na carruagem, e um sujeito de casaco de camponês puxou a pistola. E errou! || It was here, sir! The fourth of April, past three in the afternoon. The sovereign was about to step into his carriage, and a fellow in a peasant's coat pulled out a pistol. And missed!
+eu/desconfiado: Quem era ele? || Who was he?
+vendor: Um estudante! Expulso da universidade, por não pagar. Karakózov. Está na fortaleza, logo ali, do outro lado do rio, esperando julgamento. Dizem que não come. || A student! Turned out of the university for not paying. Karakozov. He is in the fortress, just over there, across the river, waiting to be tried. They say he will not eat.
+- Um estudante expulso por não pagar. O rapaz conta as moedas sem erguer os olhos, e mesmo assim você enterra o boné na cabeça. || A student turned out for not paying. The boy is counting his coppers and does not raise his eyes, and all the same you pull your cap down on your head. ~ paranoia+5
+?
+* E por que ele errou? || And why did he miss? ~ rationalism+3
+  vendor: Um chapeleiro bêbado esbarrou no braço dele. Komissárov. Um camponês! Fizeram dele nobre no mesmo dia. Agora anda de carruagem, e a mulher dele compra seda dizendo que é a esposa do salvador. || A tipsy hatter jogged his elbow. Komissarov. A peasant! They made a nobleman of him the same day. Now he goes about in a carriage, and his wife buys silk and says she is the wife of the saviour.
+  - Um cotovelo. A História inteira pendurada no cotovelo de um chapeleiro. E você, que calculou tudo, esqueceu uma porta aberta. || An elbow. The whole of History hanging on a hatter's elbow. And you, who had calculated everything, left a door unlatched. ~ guilt+4
+* O que vão fazer com ele? || What will they do to him? ~ empathy+4 dread+3
+  vendor: Enforcar, ora. Mas primeiro vão julgar, tudo nas regras. Agora temos tribunais novos, com advogado e jurados, abertos ao público. Se bem que, para esse aí, arranjaram um tribunal à parte, de portas fechadas. || Hang him, of course. But first they will try him, all according to rule. We have new courts now, with lawyers and juries, open to the public. Though for that one they have found a separate court, behind closed doors.
+* Era um homem extraordinário, ou um piolho? || Was he an extraordinary man, or a louse? ~ pride+5 guilt+3
+  vendor: Hein? Era um infeliz, meu senhor. Tinha no bolso um papel endereçado "aos amigos trabalhadores". Nenhum deles sabia ler. || Eh? He was a poor wretch, sir. He had a paper in his pocket addressed to his friends the workers. Not one of them could read.
+- Você caminha entre as estátuas. Sem querer, começa a planejar fontes altas, que refrescariam o ar em todas as praças, e o jardim estendido até o Campo de Marte, unido ao do palácio. Seria belo e útil. É a primeira coisa boa em que você pensa há um mês. || You walk among the statues. Without meaning to, you begin to plan tall fountains that would freshen the air in all the squares, and the garden stretching as far as the Field of Mars, joined to that of the palace. It would be a beautiful thing, and a useful one. It is the first good thing you have thought of in a month. ~ dread-6 ach:egg_garden
+log: No Jardim de Verão, onde em abril um estudante atirou no tsar, passei uma hora projetando fontes. || In the Summer Garden, where in April a student fired at the Tsar, I spent an hour designing fountains.
+
+== kitchen | Kitchen | manha
+when: Lá embaixo, na cozinha || Down in the kitchen
+title: O prego vazio || The Empty Nail
+- A porta da cozinha está sempre aberta, e é preciso passar por ela para sair à rua. Nastácia lava roupa e canta. Junto ao fogão, atrás de uma acha de lenha, há um prego na parede. || The kitchen door always stands open, and one has to go past it to reach the street. Nastasya is washing linen and singing. By the stove, behind a log, there is a nail in the wall.
+eu/vertigem: Era daqui que eu ia tirar. Estava tudo decidido, menos uma coisa: que ela estaria em casa. || It was from here that I was going to take it. Everything was settled but one thing: that she would be at home.
+nastasya: O que é que você olha tanto nesse prego? A machadinha está no quintal, o menino foi rachar lenha. Quer comer? || What are you staring at that nail for? The hatchet is in the yard, the boy is chopping wood. Do you want to eat?
+- Naquele dia você desceu treze degraus com a alça costurada por dentro do casaco e achou a cozinha cheia. Ficou parado no portão, humilhado, quase rindo. E então, no cubículo do porteiro, a dois passos, debaixo de um banco, alguma coisa brilhou. || That day you came down thirteen steps with the loop sewn inside your coat, and found the kitchen occupied. You stood at the gate, humiliated, almost laughing. And then, in the porter's lodge, two steps away, under a bench, something gleamed.
+eu/exausto: Não foi a razão. Foi o diabo. || It was not reason. It was the devil.
+?
+* Se ela não estivesse na cozinha, seria a mesma coisa? || If she had not been in the kitchen, would it have been the same? ~ rationalism+4 guilt+5
+  - Se o porteiro estivesse no lugar dele. Se Lizavieta tivesse demorado mais uma hora. Você gostava de pensar que tinha escolhido. Olhando de perto, foi escolhido, casualidade por casualidade. || If the porter had been in his place. If Lizaveta had stayed away another hour. You liked to think that you had chosen. Seen from close by, you were chosen, one accident after another.
+* Nastácia, você nasceu serva? || Nastasya, were you born a serf? ~ empathy+6 #serf
+  nastasya: Nasci, ora. Até os dezoito anos fui de um senhor em Riazan, eu e a vaca. Há cinco anos leram o papel do tsar na igreja, e o padre chorou, e nós não entendemos nada. Livres! E a terra? A terra, disseram, vocês pagam. Meu pai ainda está pagando. || Born one, of course. Till I was eighteen I belonged to a gentleman in Ryazan, me and the cow. Five years ago they read out the Tsar's paper in church, and the priest wept, and we did not understand a thing. Free! And the land? The land, they said, you will pay for. My father is still paying.
+  nastasya: Aí vim para cá, ser livre na cozinha dos outros. Coma a sopa. || So I came here, to be free in other people's kitchens. Eat your soup.
+* Comer a sopa e não dizer nada || Eat the soup and say nothing ~ dread-6 paranoia-3
+  - Sopa de repolho, pão preto, sal. Ela se senta em frente e olha você comer com a satisfação de quem ganhou uma discussão. || Cabbage soup, black bread, salt. She sits down opposite and watches you eat with the satisfaction of one who has won an argument.
+nastasya: E tire esse casaco, que eu costuro. Tem uma tira de pano pendurada aí por dentro, para que serve isso? || And take off that coat and I will mend it. There is a strip of cloth hanging inside, what is that for?
+eu/panico: Para nada! Deixe. Eu mesmo arranco. || For nothing! Leave it. I will tear it out myself. ~ paranoia+4 suspicion-3
+log: Na cozinha da patroa, olhei o prego onde ficava a machadinha. Nastácia me deu sopa e quis costurar meu casaco. || In my landlady's kitchen I looked at the nail where the hatchet used to hang. Nastasya gave me soup and wanted to mend my coat.
+
+== emptyroom | Lodging | noite
+when: Atrás da porta fechada || Behind the closed door
+title: A cadeira || The Chair
+- Entre o quarto de Sônia e o de Svidrigáilov há um terceiro, que todos dizem vazio. A porta cede. Papel de parede solto, uma janela sem cortina, poeira. E, encostada à porta que dá para o quarto dela, uma cadeira. || Between Sonya's room and Svidrigailov's there is a third, which everyone says is empty. The door gives. Peeling paper, a window without curtains, dust. And, set against the door that leads to her room, a chair.
+- Uma só cadeira, boa, estofada, trazida de propósito. O chão em volta está limpo, de tanto pé. Alguém quis ouvir com conforto. || A single chair, a good one, upholstered, brought here on purpose. The floor around it is clean from the passing of feet. Someone wished to listen in comfort.
+?
+* Sentar-se na cadeira || Sit down in the chair ~ paranoia+4 guilt+4
+  - Do outro lado da madeira, Sônia reza baixinho. Dá para ouvir cada palavra. Dá para ouvir o seu próprio nome. || On the other side of the wood, Sonya is praying under her breath. One can hear every word. One can hear one's own name.
+  eu/panico: Então foi daqui. Ele ouviu tudo, sentado, como no teatro. || So it was from here. He heard it all, sitting down, as at the theatre.
+* Quebrar uma perna da cadeira || Break a leg of the chair ~ pride+4 dread-5
+  - A madeira estala como um tiro. Do outro lado, a reza para, e depois de um instante recomeça. Que ele venha, e que caia. || The wood cracks like a shot. On the other side the prayer stops, and after a moment begins again. Let him come, and let him fall.
+* Levar a cadeira para Sônia || Take the chair to Sonya ~ empathy+6 sonya+8
+  - Ela só tem duas, e uma balança. Você a deixa diante da porta, bate e se afasta antes que ela abra. || She has only two, and one of them wobbles. You leave it at her door, knock, and go away before she opens.
+- No pó do peitoril, alguém desenhou com o dedo uma palmeira, um elefante e, embaixo, uma palavra em letra redonda e alegre: "América". || In the dust of the sill someone has drawn with a finger a palm tree, an elephant and, beneath, a word in a round and cheerful hand: "America". ~ dread+4 ach:egg_chair
+log: Achei o quarto vazio ao lado do de Sônia. Ele levou uma cadeira para me ouvir confessar. || I found the empty room next to Sonya's. He had brought a chair, to hear me confess.

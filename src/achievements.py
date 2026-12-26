@@ -20,6 +20,14 @@ CATALOG = [
     ('canon_master', False, 'Cronista de Petersburgo', 'Petersburg Chronicler', 'Concluiu uma jornada com pelo menos 75% de fidelidade ao romance.', 'Completed a journey with at least 75% fidelity to the novel.', 'Siga os passos trágicos da obra de Dostoiévski.', 'Follow the tragic footsteps of Dostoevsky novel.'),
     ('search_5', False, 'Olhar Aguçado', 'Keen Eye', 'Descobriu 5 vestígios ocultos pelos cenários de São Petersburgo.', 'Discovered 5 hidden traces across St. Petersburg scenes.', 'Investigue os cenários com a lupa para encontrar pistas.', 'Investigate scenes with the lens to find clues.'),
     ('search_all', False, 'Arquivo de Petersburgo', 'Petersburg Archive', 'Coletou todos os vestígios ocultos espalhados pela cidade.', 'Collected every hidden trace scattered across the city.', 'Complete a coleção de vestígios em todos os 14 locais.', 'Complete the trace collection across all 14 locations.'),
+    # segunda pagina: encontros com gente de outros livros. A dica e so um boato
+    ('horse', False, 'O Cavalinho', 'The Little Horse', 'Atravessou o sonho da infância e acordou.', 'Went through the childhood dream and woke.', 'A primeira noite traz um sonho.', 'The first night brings a dream.'),
+    ('egg_dreamer', False, 'Noites Brancas', 'White Nights', 'Conheceu o sonhador de "Noites Brancas" (1848).', 'Met the dreamer of "White Nights" (1848).', 'Alguém cumprimenta as casas, de noite, perto da água.', 'Someone greets the houses, at night, near the water.'),
+    ('egg_mole', False, 'Dois e Dois São Cinco', 'Twice Two Makes Five', 'Sentou-se com o homem de "Memórias do Subsolo" (1864).', 'Sat down with the man of "Notes from Underground" (1864).', 'Há uma mesa sem vela onde se bebe.', 'Where men drink, there is a table without a candle.'),
+    ('egg_prince', False, 'O Passageiro da Suíça', 'The Passenger from Switzerland', 'Sonhou com o príncipe de "O Idiota" (1868), ainda por escrever.', 'Dreamed of the prince of "The Idiot" (1868), still unwritten.', 'Nos últimos dias, feche os olhos em casa.', 'In the last days, close your eyes at home.'),
+    ('egg_hermann', False, 'Três, Sete, Ás', 'Three, Seven, Ace', 'Encontrou Hermann, de "A Dama de Espadas", de Púchkin (1834).', 'Met Hermann, of Pushkin\'s "The Queen of Spades" (1834).', 'Nem todos os que esperam na delegacia foram intimados.', 'Not everyone waiting at the station was summoned.'),
+    ('egg_overcoat', False, 'O Capote', 'The Overcoat', 'Foi pego pela gola por Akáki Akákievitch, de Gógol (1842).', "Was caught by the collar by Gogol's Akaky Akakievich (1842).", 'O porteiro viu um morto no pátio.', 'The porter saw a dead man in the yard.'),
+    ('egg_chair', False, 'Plateia', 'The Audience', 'Achou a cadeira de quem ouviu a confissão.', 'Found the chair of the man who heard the confession.', 'Quem escutava atrás da porta de Sônia?', "Who was listening behind Sonya's door?"),
 ]
 
 def load_unlocked():
