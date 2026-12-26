@@ -1,0 +1,384 @@
+[
+ {
+  "id": "j1",
+  "day": 1,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "7 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 7, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "DUAS MULHERES MORTAS EM PLENO DIA",
+     "TWO WOMEN KILLED IN BROAD DAYLIGHT"
+    ],
+    "b": [
+     "No quarto andar de um prédio perto da ponte Kokúchkin foram encontradas mortas a viúva Aliôna Ivánovna, de sessenta anos, conhecida por emprestar dinheiro sob penhor, e sua irmã Lizavieta. A porta estava aberta. Dois homens que foram procurá-la deram o alarme e estão detidos para averiguação.",
+     "On the fourth floor of a building near the Kokushkin bridge the widow Alyona Ivanovna, aged sixty, well known as a lender on pledges, and her sister Lizaveta were found dead. The door stood open. Two men who had come to see her raised the alarm and are being held for inquiries."
+    ]
+   },
+   {
+    "h": [
+     "O CALOR",
+     "THE HEAT"
+    ],
+    "b": [
+     "Sexto dia sem chuva. A cal das obras, a poeira e o cheiro das tabernas tornam o centro irrespirável. Quem pode foi para o campo.",
+     "Sixth day without rain. Lime from the building works, dust and the smell of the taverns have made the centre impossible to breathe in. Whoever can has left for the country."
+    ]
+   },
+   {
+    "h": [
+     "PERDEU-SE",
+     "LOST"
+    ],
+    "b": [
+     "Entre a praça Sennáia e a rua Stoliárni, um chapéu alto, alemão, gasto, com manchas. Não vale a pena procurá-lo.",
+     "Between the Haymarket and Stolyarny Lane, a tall German hat, worn and stained. It is not worth looking for."
+    ]
+   }
+  ],
+  "fx": [
+   "paranoia+3"
+  ]
+ },
+ {
+  "id": "j2",
+  "day": 2,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "8 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 8, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "O CRIME DA USURÁRIA",
+     "THE PAWNBROKER CASE"
+    ],
+    "b": [
+     "A polícia soltou o senhor Koch e o estudante. Afirma-se agora que o assassino ainda estava no apartamento quando bateram à porta, e que desceu a escada enquanto eles iam buscar o porteiro. Escondeu-se, ao que parece, no segundo andar, que estava em pintura. Procura-se um par de brincos.",
+     "The police have released Mr Koch and the student. It is now stated that the murderer was still in the flat when they knocked, and that he went down the stairs while they were fetching the porter. He hid, it appears, on the second floor, which was being painted. A pair of earrings is being sought."
+    ]
+   },
+   {
+    "h": [
+     "OS ASTECAS",
+     "THE AZTECS"
+    ],
+    "b": [
+     "Continua a exibição dos dois pequenos astecas. O público feminino pede que não se toque nas crianças.",
+     "The exhibition of the two little Aztecs continues. Ladies in the audience ask that the children not be touched."
+    ]
+   },
+   {
+    "h": [
+     "INCÊNDIOS",
+     "FIRES"
+    ],
+    "b": [
+     "Mais três na Petersbúrgskaia. Fala-se em culpados. Fala-se sempre em culpados.",
+     "Three more on the Petersburg Side. There is talk of culprits. There is always talk of culprits."
+    ]
+   }
+  ],
+  "fx": [
+   "paranoia+3",
+   "rationalism+2"
+  ]
+ },
+ {
+  "id": "j3",
+  "day": 3,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "9 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 9, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "UM PINTOR DETIDO",
+     "A PAINTER HELD"
+    ],
+    "b": [
+     "Nikolai Demiéntiev, pintor de paredes, tentou empenhar um par de brincos de ouro que pertenciam à vítima. Diz que os achou na calçada. O caso passou às mãos do juiz de instrução P. P., conhecido por métodos pouco comuns.",
+     "Nikolai Dementyev, a house painter, tried to pawn a pair of gold earrings that had belonged to the victim. He says he found them on the pavement. The case has passed to the examining magistrate P. P., known for his unusual methods."
+    ]
+   },
+   {
+    "h": [
+     "CONVITE AOS DONOS DE PENHORES",
+     "NOTICE TO OWNERS OF PLEDGES"
+    ],
+    "b": [
+     "Quem deixou objetos com a falecida deve se apresentar. Os nomes constam nos embrulhos, a lápis.",
+     "Those who left articles with the deceased should come forward. Their names are on the wrappings, in pencil."
+    ]
+   },
+   {
+    "h": [
+     "ATROPELAMENTO",
+     "RUN OVER"
+    ],
+    "b": [
+     "Um funcionário aposentado, M., morreu sob as rodas de uma carruagem particular. Estava embriagado. Deixa viúva e filhos. Um desconhecido pagou o enterro.",
+     "A retired clerk, M., died beneath the wheels of a private carriage. He had been drinking. He leaves a widow and children. A stranger paid for the funeral."
+    ],
+    "if": "helped"
+   }
+  ],
+  "fx": [
+   "paranoia+4"
+  ]
+ },
+ {
+  "id": "j4",
+  "day": 4,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "10 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 10, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "A POLÍCIA PROCURA UM ESTUDANTE",
+     "POLICE SEEK A STUDENT"
+    ],
+    "b": [
+     "Fonte segura conta que alguém esteve de noite no apartamento da vítima, tocou a sineta e fez perguntas sobre o sangue. Seria um ex-estudante, alto, malvestido, de olhos escuros. A polícia não confirma nem desmente.",
+     "A reliable source reports that someone came at night to the victim's flat, rang the bell and asked questions about the blood. He is said to be a former student, tall, badly dressed, dark-eyed. The police neither confirm nor deny."
+    ],
+    "if": "done:d2_scene"
+   },
+   {
+    "h": [
+     "NADA DE NOVO NO CASO DA USURÁRIA",
+     "NOTHING NEW IN THE PAWNBROKER CASE"
+    ],
+    "b": [
+     "O juiz de instrução ouve um a um os donos dos penhores. Perguntado se tem um suspeito, respondeu que tem muitos, e que todos riem.",
+     "The examining magistrate is hearing the owners of the pledges one by one. Asked whether he has a suspect, he answered that he has many, and that all of them laugh."
+    ]
+   },
+   {
+    "h": [
+     "CARTA DE UM LEITOR",
+     "A READER WRITES"
+    ],
+    "b": [
+     "\"Por que hoje cada rapaz com um livro debaixo do braço se julga um legislador?\" Assinado: um pai.",
+     "\"Why does every youth with a book under his arm nowadays think himself a lawgiver?\" Signed: a father."
+    ]
+   }
+  ],
+  "fx": [
+   "paranoia+5",
+   "suspicion+2"
+  ]
+ },
+ {
+  "id": "j5",
+  "day": 5,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "11 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 11, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "QUEM É O HOMEM DO SEGUNDO ANDAR?",
+     "WHO IS THE MAN ON THE SECOND FLOOR?"
+    ],
+    "b": [
+     "O pintor N. chora, reza e se contradiz. Os colegas garantem que ele não faria mal a uma mosca. Na aldeia dele, segundo se diz, há gente que procura o sofrimento como outros procuram emprego.",
+     "The painter N. weeps, prays and contradicts himself. His fellows swear he would not hurt a fly. In his village, it is said, there are people who seek suffering as others seek a post."
+    ]
+   },
+   {
+    "h": [
+     "PROCURA-SE EDITOR",
+     "PUBLISHER WANTED"
+    ],
+    "b": [
+     "Dois jovens de talento, com três línguas e nenhum capital, desejam traduzir livros úteis. Escrever a D. P. Razumíkhin.",
+     "Two young men of talent, with three languages and no capital, wish to translate useful books. Write to D. P. Razumikhin."
+    ]
+   },
+   {
+    "h": [
+     "ALUGA-SE",
+     "TO LET"
+    ],
+    "b": [
+     "Quarto de esquina, amplo, paredes finas, casa de Madame Resslich, à beira do canal. Vizinhança silenciosa.",
+     "Corner room, large, thin walls, Madame Resslich's house, by the canal. Quiet neighbours."
+    ]
+   }
+  ],
+  "fx": [
+   "guilt+4"
+  ]
+ },
+ {
+  "id": "j6",
+  "day": 6,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "12 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 12, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "CONFESSOU",
+     "HE HAS CONFESSED"
+    ],
+    "b": [
+     "O pintor Nikolai D. declarou-se autor do crime da usurária, de joelhos, diante do juiz de instrução. A cidade respira. O juiz, ao que consta, não.",
+     "The painter Nikolai D. has declared himself guilty of the pawnbroker murders, on his knees, before the examining magistrate. The city breathes again. The magistrate, it seems, does not."
+    ],
+    "if": "done:d5_porfiry"
+   },
+   {
+    "h": [
+     "CENA NO CANAL",
+     "SCENE BY THE CANAL"
+    ],
+    "b": [
+     "Uma viúva tísica vestiu os filhos de cantores e os fez dançar na rua. Os passantes riram, depois pararam de rir.",
+     "A consumptive widow dressed her children as singers and made them dance in the street. Passers-by laughed, and then stopped laughing."
+    ]
+   },
+   {
+    "h": [
+     "TEMPO",
+     "WEATHER"
+    ],
+    "b": [
+     "O barômetro cai desde a madrugada. Esperam-se chuvas fortes e cheia nos canais.",
+     "The glass has been falling since dawn. Heavy rain is expected, and high water in the canals."
+    ]
+   }
+  ],
+  "fx": [
+   "guilt+6"
+  ]
+ },
+ {
+  "id": "j7",
+  "day": 7,
+  "title": [
+   "Folha de Petersburgo",
+   "Petersburg Gazette"
+  ],
+  "date": [
+   "13 de julho de 1866. Preço: um rublo com os suplementos",
+   "July 13, 1866. Price: one rouble with supplements"
+  ],
+  "arts": [
+   {
+    "h": [
+     "DEPOIS DA TEMPESTADE",
+     "AFTER THE STORM"
+    ],
+    "b": [
+     "Porões alagados na Petersbúrgskaia. Ao amanhecer, o ar estava limpo pela primeira vez no mês.",
+     "Cellars flooded on the Petersburg Side. At dawn the air was clean for the first time this month."
+    ]
+   },
+   {
+    "h": [
+     "ÓRFÃOS AMPARADOS",
+     "ORPHANS PROVIDED FOR"
+    ],
+    "b": [
+     "Um senhor recém-chegado da província, que não quis dar o nome, depositou mil e quinhentos rublos para cada um dos três filhos da viúva M.",
+     "A gentleman lately arrived from the country, who would not give his name, has settled fifteen hundred roubles on each of the three children of the widow M."
+    ],
+    "if": "orphans"
+   },
+   {
+    "h": [
+     "O CASO DA USURÁRIA",
+     "THE PAWNBROKER CASE"
+    ],
+    "b": [
+     "Tudo parece resolvido. Um homem está preso e confessou. E no entanto, escreve o nosso cronista, quem passa pela Sennáia olha para os rostos e se pergunta.",
+     "All seems settled. A man is in prison and has confessed. And yet, writes our chronicler, whoever crosses the Haymarket looks at the faces, and wonders."
+    ]
+   }
+  ],
+  "fx": [
+   "guilt+5"
+  ]
+ },
+ {
+  "id": "fala",
+  "title": [
+   "FALA PERIÓDICA",
+   "THE PERIODICAL DISCOURSE"
+  ],
+  "date": [
+   "Revista de ciência, direito e letras. Maio de 1866",
+   "A review of science, law and letters. May 1866"
+  ],
+  "fx": [
+   "pride+4",
+   "rationalism+4"
+  ],
+  "arts": [
+   {
+    "h": [
+     "SOBRE O CRIME",
+     "ON CRIME"
+    ],
+    "b": [
+     "I. Da doença. O ato de cometer um crime vem sempre acompanhado de uma doença. No instante em que mais precisaria de juízo e de prudência, quase todo criminoso sofre um eclipse da razão e da vontade. O eclipse cresce como uma enfermidade, chega ao auge pouco antes do ato, continua durante ele e por algum tempo depois, e passa como passam as doenças. Se é a doença que gera o crime, ou se é o crime que, por sua natureza, traz consigo algo parecido com uma doença, não me sinto capaz de resolver.",
+     "I. Of illness. The commission of a crime is always accompanied by illness. At the very instant when he most needs reason and prudence, almost every criminal suffers an eclipse of reason and will. The eclipse grows like a disease, reaches its height shortly before the act, lasts through it and for some time after, and passes as diseases pass. Whether the disease gives rise to the crime, or whether crime by its own nature is always accompanied by something akin to disease, I do not feel able to decide."
+    ]
+   },
+   {
+    "h": [
+     "II. DOS COMUNS E DOS EXTRAORDINÁRIOS",
+     "II. OF THE ORDINARY AND THE EXTRAORDINARY"
+    ],
+    "b": [
+     "Por uma lei da natureza, os homens se dividem em duas categorias. Os primeiros são o material: conservam o mundo e o multiplicam, vivem na obediência e gostam dela, e nisso não há nada de humilhante. Os segundos têm o dom de dizer, no seu meio, uma palavra nova. Todos eles transgridem a lei ou tendem a isso, conforme as suas forças. Os primeiros são senhores do presente, os segundos são senhores do futuro. Uns mantêm o mundo, os outros o movem e o levam ao seu fim. Uns e outros têm o mesmo direito de existir.",
+     "By a law of nature, men are divided into two categories. The first are the material: they preserve the world and people it, they live in obedience and love it, and there is nothing humiliating in that. The second have the gift of uttering, in their own circle, a new word. All of them transgress the law, or are disposed to, according to their capacities. The first are masters of the present, the second masters of the future. The first keep the world going, the second move it and lead it to its goal. Each has an equal right to exist."
+    ]
+   },
+   {
+    "h": [
+     "III. DO SANGUE",
+     "III. OF BLOOD"
+    ],
+    "b": [
+     "Os legisladores e fundadores da humanidade, começando pelos mais antigos e seguindo com os Licurgos, os Sólons, os Maomés e os Napoleões, foram todos criminosos, já porque, ao dar uma lei nova, violavam a antiga, venerada pela sociedade e herdada dos pais. E é até notável que a maior parte desses benfeitores tenha derramado muito sangue. A massa quase nunca lhes reconhece esse direito: ela os executa e enforca. E nas gerações seguintes essa mesma massa os põe sobre um pedestal e se curva diante deles.\nR.",
+     "The lawgivers and founders of mankind, from the most ancient on through the Lycurguses, the Solons, the Mahomets and the Napoleons, were all criminals, if only because, in giving a new law, they transgressed the ancient one, revered by society and handed down from their fathers. And it is remarkable, indeed, that most of these benefactors shed a great deal of blood. The masses hardly ever admit this right: they punish and hang them. And in the next generations the same masses set them on a pedestal and bow down to them.\nR."
+    ]
+   }
+  ]
+ }
+]

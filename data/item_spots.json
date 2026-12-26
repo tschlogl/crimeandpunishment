@@ -1,0 +1,9 @@
+{
+ "Garret": {"newspaper":[0.27,0.655,"dobrado na ponta da mesa","folded at the edge of the table"], "AXE_HIDE":[0.64,0.90,"nas sombras sob o sofá","in the shadows under the sofa"]},
+ "Tavern": {"vodka":[0.69,0.42,"na prateleira do balcão","on the shelf behind the bar"], "bottle":[0.60,0.375,"na estante do fundo","on the back shelf"], "coin":[0.45,0.90,"entre a palha do chão","in the straw on the floor"]},
+ "Haymarket": {"handkerchief":[0.31,0.77,"preso na carroça de feno","caught on the hay cart"], "coin":[0.50,0.95,"entre as pedras da praça","among the cobblestones"]},
+ "Courtyard": {"newspaper":[0.74,0.73,"atrás das rodas encostadas","behind the leaning wheels"], "coin":[0.55,0.85,"entre os paralelepípedos","among the cobblestones"]},
+ "Police Station": {"newspaper":[0.06,0.80,"largado no banco de espera","left on the waiting bench"]},
+ "Pawnbroker": {"bundle":[0.10,0.87,"no escuro sob o sofá","in the dark under the settee"]},
+ "Katerina": {"handkerchief":[0.12,0.71,"dentro da bacia esmaltada","in the enamel basin"]}
+}

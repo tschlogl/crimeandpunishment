@@ -1,20 +1,16 @@
-import math, pygame
-from game_state import SCENES, CHARS_DIR, match_asset, loc_label
+import pygame
+from game_state import SCENES, CHARS_DIR, match_asset, loc_label, npc_label
+from ornament import frame
+from travel import loc_xy, travel_cost, path, dashed, duration, ease, carriage, same_house, place_labels, compass, INK
 from ui_widgets import C_GOLD, C_TEXT, C_MUTED, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
+from skills import level
+import story
 
-COORDS = {'Stairwell':(124,180),'Garret':(108,152),'Courtyard':(355,335),'Haymarket':(510,360),'Tavern':(430,455),'Bridge':(595,255),'Pawnbroker':(305,110),'Apartment Building':(395,180),'Sonya':(675,395),'Katerina':(730,470),'Porfiry':(740,120),'Police Station':(635,165),'Pulcheria':(535,490),'Lodging':(745,295)}
+CROP = (450, 464, 1500, 1048)  # regiao do romance na gravura, na mesma proporcao do quadro
+TURNS = (('manhã', 'morning'), ('tarde', 'afternoon'), ('entardecer', 'evening'), ('noite', 'night'))
+CUR, OPEN, SHUT, GOAL = C_GOLD, (150, 40, 34), (112, 98, 78), (236, 196, 92)
 
-def loc_xy(name):
-    for k, xy in COORDS.items():
-        if k in name: return xy
-    return (480, 310)
-
-def travel_cost(src, dst, exits):
-    if src == dst: return 0
-    if dst in exits: return 0
-    x1, y1 = loc_xy(src); x2, y2 = loc_xy(dst)
-    return 1 if math.hypot(x2 - x1, y2 - y1) < 330 else 2
 
 def known_npcs_at(state, lname):
     t = state.turns[state.turn_idx]; met = set(getattr(state, 'met_npcs', [])); rels = getattr(state, 'relations', {})
@@ -37,58 +33,67 @@ def draw_avatar_badge(surf, res, npc, cx, cy, r=12):
 
 class MapView:
     def __init__(self, res, i18n):
-        self.res, self.i18n, self.btn_close, self.btn_go, self.pins, self.sel_loc, self.sel_cost = res, i18n, None, None, list(), None, 0
+        self.res, self.i18n, self.btn_close, self.btn_go, self.pins, self.sel_loc, self.sel_cost = res, i18n, None, None, list(), None, 0; self.map_img = self.trip = None
+    def depart(self, src): a, b = loc_xy(src), loc_xy(self.sel_loc); self.trip = (pygame.time.get_ticks(), duration(a, b))
+    def arrived(self):
+        if not self.trip or pygame.time.get_ticks() - self.trip[0] < self.trip[1]: return False
+        self.trip = None; return True
+    def plate(self, size):
+        """Recorte do mapa na mesma proporcao do quadro, sem esticar a gravura."""
+        if self.map_img is None: sheet = pygame.image.load(str(self.res.path('cenarios/mapa_sao_petersburgo.png'))).convert(); self.map_img = pygame.transform.smoothscale(sheet.subsurface(CROP), size); self.rose = compass(sheet, 116)
+        return self.map_img
     def draw(self, surf, state, mpos):
-        w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0))
+        w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,228)); surf.blit(s, (0,0)); now = pygame.time.get_ticks()
         mx, my, mw, mh = 60, 72, w - 120, h - 102; draw_panel(surf, (mx,my,mw,mh), (22,19,16,252))
-        pygame.draw.rect(surf, C_GOLD, (mx,my,mw,mh), 1, border_radius=10); pt = (state.lang == 'pt')
+        frame(surf, (mx,my,mw,mh)); pt = (state.lang == 'pt')
         surf.blit(self.res.f_title.render(self.i18n.t('map.title'), True, C_GOLD), (mx+32, my+20))
         self.btn_close = CloseSeal((mx+mw-58, my+18, 36, 36), self.res.f_sub, (34,26,22), (175,145,95)); self.btn_close.draw(surf, mpos)
-        map_r = pygame.Rect(mx+32, my+76, 730, mh-108); bg = self.res.image('cenarios/mapa_sao_petersburgo.png', (map_r.w, map_r.h))
-        if bg: surf.blit(bg, map_r.topleft)
-        else: pygame.draw.rect(surf, (214, 198, 166), map_r, border_radius=8)
-        pygame.draw.rect(surf, (135, 110, 58), map_r, 2, border_radius=8)
-        exits = state.locs[state.location].get('exits', dict()); known = getattr(state, 'known_locs', {state.location}) | set(exits.keys())
-        if self.sel_loc not in state.locs: self.sel_loc = next(iter(exits), state.location)
-        cx, cy = loc_xy(state.location); cx += mx; cy += my
-        for dest in exits:
-            dx, dy = loc_xy(dest); pygame.draw.line(surf, (148, 36, 30), (cx, cy), (mx+dx, my+dy), 2)
-        if self.sel_loc != state.location and self.sel_loc not in exits and self.sel_loc in known:
-            dx, dy = loc_xy(self.sel_loc); pygame.draw.line(surf, (195, 145, 52), (cx, cy), (mx+dx, my+dy), 3)
-        self.pins = list()
-        for lname in state.locs:
-            px, py = loc_xy(lname); px += mx; py += my; is_cur = (lname == state.location); is_ex = (lname in exits); is_kn = (lname in known)
-            r = pygame.Rect(px - 13, py - 13, 26, 26); hov = r.collidepoint(mpos)
-            if hov and is_kn: self.sel_loc = lname
-            col = C_GOLD if is_cur else ((185, 48, 42) if is_ex else ((68, 132, 92) if is_kn else (82, 74, 64)))
-            rad = 11 if (hov or lname == self.sel_loc) else 8
-            pygame.draw.circle(surf, (20, 16, 12), (px, py), rad + 2); pygame.draw.circle(surf, col, (px, py), rad)
-            npcs_pin = known_npcs_at(state, lname)
-            for idx_n, npc_n in enumerate(npcs_pin[:2]): draw_avatar_badge(surf, self.res, npc_n, px + 14 + idx_n * 22, py - 12, 11)
-            if is_cur or is_ex or is_kn or hov or lname == self.sel_loc:
-                lbl = loc_label(lname, pt) if is_kn else '?'
-                ts = self.res.f_ui_sm.render(lbl, True, C_GOLD if is_cur else C_TEXT)
-                bg_l = pygame.Surface((ts.get_width()+10, ts.get_height()+4), pygame.SRCALPHA); bg_l.fill((16,13,10,215))
-                ly_t = (py - 28) if 'Garret' in lname else (py + 12); surf.blit(bg_l, (px - ts.get_width()//2 - 5, ly_t)); surf.blit(ts, (px - ts.get_width()//2, ly_t + 2))
-            if is_kn: self.pins.append((lname, r))
-        ix, iw = mx + 784, mw - 816; draw_panel(surf, (ix, my+76, iw, mh-108), (15, 14, 13, 242)); pygame.draw.rect(surf, (82, 68, 44), (ix, my+76, iw, mh-108), 1, border_radius=8)
-        sc_img = self.res.image(f"cenarios/{match_asset(SCENES, self.sel_loc, 'bg_garret.png')}", (iw - 28, 160))
-        if sc_img: surf.blit(sc_img, (ix + 14, my + 88))
-        surf.blit(self.res.f_title.render(loc_label(self.sel_loc, pt), True, C_GOLD), (ix + 16, my + 258))
-        yt = my + 292
-        for l in wrap_text(state.locs[self.sel_loc].get('description', ''), self.res.f_italic, iw - 32)[:4]:
-            surf.blit(self.res.f_italic.render(l, True, C_TEXT), (ix + 16, yt)); yt += 22
-        here_npcs = known_npcs_at(state, self.sel_loc)
-        if here_npcs:
-            yt += 6; surf.blit(self.res.f_ui_sm.render('Presentes neste turno:' if pt else 'Present this turn:', True, C_GOLD), (ix + 16, yt)); yt += 22
-            for npc_h in here_npcs[:2]:
-                draw_avatar_badge(surf, self.res, npc_h, ix + 28, yt + 11, 11)
-                surf.blit(self.res.f_sub.render(npc_h, True, C_TEXT), (ix + 46, yt + 2)); yt += 26
-        self.btn_go = None; self.sel_cost = travel_cost(state.location, self.sel_loc, exits)
-        if self.sel_loc != state.location and self.sel_loc in known:
-            c_txt = (f" (+{self.sel_cost} {'Periodo' if pt else 'Period'}{'s' if self.sel_cost>1 else ''})" if self.sel_cost > 0 else (" (Curto)" if pt else " (Nearby)"))
-            self.btn_go = Button((ix + 16, my + mh - 88, iw - 32, 42), self.i18n.t('map.travel') + c_txt, self.res.f_ui_sm, fg=C_GOLD, align='center')
-            self.btn_go.draw(surf, mpos)
-        else:
-            st = self.i18n.t('map.here') if self.sel_loc == state.location else self.i18n.t('map.no_route')
-            surf.blit(self.res.f_sub.render(st, True, C_MUTED), (ix + 16, my + mh - 76))
+        R = pygame.Rect(mx+32, my+76, 730, mh-108); surf.blit(self.plate(R.size), R.topleft); pygame.draw.rect(surf, (135, 110, 58), R, 2, border_radius=8)
+        beat = story.current(state); goals = [l for l, _ in story.places(state, beat)] if beat else []; extra = [l for l in state.locs if any(story.matches(b['loc'], l) for b in story.sides(state))]; exits = state.locs[state.location].get('exits', {})
+        if self.sel_loc not in state.locs: self.sel_loc = next((l for l in goals if l != state.location), state.location)
+        at = lambda l: (R.x + loc_xy(l)[0], R.y + loc_xy(l)[1]); can = story.reachable(state, self.sel_loc); go = self.sel_loc != state.location and can
+        if go:
+            pts = path(at(state.location), at(self.sel_loc)); dashed(surf, pts, (246, 232, 200), 5); dashed(surf, pts, INK, 3)
+        self.pins = []; labels = []; blocked = [pygame.Rect(R.right - 132, R.bottom - 132, 132, 132)]
+        for l in state.locs:
+            p = at(l); r = pygame.Rect(p[0] - 11, p[1] - 11, 22, 22); hov = r.collidepoint(mpos); cur, ok, sel = l == state.location, story.reachable(state, l), l == self.sel_loc
+            seen = ok or l in state.known_locs
+            if l in extra: pygame.draw.circle(surf, (206, 190, 156), p, 15, 2)
+            self._pin(surf, p, CUR if cur else OPEN if ok else SHUT, 11 if hov or sel else 9, ok, l in goals and not cur, now); blocked.append(r.inflate(2, 2))
+            for i, n in enumerate(known_npcs_at(state, l)[:2]): c = (p[0] + 23 + i * 24, p[1] - 14) if 'Garret' not in l else (p[0] - 23 - i * 24, p[1] - 12); draw_avatar_badge(surf, self.res, n, *c, 11); blocked.append(pygame.Rect(c[0] - 13, c[1] - 13, 26, 26))
+            if ok or hov or sel: labels.append((l, p, loc_label(l, pt) if seen else self.i18n.t('map.unknown'), CUR if cur else C_TEXT if ok else C_MUTED, hov or sel))
+            self.pins.append((l, r))
+        labels.sort(key=lambda x: not x[4]); f = self.res.f_ui_sm; put = place_labels([(l, p, f.size(t)[0] + 12, f.get_height() + 2) for l, p, t, _, _ in labels], blocked, R.inflate(-8, -8))
+        for l, p, txt, col, top in labels:
+            q = put[l]; bg = pygame.Surface(q.size, pygame.SRCALPHA); bg.fill((20, 15, 11, 236 if top else 190)); surf.blit(bg, q); surf.blit(f.render(txt, True, col), (q.x + 6, q.y + 1))
+        surf.blit(self.rose, (R.right - 126, R.bottom - 126))
+        if self.trip and go and not same_house(state.location, self.sel_loc):
+            k = ease(min(1.0, (now - self.trip[0]) / self.trip[1])); x, y = pts[int(k * (len(pts) - 1))]; carriage(surf, x, y, at(self.sel_loc)[0] < at(state.location)[0], now)
+        self._side(surf, state, mpos, pygame.Rect(mx + 784, my + 76, mw - 816, mh - 108), pt, exits, go, can, goals)
+
+    def _pin(self, surf, p, col, r, ok, goal, now):
+        """Alfinete de lacre: aberto em vermelho, atual em dourado, fechado em cinza; o destino do dia pulsa."""
+        if goal: k = (now % 1400) / 1400; pygame.draw.circle(surf, GOAL, p, int(r + 4 + 12 * k), max(1, int(4 * (1 - k))))
+        pygame.draw.circle(surf, (28, 18, 12), (p[0] + 1, p[1] + 2), r + 1); pygame.draw.circle(surf, col, p, r); pygame.draw.circle(surf, tuple(min(255, c + 50) for c in col), p, r, 1)
+        pygame.draw.circle(surf, tuple(int(c * 0.7) for c in col), p, r - 4, 1)
+        if ok: pygame.draw.circle(surf, tuple(min(255, c + 90) for c in col), (p[0] - r // 3, p[1] - r // 3), 2)
+
+    def _side(self, surf, state, mpos, q, pt, exits, go, can, goals):
+        f = self.res; draw_panel(surf, q, (15, 14, 13, 242)); pygame.draw.rect(surf, (82, 68, 44), q, 1, border_radius=8); sel = self.sel_loc; seen = can or sel in state.known_locs
+        img = f.image(f"cenarios/{match_asset(SCENES, sel, 'bg_garret.png')}", (q.w - 28, 170)) if seen else None
+        if img: surf.blit(img, (q.x + 14, q.y + 12)); pygame.draw.rect(surf, (105, 86, 48), (q.x + 14, q.y + 12, q.w - 28, 170), 1)
+        surf.blit(f.f_title.render(loc_label(sel, pt) if seen else self.i18n.t('map.unknown'), True, C_GOLD), (q.x + 16, q.y + 186)); y = q.y + 224; here = known_npcs_at(state, sel)
+        xs = [b[state.lang][0] for b in story.sides(state) if story.matches(b['loc'], sel)]
+        if xs: surf.blit(f.f_ui_sm.render(('Paralela: ' if pt else 'Side: ') + xs[0], True, (206, 190, 156)), (q.x + 16, y)); y += 24
+        if sel in goals: surf.blit(f.f_ui_sm.render(self.i18n.t('map.goal'), True, GOAL), (q.x + 16, y)); y += 24
+        for l in wrap_text(story.place_text(state, sel, 'map') if seen else '', f.f_italic, q.w - 32)[:6 if here else 8]: surf.blit(f.f_italic.render(l, True, C_TEXT), (q.x + 16, y)); y += 22
+        if here: surf.blit(f.f_ui_sm.render('Presentes agora:' if pt else 'Present now:', True, C_GOLD), (q.x + 16, y + 4)); y += 26
+        for n in here[:2]: draw_avatar_badge(surf, f, n, q.x + 28, y + 11, 11); surf.blit(f.f_sub.render(npc_label(n, pt), True, C_TEXT), (q.x + 46, y + 2)); y += 26
+        self.btn_go = None; self.sel_cost = c = travel_cost(state.location, sel, exits, level(state, 'Streetwise'))
+        if go:
+            late = state.turn_idx + c > 3; i = 0 if pt else 1; per = f"{c} {('períodos' if c > 1 else 'período') if pt else ('periods' if c > 1 else 'period')}"
+            txt = self.i18n.t('map.same') if not c else (f'{per}. Você chega só amanhã.' if pt else f'{per}. You arrive tomorrow.') if late else f"{per}. {'Chegada' if pt else 'Arrival'}: {TURNS[state.turn_idx + c][i]}."
+            surf.blit(f.f_ui_sm.render(txt, True, (224, 140, 110) if late else C_MUTED), (q.x + 16, q.bottom - 82))
+            self.btn_go = Button((q.x + 16, q.bottom - 56, q.w - 32, 42), self.i18n.t('map.travel'), f.f_ui_sm, fg=C_GOLD, align='center')
+            if not self.trip: self.btn_go.draw(surf, mpos)
+        else: surf.blit(f.f_ui_sm.render(self.i18n.t('map.here' if sel == state.location else 'map.closed'), True, C_MUTED), (q.x + 16, q.bottom - 44))

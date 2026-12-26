@@ -1,0 +1,641 @@
+{
+ "Razumikhin": {
+  "greet_pt": [
+   "Ródia! Aí está você! Parece mais morto do que vivo, irmão. O que anda te atormentando?",
+   "Voltei, e não adianta me expulsar. Você ao menos comeu alguma coisa hoje?",
+   "Ródia, estou começando a me assustar de verdade. Fale comigo, homem!"
+  ],
+  "greet_en": [
+   "Rodya! There you are! You look more dead than alive, brother. What has been eating at you?",
+   "I am back, and it is no use throwing me out. Have you at least eaten today?",
+   "Rodya, you are truly beginning to frighten me. Talk to me, man!"
+  ],
+  "opts": [
+   {
+    "pt": "Se eu lhe contasse, você não me chamaria mais de irmão.",
+    "en": "If I told you, you would not call me brother anymore.",
+    "tone": "GUILTY"
+   },
+   {
+    "pt": "Obrigado por não desistir de mim, Razumíkhin.",
+    "en": "Thank you for not giving up on me, Razumikhin.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "O que andam dizendo na delegacia sobre a velha?",
+    "en": "What are they saying at the station about the old woman?",
+    "tone": "CAUTIOUS"
+   },
+   {
+    "pt": "Prometa que vai cuidar da minha mãe e de Dúnia.",
+    "en": "Promise me you will look after my mother and Dunya.",
+    "tone": "PROTECTIVE"
+   },
+   {
+    "pt": "Já basta! Não sou criança para ser vigiado!",
+    "en": "Enough! I am not a child to be watched over!",
+    "tone": "HOSTILE"
+   },
+   {
+    "pt": "É só cansaço. Logo volto a dar aulas, você vai ver.",
+    "en": "It is only fatigue. I will be teaching again soon, you will see.",
+    "tone": "EVASIVE"
+   }
+  ],
+  "warm_pt": [
+   "Isso, irmão! É esse Ródia que eu conheço. Coma alguma coisa e o resto a gente resolve.",
+   "Pode contar comigo, com febre ou sem febre. Não vou a lugar nenhum."
+  ],
+  "warm_en": [
+   "That is it, brother! That is the Rodya I know. Eat something and we will sort out the rest.",
+   "You can count on me, fever or no fever. I am not going anywhere."
+  ],
+  "cold_pt": [
+   "Que o diabo o carregue, Ródia! Eu venho ajudar e você me morde feito um cão.",
+   "Está bem, está bem, já entendi. Mas eu volto, quer você queira ou não."
+  ],
+  "cold_en": [
+   "The devil take you, Rodya! I come to help and you bite me like a dog.",
+   "Fine, fine, I understand. But I will be back, whether you like it or not."
+  ],
+  "neutral_pt": [
+   "Você fala como quem não dorme há uma semana. Isso me preocupa, sabia?",
+   "Hum. Zossímov disse que era febre nervosa, mas eu acho que tem coisa aí."
+  ],
+  "neutral_en": [
+   "You talk like someone who has not slept in a week. It worries me, you know?",
+   "Hm. Zosimov said it was nervous fever, but I think there is more to it."
+  ],
+  "truth_pt": "Você... O quê? Olhe para mim, Ródia. Não, não olhe assim. Santo Deus. É verdade, não é? Preciso de ar. Eu volto, está ouvindo? Eu volto.",
+  "truth_en": "You... What? Look at me, Rodya. No, do not look at me like that. Good God. It is true, isn't it? I need air. I will come back, do you hear? I will come back.",
+  "truth_emo": "preocupado"
+ },
+ "Sonya": {
+  "greet_pt": [
+   "Oh... o senhor aqui? Perdoe a desordem. Aconteceu alguma coisa?",
+   "O senhor voltou... Eu rezei para que estivesse bem.",
+   "Rodion Románovitch... o senhor está sofrendo tanto. Sente-se, por favor."
+  ],
+  "greet_en": [
+   "Oh... you, here? Forgive the disorder. Has something happened?",
+   "You came back... I prayed that you were well.",
+   "Rodion Romanovich... you are suffering so. Sit down, please."
+  ],
+  "opts": [
+   {
+    "pt": "Você reza muito, Sônia? O que Deus lhe dá em troca?",
+    "en": "Do you pray often, Sonya? What does God give you in return?",
+    "tone": "PHILOSOPHICAL"
+   },
+   {
+    "pt": "Não sou o homem bom que você imagina.",
+    "en": "I am not the good man you imagine.",
+    "tone": "GUILTY"
+   },
+   {
+    "pt": "Você se destruiu por eles. E de que adiantou?",
+    "en": "You destroyed yourself for them. And what good did it do?",
+    "tone": "HOSTILE"
+   },
+   {
+    "pt": "Fique comigo um instante. Só isso.",
+    "en": "Stay with me a moment. Only that.",
+    "tone": "PLEADING"
+   },
+   {
+    "pt": "Seu coração vale mais do que todas as minhas teorias.",
+    "en": "Your heart is worth more than all my theories.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "Preciso ir. Não devia ter vindo.",
+    "en": "I must go. I should not have come.",
+    "tone": "EVASIVE"
+   }
+  ],
+  "warm_pt": [
+   "O senhor diz isso e ainda acha que não há nada de bom no seu coração...",
+   "Deus não abandona quem sofre. Eu também não vou abandonar o senhor."
+  ],
+  "warm_en": [
+   "You say that, and still believe there is nothing good in your heart...",
+   "God does not abandon those who suffer. Nor will I abandon you."
+  ],
+  "cold_pt": [
+   "Por que fala assim comigo? Eu... eu não fiz mal a ninguém.",
+   "Não diga isso... Que faríamos nós sem Deus?"
+  ],
+  "cold_en": [
+   "Why do you speak to me so? I... I have harmed no one.",
+   "Do not say that... What would we be without God?"
+  ],
+  "neutral_pt": [
+   "Eu não sei responder a essas coisas. Só sei o que sinto quando rezo.",
+   "O senhor está tão pálido... Tem alguém que cuide do senhor?"
+  ],
+  "neutral_en": [
+   "I do not know how to answer such things. I only know what I feel when I pray.",
+   "You are so pale... Is there anyone who cares for you?"
+  ],
+  "truth_pt": "O que o senhor fez consigo mesmo? Não há no mundo ninguém mais infeliz do que o senhor! Levante-se. Vá até a encruzilhada, beije a terra que manchou e diga a todos: eu matei. Leve esta cruz. Nós a carregaremos juntos.",
+  "truth_en": "What have you done to yourself? There is no one in the world more unhappy than you! Stand up. Go to the crossroads, kiss the earth you have stained, and tell everyone: I killed. Take this cross. We will carry it together.",
+  "truth_emo": "triste"
+ },
+ "Porfiry": {
+  "greet_pt": [
+   "Ora, ora, veja só quem apareceu! Entre, meu caro, sente-se. Um cigarrinho? Conversemos sem cerimônia.",
+   "O senhor de novo, Rodion Románovitch! Sabe que eu já o esperava? He, he.",
+   "Ah, meu caro... A mariposa sempre volta para a vela, não é verdade?"
+  ],
+  "greet_en": [
+   "Well, well, look who it is! Come in, my dear fellow, sit down. A cigarette? Let us talk without ceremony.",
+   "You again, Rodion Romanovich! Do you know, I was expecting you? Heh, heh.",
+   "Ah, my dear fellow... The moth always returns to the candle, does it not?"
+  ],
+  "opts": [
+   {
+    "pt": "O senhor leu o meu artigo com atenção, pelo visto.",
+    "en": "You have read my article attentively, it seems.",
+    "tone": "PHILOSOPHICAL"
+   },
+   {
+    "pt": "Tem alguma prova, ou apenas psicologia?",
+    "en": "Have you any proof, or merely psychology?",
+    "tone": "RATIONAL"
+   },
+   {
+    "pt": "Este seu riso me enoja, Porfíri Petróvitch!",
+    "en": "This laugh of yours disgusts me, Porfiry Petrovich!",
+    "tone": "HOSTILE"
+   },
+   {
+    "pt": "Estou à sua disposição, como manda a lei.",
+    "en": "I am at your disposal, as the law requires.",
+    "tone": "POLITE"
+   },
+   {
+    "pt": "Por que me olha assim? O que o senhor sabe?",
+    "en": "Why do you look at me so? What do you know?",
+    "tone": "PARANOID"
+   },
+   {
+    "pt": "E se o culpado já estivesse pagando por dentro?",
+    "en": "And what if the culprit were already paying within?",
+    "tone": "GUILTY"
+   }
+  ],
+  "warm_pt": [
+   "Eis uma resposta digna! Confesso que o senhor me dá gosto de conversar.",
+   "He, he, muito bem dito. Num outro mundo seríamos amigos, sabia?"
+  ],
+  "warm_en": [
+   "Now there is a worthy answer! I confess, it is a pleasure to talk with you.",
+   "Heh, heh, very well said. In another world we would be friends, you know?"
+  ],
+  "cold_pt": [
+   "Calma, meu caro, calma! Quem falou em acusação? Só o senhor, he, he.",
+   "Veja como o senhor empalideceu. Um copo d'água? A febre, claro, é a febre."
+  ],
+  "cold_en": [
+   "Calm, my dear fellow, calm! Who spoke of accusation? Only you, heh, heh.",
+   "See how pale you have turned. A glass of water? The fever, of course, it is the fever."
+  ],
+  "neutral_pt": [
+   "Eu não tenho pressa alguma. O homem que eu procuro não vai fugir: ele não tem para onde ir por dentro.",
+   "Uma prova é coisa de dois gumes, meu caro. A psicologia também, he, he."
+  ],
+  "neutral_en": [
+   "I am in no hurry at all. The man I seek will not run: inside, he has nowhere to go.",
+   "A proof cuts both ways, my dear fellow. So does psychology, heh, heh."
+  ],
+  "truth_pt": "Pois é, meu caro... Eu esperava por isso, sabe? Agora sente-se, respire. Uma palavra dita entre quatro paredes é só uma palavra. O senhor a repetiria diante do escrivão?",
+  "truth_en": "Well now, my dear fellow... I have been waiting for this, you know. Sit down, breathe. A word between four walls is only a word. Would you repeat it before the clerk?",
+  "truth_emo": "desconfiado"
+ },
+ "Dunya": {
+  "greet_pt": [
+   "Ródia... finalmente. Mamãe quase não dormiu. O que está acontecendo com você?",
+   "Você voltou. Fale comigo como antes, meu irmão, sem esse muro entre nós.",
+   "Não vou fingir que não vejo, Ródia. Alguma coisa está destruindo você."
+  ],
+  "greet_en": [
+   "Rodya... at last. Mother has barely slept. What is happening to you?",
+   "You came back. Talk to me as you used to, brother, without this wall between us.",
+   "I will not pretend I do not see it, Rodya. Something is destroying you."
+  ],
+  "opts": [
+   {
+    "pt": "Razumíkhin é um homem honrado. Confie nele.",
+    "en": "Razumikhin is an honorable man. Trust him.",
+    "tone": "PROTECTIVE"
+   },
+   {
+    "pt": "Afaste-se de Svidrigáilov, eu imploro.",
+    "en": "Stay away from Svidrigailov, I beg you.",
+    "tone": "PLEADING"
+   },
+   {
+    "pt": "Eu fiz algo que você jamais perdoaria.",
+    "en": "I did something you would never forgive.",
+    "tone": "GUILTY"
+   },
+   {
+    "pt": "Não me venha com sermões, Dúnia!",
+    "en": "Spare me your sermons, Dunya!",
+    "tone": "HOSTILE"
+   },
+   {
+    "pt": "Você sempre foi a mais forte de nós dois.",
+    "en": "You were always the stronger of us two.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "Uma pessoa pode errar por um motivo justo?",
+    "en": "Can a person do wrong for a just reason?",
+    "tone": "PHILOSOPHICAL"
+   }
+  ],
+  "warm_pt": [
+   "Era esse o irmão que eu temia ter perdido. Obrigada, Ródia.",
+   "Então deixe-me ficar ao seu lado. Não lhe peço mais nada."
+  ],
+  "warm_en": [
+   "That is the brother I feared I had lost. Thank you, Rodya.",
+   "Then let me stand by your side. I ask nothing more."
+  ],
+  "cold_pt": [
+   "Não fale comigo nesse tom. Vim de longe por você, não para ser humilhada.",
+   "Se isso é amor de irmão, é um amor muito cruel."
+  ],
+  "cold_en": [
+   "Do not take that tone with me. I came a long way for you, not to be humiliated.",
+   "If this is a brother's love, it is a very cruel love."
+  ],
+  "neutral_pt": [
+   "A decisão sobre a minha vida é minha, Ródia. Mas eu quero ouvir a verdade de você.",
+   "Você responde e se esconde na mesma frase. Eu conheço você."
+  ],
+  "neutral_en": [
+   "The decision about my life is mine, Rodya. But I want to hear the truth from you.",
+   "You answer and hide in the same sentence. I know you."
+  ],
+  "truth_pt": "Não... Ródia, não. Diga que é a febre. Ah, meu Deus, não é a febre. Eu não vou deixar você. Mas você vai ter de responder por isso, meu irmão.",
+  "truth_en": "No... Rodya, no. Say it is the fever. Oh God, it is not the fever. I will not leave you. But you will have to answer for this, my brother.",
+  "truth_emo": "triste"
+ },
+ "Pulcheria": {
+  "greet_pt": [
+   "Ródia, meu menino! Deixe-me olhar para você... Como está magro! Está doente?",
+   "Meu querido, que bom que veio! Fiz chá. Fique só um pouquinho.",
+   "Ródienka... uma mãe sente as coisas. Não me diga nada, só me abrace."
+  ],
+  "greet_en": [
+   "Rodya, my boy! Let me look at you... How thin you are! Are you ill?",
+   "My dear, how good that you came! I made tea. Stay just a little.",
+   "Rodenka... a mother feels things. Tell me nothing, only hold me."
+  ],
+  "opts": [
+   {
+    "pt": "Aconteça o que acontecer, a senhora vai me amar?",
+    "en": "Whatever happens, will you still love me?",
+    "tone": "PLEADING"
+   },
+   {
+    "pt": "Li a sua carta muitas vezes, mãe.",
+    "en": "I read your letter many times, mother.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "Pare de chorar! Não suporto isso!",
+    "en": "Stop crying! I cannot bear it!",
+    "tone": "HOSTILE"
+   },
+   {
+    "pt": "É só cansaço dos estudos. Não se preocupe.",
+    "en": "It is only fatigue from my studies. Do not worry.",
+    "tone": "EVASIVE"
+   },
+   {
+    "pt": "Não mereço o que a senhora fez por mim.",
+    "en": "I do not deserve what you have done for me.",
+    "tone": "GUILTY"
+   },
+   {
+    "pt": "Talvez eu precise viajar por um longo tempo.",
+    "en": "I may have to travel for a long time.",
+    "tone": "SAD"
+   }
+  ],
+  "warm_pt": [
+   "Meu filho... Enquanto eu viver, você terá para onde voltar.",
+   "Eu sabia que o meu Ródia ainda estava aí dentro. Deus seja louvado!"
+  ],
+  "warm_en": [
+   "My son... As long as I live, you will have a place to return to.",
+   "I knew my Rodya was still in there. God be praised!"
+  ],
+  "cold_pt": [
+   "Eu o cansei, não foi? Perdoe-me, já vou parar de falar...",
+   "Ah, Ródia... você nunca me falou assim quando seu pai era vivo."
+  ],
+  "cold_en": [
+   "I have tired you, have I not? Forgive me, I will stop talking...",
+   "Ah, Rodya... you never spoke to me so when your father was alive."
+  ],
+  "neutral_pt": [
+   "Dúnia diz que é febre. Eu digo que é tristeza. Qual de nós está certa?",
+   "Li o seu artigo três vezes, meu filho. Não entendi tudo, mas senti tanto orgulho!"
+  ],
+  "neutral_en": [
+   "Dunya says it is fever. I say it is sorrow. Which of us is right?",
+   "I read your article three times, my son. I did not understand it all, but I was so proud!"
+  ],
+  "truth_pt": "Está delirando, meu filho. É a febre, é só a febre! Não repita isso, não repita nunca mais... Venha, deite a cabeça aqui.",
+  "truth_en": "You are raving, my son. It is the fever, only the fever! Do not say it again, never again... Come, lay your head here.",
+  "truth_emo": "triste"
+ },
+ "Katerina": {
+  "greet_pt": [
+   "Quem é? Ah, o estudante! Entre, entre, não repare na miséria. Meu pai era quase governador, sabia?",
+   "O senhor outra vez! Pólenka, uma cadeira para o nosso hóspede! Nesta casa ainda há boas maneiras.",
+   "Veja! Veja a que ponto chegamos! (Ela tosse no lenço.) E o mundo segue indiferente!"
+  ],
+  "greet_en": [
+   "Who is it? Ah, the student! Come in, come in, never mind the squalor. My father was nearly a governor, did you know?",
+   "You again, sir! Polenka, a chair for our guest! There are still good manners in this house.",
+   "Look! Look what we have come to! (She coughs into her handkerchief.) And the world goes on, indifferent!"
+  ],
+  "opts": [
+   {
+    "pt": "A senhora dança ainda, como no baile do governador?",
+    "en": "Do you still dance, as at the governor's ball?",
+    "tone": "POLITE"
+   },
+   {
+    "pt": "Descanse. Eu fico com as crianças um pouco.",
+    "en": "Rest. I will stay with the children for a while.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "A culpa não é sua. É desta cidade maldita.",
+    "en": "It is not your fault. It is this cursed city.",
+    "tone": "SAD"
+   },
+   {
+    "pt": "Foi a senhora quem mandou Sônia para a rua.",
+    "en": "It was you who sent Sonya out onto the street.",
+    "tone": "ACCUSATORY"
+   },
+   {
+    "pt": "A senhora precisa de um médico, com urgência.",
+    "en": "You need a doctor, urgently.",
+    "tone": "CONCERNED"
+   },
+   {
+    "pt": "Não tenho mais nada para dar.",
+    "en": "I have nothing more to give.",
+    "tone": "EVASIVE"
+   }
+  ],
+  "warm_pt": [
+   "O senhor é nobre! Nobre de alma! Crianças, façam uma reverência!",
+   "Ainda existe um homem decente nesta cidade... Deus lhe pague."
+  ],
+  "warm_en": [
+   "You are noble, sir! Noble of soul! Children, make your bow!",
+   "There is still one decent man in this city... God repay you."
+  ],
+  "cold_pt": [
+   "Como ousa?! Na casa de meu pai o senhor não passaria da cozinha!",
+   "Saia! Saia, se veio zombar de uma viúva e de três órfãos!"
+  ],
+  "cold_en": [
+   "How dare you?! In my father's house you would not have got past the kitchen!",
+   "Out! Out, if you came to mock a widow and three orphans!"
+  ],
+  "neutral_pt": [
+   "Justiça! Existe justiça na terra? Hei de encontrá-la, nem que seja na rua, com as crianças pela mão!",
+   "Eu dancei com o xale diante do governador. Agora lavo trapos à noite. É isso a vida?"
+  ],
+  "neutral_en": [
+   "Justice! Is there justice on earth? I will find it, even in the street, with the children by the hand!",
+   "I danced with the shawl before the governor. Now I wash rags at night. Is that life?"
+  ],
+  "truth_pt": "Matou? O senhor? Que Deus tenha pena de nós todos... Crianças, para trás! Eu já enterrei gente demais para me espantar, mas as crianças não vão ouvir isso.",
+  "truth_en": "Killed? You? God have pity on us all... Children, get back! I have buried too many to be shocked, but the children will not hear this.",
+  "truth_emo": "preocupado"
+ },
+ "Svidrigailov": {
+  "greet_pt": [
+   "Rodion Románovitch, suponho? Arkádi Ivánovitch Svidrigáilov. Tenho a impressão de que somos farinha do mesmo saco.",
+   "Ah, o meu jovem amigo de novo. Sente-se. O tédio fica mais leve a dois.",
+   "Marfa Petrovna me visitou esta noite. Falava de relógio parado. O senhor também recebe visitas dos seus mortos?"
+  ],
+  "greet_en": [
+   "Rodion Romanovich, I presume? Arkady Ivanovich Svidrigailov. I have the impression we are birds of a feather.",
+   "Ah, my young friend again. Sit down. Boredom weighs less when shared.",
+   "Marfa Petrovna visited me last night. She spoke of a stopped clock. Do your dead visit you as well?"
+  ],
+  "opts": [
+   {
+    "pt": "Não temos nada em comum, o senhor e eu.",
+    "en": "We have nothing in common, you and I.",
+    "tone": "DEFIANT"
+   },
+   {
+    "pt": "O que o senhor ouviu através da parede?",
+    "en": "What did you hear through the wall?",
+    "tone": "PARANOID"
+   },
+   {
+    "pt": "O senhor acredita mesmo em fantasmas?",
+    "en": "Do you truly believe in ghosts?",
+    "tone": "PHILOSOPHICAL"
+   },
+   {
+    "pt": "Quanto custa o seu silêncio?",
+    "en": "What is the price of your silence?",
+    "tone": "DIRECT"
+   },
+   {
+    "pt": "O senhor também sofre, embora ria.",
+    "en": "You suffer too, though you laugh.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "Se tocar em minha irmã, eu o mato.",
+    "en": "If you touch my sister, I will kill you.",
+    "tone": "HOSTILE"
+   }
+  ],
+  "warm_pt": [
+   "Que gentileza inesperada. Quase me faz desejar ter sido outro homem.",
+   "O senhor me diverte. E olhe que quase nada mais me diverte."
+  ],
+  "warm_en": [
+   "What unexpected kindness. It almost makes me wish I had been another man.",
+   "You amuse me. And hardly anything amuses me anymore."
+  ],
+  "cold_pt": [
+   "Ora, Schiller! O Schiller que há no senhor se indigna a cada minuto.",
+   "Ameaças? De um homem que escuta passos na escada a noite inteira?"
+  ],
+  "cold_en": [
+   "Ah, Schiller! The Schiller in you takes offence every minute.",
+   "Threats? From a man who listens for footsteps on the stairs all night?"
+  ],
+  "neutral_pt": [
+   "Imagine a eternidade como um quartinho enfumaçado, com aranhas nos cantos. Eu a imagino assim às vezes.",
+   "Tudo depende de quem conta a história, não acha? Eu conto muito bem a minha."
+  ],
+  "neutral_en": [
+   "Imagine eternity as a small smoky room with spiders in the corners. I picture it so sometimes.",
+   "It all depends on who tells the story, does it not? I tell mine very well."
+  ],
+  "truth_pt": "Ora, finalmente. As paredes já tinham me contado, mas é muito mais agradável ouvir do próprio autor. Eu não disse que éramos farinha do mesmo saco?",
+  "truth_en": "Well, at last. The walls had already told me, but it is far more pleasant to hear it from the author. Did I not say we were berries of the same field?",
+  "truth_emo": "aliviado"
+ },
+ "Ilya": {
+  "greet_pt": [
+   "Pois não? Diga logo o que deseja, a fila é longa e o calor é insuportável.",
+   "O senhor de novo? Falta algum papel?",
+   "Raskólnikov, não é? O seu nome tem passado bastante por esta mesa."
+  ],
+  "greet_en": [
+   "Yes? State your business, the queue is long and the heat unbearable.",
+   "You again? Is some paper missing?",
+   "Raskolnikov, is it? Your name has crossed this desk rather often."
+  ],
+  "opts": [
+   {
+    "pt": "Já prenderam alguém pelo caso da usurária?",
+    "en": "Has anyone been arrested in the pawnbroker case?",
+    "tone": "CAUTIOUS"
+   },
+   {
+    "pt": "Desmaiei aqui outro dia. Foi só o calor.",
+    "en": "I fainted here the other day. It was only the heat.",
+    "tone": "ANXIOUS"
+   },
+   {
+    "pt": "Trate-me com respeito, senhor escrivão!",
+    "en": "Treat me with respect, sir!",
+    "tone": "DEFIANT"
+   },
+   {
+    "pt": "Compreendo. O senhor deve estar exausto.",
+    "en": "I understand. You must be exhausted.",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "Meus documentos estão em ordem. Verifique.",
+    "en": "My documents are in order. Check them.",
+    "tone": "FORMAL"
+   },
+   {
+    "pt": "E se alguém quisesse prestar uma declaração?",
+    "en": "And if someone wished to make a statement?",
+    "tone": "GUILTY"
+   }
+  ],
+  "warm_pt": [
+   "Bem... obrigado. O senhor é o primeiro que me trata como gente hoje.",
+   "Certo, certo. Vou ver se adianto o seu papel."
+  ],
+  "warm_en": [
+   "Well... thank you. You are the first to treat me like a person today.",
+   "Right, right. I will see if I can hurry your paper along."
+  ],
+  "cold_pt": [
+   "Baixe a voz! O senhor está numa repartição pública, não numa taberna!",
+   "Vou anotar isso. Vou anotar tudo isso."
+  ],
+  "cold_en": [
+   "Lower your voice! You are in a public office, not a tavern!",
+   "I will write that down. I will write all of that down."
+  ],
+  "neutral_pt": [
+   "Assine aqui, aqui e aqui. E não borre a tinta.",
+   "O caso da velha? Prenderam um pintor, mas Porfíri Petróvitch não parece satisfeito."
+  ],
+  "neutral_en": [
+   "Sign here, here and here. And do not smudge the ink.",
+   "The old woman's case? They took in a painter, but Porfiry Petrovich does not seem satisfied."
+  ],
+  "truth_pt": "O senhor... repita isso devagar. Não, espere, eu preciso de papel. Isto é uma declaração formal ou o senhor está passando mal de novo?",
+  "truth_en": "You... say that again, slowly. No, wait, I need paper. Is this a formal statement, or are you feeling faint again?",
+  "truth_emo": "desconfiado"
+ },
+ "Volkov": {
+  "greet_pt": [
+   "Circulando. O que o senhor quer?",
+   "Você por aqui outra vez. Isso já está virando costume.",
+   "Hum. Eu não esqueço rostos. O seu, menos ainda."
+  ],
+  "greet_en": [
+   "Move along. What do you want?",
+   "You around here again. This is becoming a habit.",
+   "Hm. I do not forget faces. Yours least of all."
+  ],
+  "opts": [
+   {
+    "pt": "Turno pesado hoje, oficial?",
+    "en": "A hard shift today, officer?",
+    "tone": "EMPATHIC"
+   },
+   {
+    "pt": "Não fiz nada. Por que me segue?",
+    "en": "I have done nothing. Why do you follow me?",
+    "tone": "PARANOID"
+   },
+   {
+    "pt": "O senhor não tem bandidos de verdade para caçar?",
+    "en": "Have you no real criminals to chase?",
+    "tone": "HOSTILE"
+   },
+   {
+    "pt": "Moro logo ali. Estou indo para casa.",
+    "en": "I live right there. I am on my way home.",
+    "tone": "POLITE"
+   },
+   {
+    "pt": "O que acontece com quem se entrega sozinho?",
+    "en": "What happens to a man who turns himself in?",
+    "tone": "GUILTY"
+   },
+   {
+    "pt": "Só quero saber se as ruas estão seguras.",
+    "en": "I only want to know whether the streets are safe.",
+    "tone": "FORMAL"
+   }
+  ],
+  "warm_pt": [
+   "Hum. Vinte anos de rua e quase ninguém pergunta isso. Vá com Deus.",
+   "Está bem. Mas não fique na rua até tarde, rapaz."
+  ],
+  "warm_en": [
+   "Hm. Twenty years on the street and hardly anyone asks that. Go with God.",
+   "All right. But do not stay out late, lad."
+  ],
+  "cold_pt": [
+   "Cuidado com a língua. A cela é pequena, mas sempre cabe mais um.",
+   "Mãos trêmulas, olhos vermelhos. Sei reconhecer um homem que não dorme."
+  ],
+  "cold_en": [
+   "Mind your tongue. The cell is small, but there is always room for one more.",
+   "Trembling hands, red eyes. I know a man who does not sleep when I see one."
+  ],
+  "neutral_pt": [
+   "Fala-se muito da velha usurária. Quem fala muito, em geral, sabe pouco.",
+   "O calor deixa todo mundo com cara de culpado."
+  ],
+  "neutral_en": [
+   "There is much talk about the old pawnbroker. Those who talk much generally know little.",
+   "The heat makes everyone look guilty."
+  ],
+  "truth_pt": "Cuidado com o que diz na minha frente, estudante. Bêbado eu mando para casa. Assassino, eu levo pelo braço. Qual dos dois o senhor é?",
+  "truth_en": "Careful what you say in front of me, student. Drunks I send home. Murderers I take by the arm. Which of the two are you?",
+  "truth_emo": "raiva"
+ }
+}

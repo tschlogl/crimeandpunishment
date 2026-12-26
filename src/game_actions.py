@@ -1,14 +1,18 @@
 import os, pygame
-from lm_studio import query_npc_async
 from manuscript import archive_book
 from achievements import check_achievements
+from save_system import save_game, SLOTS
+from game_state import SCENES
+from story_view import apply_day
+import mind, story
 
 W, H = 1280, 720
 
-def trigger_ending(g):
-    end_k = 'public_confession' if g.state.stage == 'public_confession' else 'captured'
-    g.last_book = archive_book(g.state, end_k); check_achievements(g.state, end_k)
-    g.mode = 'END'
+def trigger_ending(g, end_k='captured'):
+    if g.mode == 'END': return
+    g.toast, g.toast_queue = '', []
+    g.state.stage = end_k if end_k != 'captured' else g.state.stage; g.dia_token += 1; g.v_dia.waiting = False; g.fade_ts, g.fade_next = 0, None
+    g.last_book = archive_book(g.state, end_k); check_achievements(g.state, end_k); g.v_story.open(end_k); g.res.play_sfx('sfx_sino'); g.mode = 'END'
 
 def apply_display(cfg):
     os.environ['SDL_VIDEO_CENTERED'] = '1'
@@ -27,56 +31,38 @@ def map_pos(win_surf, pos):
     return (max(0, min(W - 1, int((pos[0] - ox) * W / max(1, fw)))), max(0, min(H - 1, int((pos[1] - oy) * H / max(1, fh)))))
 
 def refresh_env(g, reset=True):
-    if g.state.stage == 'public_confession' or g.state.suspicion >= 100: trigger_ending(g); return
+    if g.state.stage in ('public_confession', 'porfiry_pact'): trigger_ending(g, g.state.stage); return
+    if g.state.suspicion >= 100: trigger_ending(g, 'captured'); return
+    if g.state.porfiry_pact_ready() and 'pact_hint' not in g.state.flags:
+        g.state.flags.append('pact_hint'); m = 'Porfíri baixou a guarda. Talvez aceite ouvir uma proposta sua.' if g.state.lang == 'pt' else 'Porfiry has lowered his guard. He might hear out a proposal from you.'; g.state.add_log(m); g.notify(m)
     t = g.state.turns[g.state.turn_idx]; info = g.state.locs[g.state.location]
     eff = info.get('time_effects', {}).get(t, '')
-    g.v_exp.set_text(info['description'] + ('\n\n' + eff if eff else ''), reset)
+    if reset and mind.panic_due(g.state): panic(g)
+    g.v_exp.set_text(info['description'] + ' ' + story.place_text(g.state, g.state.location, None) + (' ' + eff if eff else ''), reset, mind.intrusion(g.state))
 
-def send_ai(g, txt, typed=False):
-    if g.v_dia.waiting or g.v_dia.ended or not txt.strip(): return
-    tr = g.state.traits
-    if tr.get('rationalism', 0) >= 80 and g.v_dia.max_turns < 8: g.v_dia.max_turns += 1
-    g.v_dia.turns_used += 1
-    if getattr(g.state, 'tea_bonus', False): g.state.tea_bonus = False; g.v_dia.max_turns += 1
-    if typed and g.v_dia.max_turns < 7: g.v_dia.max_turns += 1
-    g.v_dia.history.append({'role': 'user', 'content': txt}); g.state.add_story('Rodion Raskolnikov', txt)
-    g.v_dia.waiting = True; g.v_dia.last_line = g.i18n.t('chat.thinking')
-    final_beat = (g.v_dia.turns_used >= g.v_dia.max_turns)
-    t_info = f"{g.v_dia.turns_used}/{g.v_dia.max_turns}" + (" (FINAL TURN: wrap up the conversation now)" if final_beat else "")
-    def _cb(emo, resp, ds, dr, p_tone, st, opts, tones, leave):
-        npc = g.v_dia.npc; is_law = any(k in npc for k in ('Porfiry', 'Ilya'))
-        if typed:
-            g.state.record_tone(p_tone); g.state.record_tone(p_tone)
-            ds = int(round(ds * 1.5)) if ds != 0 else 0
-            dr = int(round(dr * 1.5)) if dr != 0 else 0
-        if ds > 0:
-            if tr.get('pride', 0) >= 80: ds = (ds + 2) if is_law else 0
-            if tr.get('rationalism', 0) >= 80 and is_law: ds = max(1, ds // 2)
-            if tr.get('paranoia', 0) >= 80: ds = max(0, ds - 3)
-            if g.state.redemption >= 70: ds = max(0, ds - 3)
-        if tr.get('guilt', 0) >= 80: dr += 4
-        dfam = (15 if tr.get('empathy', 0) >= 80 else 8) + (4 if typed else 0)
-        g.v_dia.emotion, g.v_dia.last_line = emo, resp
-        g.v_dia.history.append({'role': 'assistant', 'content': resp}); g.state.add_story(npc, resp)
-        g.state.update_relation(npc, dfam, max(0, ds), emo)
-        if opts: g.v_dia.dyn_opts, g.v_dia.dyn_tones = opts, tones
-        g.v_dia.scroll = 0; prev_red = g.state.redemption
-        g.state.suspicion = max(0, min(100, g.state.suspicion + ds))
-        g.state.redemption = max(0, min(100, g.state.redemption + dr))
-        if prev_red < 100 and g.state.redemption >= 100:
-            g.state.suspicion = max(0, g.state.suspicion - 15)
-            g.notify(g.i18n.t('msg.redemption_max'))
-        if st and st != 'manter': g.state.stage = st; g.notify(f'Milestone: {st}')
-        if ds > 0: g.notify(f'Suspicion +{ds}%')
-        elif dr > 0: g.notify(f'Redemption +{dr}%')
-        g.v_dia.waiting = False
-        ally_hold = (tr.get('empathy', 0) >= 80 and g.state.relations.get(npc, {}).get('fam', 0) >= 50)
-        if final_beat or (leave and not ally_hold) or (not ally_hold and g.state.relations.get(npc, {}).get('susp', 0) >= 85):
-            g.v_dia.ended = True; g.state.departed_npcs.add(npc)
-            if tr.get('paranoia', 0) >= 80 and g.v_dia.turns_used >= 4: g.state.next_turn()
-            g.state.add_log(f'{npc} ended the conversation and left.')
-        if g.state.stage == 'public_confession' or g.state.suspicion >= 100: trigger_ending(g)
-    query_npc_async(g.state, g.v_dia.npc, list(g.v_dia.history), t_info, _cb)
+def new_day(g):
+    """Depois de virar o dia: evento, cartela e auto-save. O oitavo dia nunca chega."""
+    ev = apply_day(g.state)
+    if g.state.suspicion >= 100 or not ev: refresh_env(g, True); return
+    save_game(g.state); save_game(g.state, SLOTS['dawn']); refresh_env(g, True); g.res.play_sfx('sfx_sino', 0.8); g.v_journey.play(g, str(g.state.day), g.v_story.open)
+
+def panic(g):
+    """Ataque de panico: no maximo um por dia, quando o pavor transborda."""
+    g.state.panic_day = g.state.day; key = next((k for k in SCENES if k in g.state.location), 'Garret')
+    g.v_night.open(dict(mind.DATA['panic'], bg=key), lambda: (save_game(g.state), refresh_env(g, True))); g.mode = 'NIGHT'
+
+def night_then(g, day, fn):
+    """Algumas noites Raskolnikov nao atravessa dormindo: a cena acontece antes de o dia virar na tela."""
+    n = mind.night_for(g.state, day)
+    if not n: fn(); return
+    g.state.nights_done.append(str(day)); away = 'Garret' not in g.state.location
+    g.v_night.open(n, fn, ('Você volta ao quarto pelas ruas vazias e se deita sem tirar o casaco.', 'You go back to your room through empty streets and lie down without taking off your coat.') if away else None); g.mode = 'NIGHT'
+
+def pass_time(g, periods):
+    if g.state.turn_idx == 3 and mind.night_for(g.state, g.state.day): night_then(g, g.state.day, lambda: pass_time(g, periods)); return
+    day = g.state.day; turned = g.state.advance(periods); story.on_time(g, day)
+    if turned: g.state.location = next(l for l in g.state.locs if story.is_garret(l)); new_day(g)
+    else: save_game(g.state); refresh_env(g, True)
 
 def switch_lang(g, nl):
     old_keys = list(g.state.locs.keys()) if g.state else list()

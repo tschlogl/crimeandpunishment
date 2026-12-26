@@ -1,0 +1,200 @@
+{
+ "Tavern": {
+  "map": [
+   "Onde se lê jornal, se bebe chá e se ouve o que não devia. Razumíkhin costuma passar à tarde.",
+   "Where one reads the papers, drinks tea and hears what one should not. Razumikhin usually comes by in the afternoon."
+  ],
+  "day": [
+   "A esta hora só há dois fregueses: um que dorme sobre o braço e outro que olha para o copo como quem lê uma carta. O rapaz do balcão passa um pano sujo em mesas mais sujas ainda.",
+   "At this hour there are only two customers: one asleep on his arm, and one who looks into his glass as if he were reading a letter. The boy wipes dirty tables with a dirtier cloth."
+  ],
+  "night": [
+   "As velas engordam o ar. Um violão desafina no fundo, alguém paga uma rodada, alguém chora sem que ninguém pergunte por quê. Você escolhe a mesa do canto, de costas para a parede.",
+   "The candles thicken the air. A guitar goes out of tune at the back, someone stands a round, someone weeps and no one asks why. You choose the corner table, with your back to the wall."
+  ]
+ },
+ "Raskolnikov's Garret": {
+  "map": [
+   "Seu quarto, no quinto andar. Aqui você pode esperar, dormir e saber das novidades por Nastácia.",
+   "Your room, on the fifth floor. Here you can wait, sleep, and hear the news from Nastasya."
+  ],
+  "day": [
+   "Do sofá, sem se levantar, você alcança o trinco da porta. Os livros na mesa estão cobertos de pó: há muito tempo mão nenhuma os abre. Lá embaixo, na cozinha da senhoria, alguém bate panelas.",
+   "From the sofa, without rising, you can reach the latch of the door. The books on the table are covered with dust: no hand has opened them for a long time. Below, in the landlady's kitchen, someone bangs the pots."
+  ],
+  "night": [
+   "No escuro o quarto encolhe mais. O papel solto na parede se mexe sem vento. Você já contou quantos passos separam o sofá da porta, e conta outra vez.",
+   "In the dark the room shrinks further. The loose paper on the wall stirs without wind. You have already counted the steps from the sofa to the door, and you count them again."
+  ]
+ },
+ "Stairwell": {
+  "map": [
+   "Todos os vizinhos passam por aqui. Quem desce sem ser visto passa pela cozinha da senhoria.",
+   "Every neighbour passes this way. To go down unseen one must get past the landlady's kitchen."
+  ],
+  "day": [
+   "A porta da cozinha está aberta, como sempre. Você prende a respiração ao passar por ela. Não é medo, você diz a si mesmo. É só vergonha do aluguel.",
+   "The kitchen door stands open, as always. You hold your breath as you pass it. It is not fear, you tell yourself. It is only shame about the rent."
+  ],
+  "night": [
+   "Não há lampião em nenhum andar. Alguém para no patamar de baixo, e você também para. Um dos dois vai ter de se mexer primeiro.",
+   "There is no lamp on any floor. Someone stops on the landing below, and you stop too. One of you will have to move first."
+  ]
+ },
+ "Sonya's Room": {
+  "map": [
+   "À beira do canal, na casa do alfaiate Kapernaúmov. Sônia está em casa quando escurece.",
+   "By the canal, in the house of the tailor Kapernaumov. Sonya is at home when it grows dark."
+  ],
+  "day": [
+   "Três janelas dão para o canal. Um dos cantos é tão agudo que se perde na sombra, o outro é aberto demais. Um quarto que parece ter sido desenhado por alguém que chorava.",
+   "Three windows look on the canal. One corner is so sharp that it is lost in shadow, the other opens too wide. A room that might have been drawn by someone weeping."
+  ],
+  "night": [
+   "Um toco de vela se consome no castiçal torto. No quarto vizinho, que ela diz estar vazio, uma tábua estala.",
+   "A candle-end gutters in a crooked candlestick. In the next room, which she says is empty, a board creaks."
+  ]
+ },
+ "Police Station": {
+  "map": [
+   "Quarto andar, a poucas quadras da sua casa. Zamiótov sabe o que a polícia anda dizendo, e repara em quem pergunta.",
+   "Fourth floor, a few streets from your house. Zametov knows what the police are saying, and notices who asks."
+  ],
+  "day": [
+   "As janelas estão fechadas por causa da poeira, e o calor junta tudo num cheiro só. Um escrivão pergunta o seu nome sem levantar a cabeça. Depois levanta.",
+   "The windows are shut against the dust, and the heat melts everything into one smell. A clerk asks your name without raising his head. Then he raises it."
+  ],
+  "night": [
+   "Restam uma lâmpada e um guarda. As cadeiras vazias estão viradas para o lugar onde você parou.",
+   "One lamp is left, and one guard. The empty chairs are turned towards the spot where you have stopped."
+  ]
+ },
+ "Porfiry's Office": {
+  "map": [
+   "O juiz de instrução recebe aqui, com chá e boas maneiras. Quem fala demais sai com mais peso do que entrou.",
+   "The magistrate receives here, with tea and good manners. Whoever talks too much leaves heavier than he came."
+  ],
+  "day": [
+   "No fundo há uma porta que você não tinha notado. Está fechada. Uma mosca bate na vidraça, para, e bate outra vez no mesmo ponto.",
+   "At the back there is a door you had not noticed. It is shut. A fly beats at the pane, stops, and beats again at the same spot."
+  ],
+  "night": [
+   "Uma só vela, e ele a afastou um pouco para o seu lado. Agora o seu rosto está na luz, e o dele não.",
+   "A single candle, and he has moved it a little towards you. Now your face is in the light, and his is not."
+  ]
+ },
+ "Haymarket Square": {
+  "map": [
+   "O coração do bairro. Vende-se de tudo, jornal inclusive. Há esmolas a dar e um trapeiro que compra velharias.",
+   "The heart of the quarter. Everything is sold here, newspapers too. There are alms to give, and a rag-dealer who buys old things."
+  ],
+  "day": [
+   "Foi aqui que você ouviu, por acaso, a que horas a velha ficaria sozinha. Bastava ter voltado por outra rua. Desde então você passa sempre por esta esquina, como quem mexe num dente que dói.",
+   "It was here that you heard, by chance, at what hour the old woman would be alone. You need only have gone home by another street. Ever since, you always pass this corner, like a man touching a sore tooth."
+  ],
+  "night": [
+   "As barracas fecharam, e a praça fica para os bêbados, os cães e a palha pisada. Uma moça muito nova canta para uma janela acesa. Ninguém abre.",
+   "The stalls are shut, and the square is left to the drunkards, the dogs and the trampled straw. A very young girl sings to a lighted window. No one opens it."
+  ]
+ },
+ "Pawnbroker's Apartment Building": {
+  "map": [
+   "O prédio da usurária. Quem é visto aqui sem motivo acaba tendo de inventar um.",
+   "The pawnbroker's building. Whoever is seen here without a reason ends up having to invent one."
+  ],
+  "day": [
+   "No segundo andar ainda se sente a tinta fresca. Foi atrás daquela porta que você ficou colado à parede, enquanto eles subiam falando alto.",
+   "On the second floor one can still smell fresh paint. It was behind that door that you stood pressed to the wall, while they came up talking loudly."
+  ],
+  "night": [
+   "O portão está encostado e o porteiro não aparece. Do quarto andar vem um fio de luz. Não devia haver luz.",
+   "The gate is ajar and the porter is nowhere to be seen. From the fourth floor comes a thread of light. There should be no light."
+  ]
+ },
+ "Pawnbroker's Apartment": {
+  "map": [
+   "O quarto andar. Você não tem nada a fazer aqui, e é por isso que vem.",
+   "The fourth floor. You have no business here, and that is why you come."
+  ],
+  "day": [
+   "O sol entra pelos gerânios e desenha no chão um retângulo limpo demais. \"Então o sol vai brilhar assim também naquele dia\", você pensou uma vez, neste mesmo lugar.",
+   "The sun comes through the geraniums and draws on the floor a rectangle that is too clean. \"So the sun will shine like this then, too,\" you once thought, in this very spot."
+  ],
+  "night": [
+   "A lua, enorme e cor de cobre, olha direto pela janela. O silêncio é tanto que você ouve o próprio coração batendo como se fosse na sala ao lado.",
+   "The moon, huge and copper-coloured, looks straight in at the window. The silence is such that you hear your own heart beating as if it were in the next room."
+  ]
+ },
+ "Voznesensky Bridge": {
+  "map": [
+   "Passagem entre os bairros, sobre o canal. O que cai daqui não volta.",
+   "A crossing between the quarters, over the canal. What falls from here does not come back."
+  ],
+  "day": [
+   "O último reflexo rosado do céu ainda não chegou, mas você já o conhece: uma janela, lá no alto, vai acender como fogo por um minuto. Muitas vezes você parou aqui só para isso, no tempo da universidade.",
+   "The last pink light has not yet come, but you know it already: one window, high up, will blaze like fire for a minute. You often stopped here only for that, in your university days."
+  ],
+  "night": [
+   "Os lampiões tremem dobrados na água. De longe, o canal parece uma rua por onde se pode andar. Você se afasta da grade.",
+   "The lamps tremble, doubled in the water. From a distance the canal looks like a street that one could walk along. You step back from the railing."
+  ]
+ },
+ "Pulcheria's Lodgings": {
+  "map": [
+   "Os quartos que Lújin alugou para sua mãe e Dúnia. Baratos, e ele sabia.",
+   "The rooms Luzhin took for your mother and Dunya. Cheap ones, and he knew it."
+  ],
+  "day": [
+   "Sua mãe tem na mão uma carta sua, de três anos atrás. Dobra-a depressa quando você entra, como se a tivessem apanhado em falta.",
+   "Your mother has in her hand a letter of yours, three years old. She folds it quickly when you come in, as if she had been caught doing wrong."
+  ],
+  "night": [
+   "Deixaram uma vela acesa na janela, do lado da rua. Ninguém diz para quem.",
+   "They have left a candle burning in the window, on the street side. No one says for whom."
+  ]
+ },
+ "Katerina Ivanovna's Apartment": {
+  "map": [
+   "Um quarto de passagem, por onde os outros inquilinos cruzam sem bater. Lebeziátnikov mora no fim do corredor.",
+   "A room that is a passage, through which the other lodgers walk without knocking. Lebezyatnikov lives at the end of the corridor."
+  ],
+  "day": [
+   "Na corda, uma única camisa de criança, ainda molhada. Pólenka segura o irmão pela mão e olha para você com a seriedade de quem já decidiu ser a mais velha.",
+   "On the line, a single child's shirt, still wet. Polenka holds her brother by the hand and looks at you with the gravity of one who has decided to be the eldest."
+  ],
+  "night": [
+   "As crianças dormem sentadas. Ela anda de um lado para o outro, com os braços cruzados no peito, contando ao escuro sobre o baile em que dançou com o xale diante do governador.",
+   "The children sleep sitting up. She walks to and fro, arms folded on her breast, telling the darkness of the ball where she danced with the shawl before the governor."
+  ]
+ },
+ "Quiet Courtyard": {
+  "map": [
+   "Um pátio cego, entre muros sem janelas. Ninguém tem motivo para entrar.",
+   "A blind yard, between walls with no windows. No one has any reason to come in."
+  ],
+  "day": [
+   "Encostada ao muro há uma pedra grande, sem lavrar, de uns vinte quilos ou mais. Você olha para ela e desvia o olhar, embora não haja ninguém para ver.",
+   "Against the wall lies a big unhewn stone, forty pounds or more. You look at it and look away, though there is no one to see."
+  ],
+  "night": [
+   "Pelo arco entra um pouco da luz da rua e não passa do meio do pátio. Um gato, ou outra coisa, anda sobre as tábuas.",
+   "A little light from the street comes in through the arch and does not get past the middle of the yard. A cat, or something else, walks over the planks."
+  ]
+ },
+ "Svidrigaïlov's Lodging": {
+  "map": [
+   "Parede com parede com o quarto de Sônia, na casa de Madame Resslich.",
+   "Wall to wall with Sonya's room, in the house of Madame Resslich."
+  ],
+  "day": [
+   "Sobre a mesa, uma mala aberta e quase vazia, de quem vai viajar e não sabe o que levar. Ele oferece chá com uma cortesia impecável.",
+   "On the table, a travelling-bag, open and nearly empty, of a man who is going away and does not know what to take. He offers tea with faultless courtesy."
+  ],
+  "night": [
+   "Ele não acendeu a luz. Diz que assim se ouve melhor.",
+   "He has not lit the lamp. He says that one hears better that way."
+  ]
+ },
+ "Landlady's Kitchen": {"map": ["Onde Nastácia reina e a senhoria se esconde. Passa-se por aqui para sair à rua.", "Where Nastasya reigns and the landlady hides. One passes through here to reach the street."], "day": ["Ao lado do forno, na altura da mão, há um prego sem nada pendurado. Você conhece esse prego.", "Beside the stove, at the height of a hand, there is a nail with nothing hanging from it. You know that nail."], "night": ["As brasas ainda respiram. Na sombra, atrás da lenha, qualquer coisa comprida parece um cabo.", "The embers are still breathing. In the shadow, behind the firewood, anything long looks like a handle."]},
+ "Summer Garden": {"map": ["Tílias, estátuas e o rio. Foi junto a este portão que atiraram no tsar, em abril.", "Lime trees, statues and the river. It was by this gate that they fired at the Tsar, in April."], "day": ["Você se senta num banco e, por alguns minutos, ninguém é velha, nem piolho, nem juiz. São só pessoas tomando a fresca.", "You sit down on a bench and, for a few minutes, no one is an old woman, or a louse, or a judge. They are only people taking the air."], "night": ["Entre as árvores as estátuas são mais numerosas do que de dia. Você conta de novo e dá outro número.", "Among the trees there are more statues than by day. You count again and get another number."]}
+}

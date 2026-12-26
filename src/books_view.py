@@ -1,4 +1,5 @@
 import pygame
+from ornament import frame
 from ui_widgets import C_GOLD, Button, wrap_text, draw_panel
 from profile_view import CloseSeal
 from manuscript import list_books
@@ -16,12 +17,12 @@ class BooksView:
     def draw(self, surf, mpos):
         w, h = surf.get_size(); s = pygame.Surface((w, h), pygame.SRCALPHA); s.fill((10,9,8,232)); surf.blit(s, (0,0))
         bx, by, bw, bh = 74, 68, w - 148, h - 100; bg = self.res.image('ui/bg_livro_aberto.png', (bw, bh))
-        if bg: surf.blit(bg, (bx, by)); pygame.draw.rect(surf, C_GOLD, (bx, by, bw, bh), 1, border_radius=12)
+        if bg: surf.blit(bg, (bx, by)); frame(surf, (bx, by, bw, bh))
         else: draw_panel(surf, (bx, by, bw, bh), (48, 28, 20, 255)); pygame.draw.rect(surf, PAGE, (bx+18, by+16, bw-36, bh-32), border_radius=8)
-        lx, rx, pw_pg, py, ph = (bx + 242, bx + 588, 302, by + 84, bh - 150) if bg else (bx + 46, bx + bw // 2 + 28, (bw - 36) // 2 - 58, by + 34, bh - 64)
+        lx, rx, pw_pg, py, ph = (bx + 242, bx + 592, 272, by + 90, bh - 150) if bg else (bx + 46, bx + bw // 2 + 28, (bw - 36) // 2 - 58, by + 34, bh - 64)
         pt = (self.i18n.lang == 'pt')
         surf.blit(self.res.f_title.render('CONTOS' if pt else 'TALES', True, INK), (lx, py))
-        surf.blit(self.res.f_italic.render('Jornadas de Raskolnikov' if pt else 'Raskolnikov Journeys', True, INK_RED), (lx, py + 34))
+        surf.blit(self.res.f_italic.render('Jornadas de Raskólnikov' if pt else 'Raskolnikov Journeys', True, INK_RED), (lx, py + 34))
         self.btn_export = Button((rx, py - 4, 152, 32), 'EXPORTAR HTML' if pt else 'EXPORT HTML', self.res.f_ui_sm, fg=C_GOLD, align='center')
         self.btn_close = CloseSeal((bx + bw - 54, by + 16, 36, 36), self.res.f_sub, INK_RED, (242, 226, 198))
         self.btn_export.draw(surf, mpos); self.btn_close.draw(surf, mpos)
@@ -35,7 +36,7 @@ class BooksView:
             s_card = pygame.Surface((r.w, r.h), pygame.SRCALPHA); s_card.fill((175, 148, 108, 125 if sel else 55)); surf.blit(s_card, r.topleft)
             pygame.draw.rect(surf, INK_RED if sel else (155, 134, 102), r, 2 if sel else 1, border_radius=6)
             surf.blit(self.res.f_sub.render(f"#{len(self.books)-idx} - {bk.get('ending_title','')}", True, INK_RED if sel else INK), (r.x + 10, r.y + 8))
-            surf.blit(self.res.f_italic.render(f"{bk.get('date','')} | {self.i18n.t('prof.arch_'+bk.get('archetype','rationalism'))}", True, (75, 58, 42)), (r.x + 10, r.y + 36))
+            surf.blit(self.res.f_italic.render(f"{bk.get('date','')[:5]} | {self.i18n.t('prof.arch_'+bk.get('archetype','rationalism'))}", True, (75, 58, 42)), (r.x + 10, r.y + 36))
             self.item_rects.append((idx, r)); yk += 74
         cur = self.books[min(self.sel_idx, len(self.books)-1)]; lines = []
         for p in cur.get('paras', []):

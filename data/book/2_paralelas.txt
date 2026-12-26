@@ -1,0 +1,178 @@
+# Missoes paralelas: acontecem no livro, mas a linha principal segue sem elas.
+
+== stone | Courtyard | tarde
+when: Primeiro dia, num pátio cercado || First day, in a walled yard
+title: Debaixo da pedra || Under the Stone
+- Oito estojos, uma corrente, uma bolsinha gorda que você nem abriu. Tudo pesa nos bolsos como se todos na rua ouvissem o tilintar. Pensou em jogar no canal, mas há lavadeiras, barcos, gente olhando. || Eight cases, a chain, a fat little purse that you have not even opened. Everything weighs in your pockets as though everyone in the street could hear it chink. You thought of the canal, but there are washerwomen, boats, people looking.
+- Este pátio não tem janelas. Muros cegos, entulho, uma goteira e, junto ao portão, uma grande pedra bruta, encostada ao muro. Do outro lado, a calçada. || This yard has no windows. Blank walls, rubbish, a gutter and, by the gate, a big unhewn stone leaning against the wall. On the other side, the pavement.
+!stone
++ - Embaixo da pedra há um pequeno oco. Você joga tudo lá dentro, a bolsinha por cima, rola a pedra de volta, junta a terra com o pé. Não se nota nada. || Under the stone there is a small hollow. You throw everything in, the purse on top, roll the stone back, scrape the earth together with your foot. Nothing shows. ~ suspicion-10 dread-10 #hidden
+x - Passos no portão. Você larga a pedra e finge abotoar o casaco. Esconde tudo, mas às pressas, e um canto do estojo fica à vista até você chutar terra em cima. || Footsteps at the gate. You drop the stone and pretend to be buttoning your coat. You hide everything, but in haste, and the corner of a case shows until you kick earth over it. ~ suspicion-3 paranoia+4 #hidden
+- Uma alegria quase insuportável o toma por um instante. Está enterrado! Quem pensaria em procurar embaixo desta pedra? E então você para, no meio da rua, com uma pergunta simples. || An almost unbearable joy takes hold of you for an instant. Buried! Who would think of looking under this stone? And then you stop, in the middle of the street, at a simple question.
+eu/vertigem: Se tudo aquilo foi feito com um propósito, e não por tolice, como é que eu nem sequer olhei o que havia na bolsa? || If it was all done with a purpose, and not like a fool, how is it that I did not even look into the purse? ~ guilt+4
+log: Enterrei tudo debaixo de uma pedra. Nem abri a bolsa. || I buried everything beneath a stone. I never even opened the purse.
+
+== marmeladov | Haymarket | noite
+when: Segundo dia, no meio da rua || Second day, in the middle of the street
+title: O atropelado || The Man in the Road
+- Uma carruagem elegante parada no meio da rua, dois cavalos cinzentos, gente em volta, um cocheiro que repete: "Que desgraça, meu Deus, que desgraça!" Alguém ergue uma lanterna. || An elegant carriage standing in the middle of the road, two grey horses, people crowding round, a coachman who keeps repeating: "What a misfortune! Good Lord, what a misfortune!" Someone holds up a lantern.
+eu/panico: Eu o conheço! É um funcionário aposentado, Marmeládov! Mora aqui perto. Um médico, depressa! Eu pago! || I know him! It's a retired clerk, Marmeladov! He lives close by. A doctor, quickly! I'll pay!
+- Você o conheceu numa taberna. Ele contou tudo: que bebeu até as meias da mulher, que a filha do primeiro casamento foi para a rua com um bilhete amarelo para que as crianças comessem. "Entende o que significa, meu senhor, não ter mais aonde ir?" || You met him in a tavern. He told you everything: that he had drunk even his wife's stockings, that the daughter of his first marriage had gone on the streets with a yellow ticket so that the children could eat. "Do you understand, sir, what it means when you have absolutely nowhere to turn?"
+?
+* Carregá-lo até em casa || Carry him home ~ empathy+8 redemption+6
+  - Você segura a cabeça dele durante todo o caminho, subindo a escada devagar. Trinta passos adiante, outro andar, e mais outro. || You support his head all the way, up the stairs, slowly. Thirty paces more, another floor, and another.
+* Mandar levá-lo ao hospital || Have him sent to the hospital ~ rationalism+4
+  - O policial concorda. Mas o homem abre os olhos e repete um endereço, e no fim todos o levam para casa. || The policeman agrees. But the man opens his eyes and repeats an address, and in the end they all carry him home.
+katerina/panico: O que é isso? O que estão trazendo? Meu Deus! Conseguiu, afinal! || What's this? What are they bringing? My God! He has got what he wanted! ~ open:Katerina
+- Ela anda de um lado para outro no quarto enfumaçado, tossindo. Três crianças. Uma vela acesa num canto. Chamam um padre. Então a multidão se abre em silêncio, e na porta aparece uma moça de vestido espalhafatoso, com uma sombrinha que não serve para nada à noite. É Sônia. || She paces the smoky room, coughing. Three children. A lit candle in a corner. They send for a priest. Then the crowd parts in silence, and at the door appears a girl in a gaudy dress, with a parasol that is no use to anyone at night. It is Sonya.
+marmeladov: Sônia! Filha! Perdão! || Sonya! Daughter! Forgive me!
+- Ele tenta estender a mão, perde o apoio, cai. Morre nos braços dela. || He tries to hold out his hand, loses his balance, falls. He dies in her arms. ~ guilt+4
+katerina/triste: E agora? Com que vou enterrá-lo? Com que vou alimentar estes, amanhã? || What now? What am I to bury him with? What am I to feed these with, tomorrow?
+?
+* Dar vinte rublos, tudo o que tiver || Give all you have, up to twenty roubles ~ rubles-20 redemption+14 empathy+8 katerina+18 sonya+12 #helped
+  eu/triste: Permita que eu... em memória do meu amigo. Virei outra vez. Talvez amanhã mesmo. || Allow me... in memory of my friend. I will come again. Perhaps tomorrow.
+* Sair sem ser visto || Leave unseen ~ pride+3 guilt+6
+  - Você passa por entre os curiosos na escada. Ninguém o detém. Era tão fácil. || You make your way through the onlookers on the stairs. No one stops you. It was so easy.
+- Na escada, passos miúdos atrás de você. Uma menina de uns dez anos, magrinha. || On the stairs, small quick footsteps behind you. A thin little girl of about ten.
+polenka: Espere! Como o senhor se chama? E onde mora? Minha irmã Sônia me mandou. || Wait! What is your name? And where do you live? My sister Sonya sent me.
+eu/aliviado: Pólenka, eu me chamo Rodion. Reze por mim de vez em quando. "E pelo servo Rodion." Mais nada. || Polenka, my name is Rodion. Pray for me sometimes. "And thy servant Rodion." Nothing more.
+polenka: Vou rezar pelo senhor a vida inteira! || I'll pray for you all my life long!
+- Ela o abraça com força, com os bracinhos finos como palitos. Lá fora, no ar pesado, uma sensação nova, plena, inunda você de repente: a de um condenado a quem, de improviso, dizem que foi perdoado. || She hugs you tight, with arms as thin as matchsticks. Outside, in the heavy air, a new, full sensation suddenly floods you: that of a man condemned to death who is told, all at once, that he has been pardoned. ~ dread-14 #marmeladov
+log: Marmeládov morreu nos braços da filha. Uma menina prometeu rezar por mim. || Marmeladov died in his daughter's arms. A little girl promised to pray for me.
+
+== luzhin1 | Garret | tarde
+when: Segundo dia, um senhor à porta || Second day, a gentleman at the door
+title: O noivo || The Bridegroom
+- Um senhor nada jovem, empertigado, de suíças que parecem duas costeletas e roupa tão nova que ainda não sabe dobrar, para na porta e examina com desconfiança o seu "camarote". Piotr Petróvitch Lújin. || A gentleman no longer young, stiff, with side-whiskers like a pair of cutlets and clothes so new that they have not yet learned to crease, stops at the door and inspects your "cabin" with distrust. Pyotr Petrovich Luzhin.
+luzhin: Até hoje nos diziam: ama o próximo. E o que resultava? Eu rasgava o meu casaco ao meio, dividia com o próximo, e ficávamos os dois meio nus. A ciência diz: ama, antes de todos, a ti mesmo, pois tudo no mundo se baseia no interesse pessoal. || Hitherto we were told: love thy neighbour. And what came of it? I tore my coat in half, shared it with my neighbour, and we were both left half naked. Science says: love thyself before all men, for everything in the world rests on self-interest.
+eu/desconfiado: Leve às últimas consequências o que o senhor acaba de pregar, e resulta que se pode degolar gente. || Carry what you have just been preaching to its logical conclusion, and it follows that people may be killed.
+?
+* É verdade o que disse da minha irmã? || Is it true what you said of my sister? ~ dunya+4 pride+4 #noluzhin
+  eu/raiva: Que o senhor prefere uma noiva saída da miséria, para depois poder dominá-la e jogar na cara dela que foi o seu benfeitor? || That you prefer a bride raised from beggary, so that you may have complete control over her, and reproach her with your being her benefactor?
+  luzhin: Isso é uma calúnia! A sua mãe deformou o meu pensamento! || That is slander! Your mother has distorted my meaning!
+  eu/raiva: Se o senhor ousar mais uma palavra sobre a minha mãe, eu o jogo escada abaixo. || If you dare to say a single word more about my mother, I will send you flying downstairs.
+* Virar-se para a parede || Turn to the wall ~ paranoia+3 pride+2
+  - Você se vira para a parede, onde há uma florzinha branca com riscos marrons no papel, e conta as pétalas até ele ir embora. || You turn to the wall, where there is a little white flower with brown lines on the paper, and count its petals until he goes away.
+- Ele sai ofendido. No sofá, você fica pensando que a teoria dele e a sua talvez morem no mesmo prédio. || He leaves offended. On the sofa, you are left thinking that his theory and yours perhaps live in the same house. ~ guilt+3
+log: Conheci o noivo de Dúnia. As ideias dele se parecem com as minhas, e isso me deu nojo. || I met Dunya's bridegroom. His ideas resemble mine, and that disgusted me.
+
+== magazine | Haymarket | tarde
+when: Na sala de leitura || At the reading-room
+title: Procura-se um autor || Looking for an Author
+- A sala de leitura cobra três copeques e cheira a poeira e a óleo de lampião. Você pede a "Fala Periódica" de dois meses atrás. O rapaz a encontra embaixo de uma perna de mesa. || The reading-room charges three kopecks and smells of dust and lamp-oil. You ask for the "Periodical Discourse" of two months ago. The boy finds it under a table leg.
+vendor: Alguém rasgou bem esta página. Se conseguir juntar os pedaços, pode levar por um rublo. || Someone has torn this very page. If you can put the pieces together, you can have it for a rouble.
+!torn
++ - As tiras se encaixam. No fim da página, uma inicial: R. É estranho reconhecer a própria voz na letra de imprensa. Ela tem mais certeza do que você. || The strips fit together. At the foot of the page, an initial: R. It is strange to recognise your own voice in print. It is surer of itself than you are. ~ rubles-1 rationalism+4 press:fala
+x - Faltam pedaços, e o rapaz tem pressa. Você leva a revista assim mesmo, remendada. A frase que Porfíri citou, você a encontra logo. || Pieces are missing, and the boy is in a hurry. You take the magazine all the same, patched up. The sentence Porfiry quoted you find at once. ~ rubles-1 press:fala
+?
+* Sentir orgulho || Feel proud ~ pride+6
+  - Por um minuto você esquece a velha, o quarto, tudo. Há o seu pensamento, limpo, em duas colunas. || For a minute you forget the old woman, the room, everything. There is your thought, clean, in two columns.
+* Sentir vergonha || Feel ashamed ~ guilt+6 redemption+3
+  - Quem escreveu isto nunca subiu aquela escada. Nunca ouviu Lizavieta entrar. || Whoever wrote this had never climbed that staircase. He had never heard Lizaveta come in.
+- A revista está na sua mochila, em LEITURAS. || The magazine is in your backpack, under READING.
+log: Achei a "Fala Periódica" com o meu artigo. || I found the "Periodical Discourse" with my article.
+
+== rupture | Pulcheria | tarde
+when: Quarto dia, na pensão || Fourth day, at the lodgings
+title: A ruptura || The Rupture
+- Lújin escreveu que não queria encontrá-lo aqui. Dúnia o chamou por isso mesmo. Todos se sentam em volta da mesa redonda, e o chá esfria. || Luzhin wrote that he did not wish to find you here. For that very reason Dunya asked you to come. Everyone sits down round the round table, and the tea grows cold.
+luzhin: Há ofensas, Avdótia Románovna, que não se podem esquecer. Há um limite em tudo, que é perigoso passar. || There are insults, Avdotya Romanovna, which cannot be forgotten. There is a line in everything which it is dangerous to overstep.
+dunya/raiva: Se o senhor me ama, se quer ser meu marido, tem de esquecer essa história hoje. Pedi que viesse para escolher entre o senhor e o meu irmão. Não quero e não posso errar. || If you love me, if you want to be my husband, you must forget this matter today. I asked you here to choose between you and my brother. I do not want to make a mistake, and I must not.
+?
+* Contar que ele mentiu na carta || Say that he lied in his letter ~ rationalism+4 dunya+6 pulcheria+4
+  eu/neutro: O senhor escreveu que dei o dinheiro à filha de um bêbado, e não à viúva. Fez isso para me indispor com a minha família. E, a meu ver, o senhor, com todas as suas virtudes, não vale o dedo mínimo dessa moça em quem atira pedras. || You wrote that I gave the money to a drunkard's daughter, and not to the widow. You did it to set my family against me. And in my opinion you, with all your virtues, are not worth the little finger of that unfortunate girl at whom you throw stones.
+* Deixar que Dúnia decida || Let Dunya decide ~ empathy+6 dunya+10
+  - Você não diz nada. É a primeira vez, e ela percebe. Ergue a cabeça. || You say nothing. It is the first time, and she notices. She lifts her head.
+luzhin: Eu tomei a sua mão, por assim dizer, apesar dos boatos que corriam na cidade a seu respeito... || I took you, so to speak, in spite of the gossip which had spread all over the district in regard to your reputation...
+dunya/raiva: Piotr Petróvitch, saia! || Pyotr Petrovich, go away! ~ dunya+4
+- Ele empalidece. Não esperava. Confiava demais em si, no seu poder, no desamparo das suas vítimas. Na escada ainda acredita que nem tudo está perdido. || He turns pale. He had not expected it. He had trusted too much in himself, in his power, in the helplessness of his victims. On the stairs he still believes that all may not be lost.
+razumikhin/aliviado: Viva! Fiquem todos em Petersburgo! Vamos abrir uma editora! || Hurrah! Stay in Petersburg, all of you! We'll start a publishing house!
+- E então você pega o chapéu. No meio da alegria deles, pega o chapéu. No corredor, Razumíkhin o alcança. || And then you take your hat. In the midst of their joy, you take your hat. In the corridor Razumikhin catches up with you.
+eu/exausto: Nunca me pergunte nada. Não venha me ver. Mas a elas, não deixe. Entende? || Never ask me about anything. Do not come to see me. But do not leave them. Do you understand me?
+- Estavam junto ao lampião. Por um minuto se olharam em silêncio. Algo estranho passou entre os dois, uma ideia terrível, e foi entendida. Razumíkhin ficou pálido como um morto. A partir dessa noite, foi para elas um filho e um irmão. || They were standing near the lamp. For a minute they looked at each other in silence. Something strange passed between them, some terrible idea, and was understood. Razumikhin turned pale as a corpse. From that evening on he was a son and a brother to them. ~ razumikhin+10 redemption+4 guilt+4 #broke #rupture
+log: Dúnia mandou Lújin embora. Eu deixei a família nas mãos de Razumíkhin. || Dunya sent Luzhin away. I left my family in Razumikhin's hands.
+
+== accusation | Katerina | tarde
+when: Quinto dia, no jantar de luto || Fifth day, at the funeral dinner
+title: Cem rublos || A Hundred Roubles
+- Katerina Ivánovna gastou no jantar de luto quase tudo o que tinha, para provar aos vizinhos que sabe receber. Só vieram os piores. Já brigou com a senhoria quando a porta se abre, e Piotr Petróvitch Lújin entra devagar. || Katerina Ivanovna spent on the funeral dinner almost all she had, to prove to the lodgers that she knows how to do things properly. Only the worst of them came. She has already quarrelled with the landlady when the door opens and Pyotr Petrovich Luzhin walks slowly in.
+luzhin: Sófia Ivánovna, depois da sua visita, sumiu da minha mesa uma nota de cem rublos. Se a devolver, dou a minha palavra de que o assunto fica por aqui. || Sofya Ivanovna, directly after your visit a hundred-rouble note disappeared from my table. If you return it, I give you my word that the matter shall end there.
+sonya/panico: Eu não peguei nada... O senhor me deu dez rublos, aqui estão, leve... || I have taken nothing... You gave me ten roubles, here they are, take them...
+katerina/raiva: Ela, roubar? Ela? Ela foi para a rua porque os meus filhos passavam fome! Revistem! Revistem os bolsos! || She, steal? She? She went on the streets because my children were hungry! Search her! Search her pockets!
+- Katerina vira o bolso direito do avesso com as próprias mãos. Um papelzinho dobrado em oito salta, descreve um arco no ar e cai aos pés de Lújin. É a nota. || Katerina turns the right pocket inside out with her own hands. A piece of paper folded in eight leaps out, describes an arc in the air and falls at Luzhin's feet. It is the note.
+?
+* Olhar para Lújin, e só para ele || Look at Luzhin, and only at him ~ rationalism+5
+  - Você olha para as mãos dele. Estão calmas demais. E do fundo da sala alguém dá um passo à frente. || You look at his hands. They are too calm. And from the back of the room someone takes a step forward.
+* Gritar que é mentira || Shout that it is a lie ~ empathy+6 sonya+4 suspicion+1
+  eu/raiva: É uma vileza! Ela não faria isso nem morrendo de fome! || This is vile! She would not do it if she were starving!
+lebezyatnikov: Que baixeza! Eu vi tudo! O senhor mesmo pôs esse papel no bolso dela, às escondidas, quando se despedia! Achei que fosse caridade, que escondesse por delicadeza! || How base! I saw it all! You yourself slipped that paper into her pocket, on the sly, as you said goodbye! I thought it was charity, that you were hiding it out of delicacy!
+luzhin: O senhor está bêbado! Para que eu faria isso? || You are drunk! Why should I do such a thing?
+?
+* Explicar para quê || Explain why ~ rationalism+6 pride+3 sonya+14 dunya+4 redemption+6 #luzhin_defended
+  eu/neutro: Eu explico. Ontem à noite ele foi expulso da casa da minha irmã. Se provasse que Sófia Semiónovna é ladra, provaria à minha família que tinha razão, que eu ponho no mesmo nível a minha irmã e uma ladra. E me separaria delas. Está tudo aí. || I will explain. Last night he was turned out of my sister's house. If he could show that Sofya Semyonovna was a thief, he would show my family that he had been right, that I set my sister and a thief on the same level. And he would divide me from them. That is the whole of it.
+* Levar Sônia para fora || Take Sonya outside ~ empathy+6 sonya+10 redemption+4 #luzhin_defended
+  - Você a segura pelo braço e atravessa a sala. Atrás, os copos começam a voar. Um deles era para Lújin. || You take her by the arm and cross the room. Behind you the glasses begin to fly. One of them was meant for Luzhin.
+- Lújin sai por entre os gritos, com a cabeça erguida, e nunca mais o verão. Mas a senhoria, atingida por um copo, já arranca as cobertas da cama de Katerina Ivánovna. "Fora daqui! Agora!" No dia em que enterrou o marido. || Luzhin leaves through the shouting, his head high, and will never be seen again. But the landlady, hit by a glass, is already tearing the covers off Katerina Ivanovna's bed. "Out of my house! This minute!" On the day she buried her husband. ~ #evicted
+log: Lújin tentou fazer de Sônia uma ladra. Lebeziátnikov tinha visto tudo. || Luzhin tried to make a thief of Sonya. Lebezyatnikov had seen it all.
+
+== katerina_end | Bridge | tarde
+when: No aterro do canal || On the canal bank
+title: A eguinha não pode mais || The Mare Can Do No More
+- Ela bate numa frigideira. Vestiu as crianças de cantores de rua, com um turbante, uma pluma velha, um gorro de lã, e manda que dancem e cantem em francês, para que se veja que são de boa família. Kólia e Lênia choram de medo. || She is beating a frying-pan. She has dressed the children as street singers, with a turban, an old plume, a knitted cap, and orders them to dance and sing in French, so that people may see they come of a good family. Kolya and Lida are crying with fright.
+katerina/raiva: Que toda Petersburgo veja como mendigam os filhos de um pai honrado, que serviu com fé e verdade! Pólenka, cante! "Cinq sous"! || Let all Petersburg see the children begging in the streets, whose honourable father served in truth and fidelity! Polenka, sing! "Cinq sous"!
+?
+* Tentar convencê-la a voltar || Try to persuade her to come home ~ empathy+5 katerina+4
+  eu/preocupado: A senhora vai ser diretora de um pensionato para moças. Não fica bem andar assim pela rua. || You are to be the head of a boarding-school for young ladies. It is not seemly to be wandering about the streets like this.
+  katerina/aliviado: Um pensionato! Ha-ha-ha! Não, Rodion Románovitch, esse sonho acabou. || A boarding-school! Ha-ha-ha! No, Rodion Romanovich, that dream is over.
+* Pôr dinheiro no gorro || Put money in the cap ~ rubles-3 redemption+5 katerina+6
+  - Ela se curva como uma dama e, em voz alta, apresenta você aos curiosos: "Vejam! Um homem nobre!" || She bows like a lady and presents you aloud to the onlookers: "See! There are still noble people!"
+- Um soldado se aproxima. As crianças se assustam, dão-se as mãos e fogem. Ela corre atrás, chorando, sem fôlego, e cai. Não foi a pedra que a feriu. O sangue vem do peito. || A soldier comes up. The children take fright, join hands and run. She runs after them, weeping, breathless, and falls. It was not the stone that hurt her. The blood comes from her chest.
+- Levam-na para o quarto de Sônia. Põem um travesseiro sob a cabeça dela. || They carry her to Sonya's room. They put a pillow beneath her head.
+katerina/triste: Um padre? Não é preciso. Eu não tenho pecados. Deus tem de me perdoar assim mesmo, Ele sabe quanto sofri. E, se não perdoar, paciência! || A priest? No need. I have no sins. God must forgive me without that, He knows how I have suffered. And if He won't forgive me, I don't care!
+katerina/exausto: Basta! Chegou a hora. Adeus, infeliz! Mataram a eguinha de cansaço. || Enough! It's over. Farewell, poor thing! They have driven the mare to death. ~ guilt+8 empathy+8 dread+6
+- As palavras são dela. O sonho é seu. || The words are hers. The dream is yours.
+svidrigailov/neutro: Encarrego-me de tudo isso, do enterro e do resto. Ponho os pequenos num bom orfanato e deixo mil e quinhentos rublos para cada um. Diga a Avdótia Románovna que foi assim que gastei os dez mil dela. Ela não era um piolho, a Katerina Ivánovna, era? || I will undertake all the arrangements, the funeral and that. I will put the little ones in some good orphanage and settle fifteen hundred roubles on each. Tell Avdotya Romanovna that is how I am spending her ten thousand. She was not a louse, was she, Katerina Ivanovna?
+- Você gela. São as suas palavras, as que disse a Sônia atrás de uma porta fechada. Ele pisca. "Eu moro aqui ao lado", diz. || You turn cold. They are your own words, those you said to Sonya behind a closed door. He winks. "I live next door," he says. ~ suspicion+2 paranoia+5 #orphans
+log: Katerina Ivánovna morreu. "Mataram a eguinha", ela disse. || Katerina Ivanovna is dead. "They have driven the mare to death," she said.
+
+== dunya_room | Lodging | chuva
+when: Sexto dia, atrás de uma porta trancada || Sixth day, behind a locked door
+title: Dúnia e Svidrigáilov || Dunya and Svidrigailov
+- Você chega tarde. A senhoria não está, a porta da rua ficou aberta, e no alto da escada encontra sua irmã, sozinha, segurando o corrimão com as duas mãos. || You come too late. The landlady is out, the street door stands open, and at the top of the stairs you find your sister, alone, holding the rail with both hands.
+dunya/triste: Ele me escreveu. Disse que sabia um segredo seu, e que só me contaria ali. Trancou a porta, Ródia. || He wrote to me. He said he knew a secret of yours, and that he would tell me only there. He locked the door, Rodya.
+- Ela conta com a voz firme, olhando para um ponto na parede. O resto você entende pelo que ela não diz. Ela tinha levado uma arma, a arma da falecida Marfa Petróvna. E ele não recuou. || She tells it in a steady voice, looking at a spot on the wall. The rest you understand from what she does not say. She had brought a weapon, the late Marfa Petrovna's. And he did not step back.
+dunya/preocupado: Então eu a joguei no chão. E ele me perguntou: "Então você não me ama?" Eu fiz que não com a cabeça. "E não pode? Nunca?" "Nunca." || And then I threw it down. And he asked me: "Then you don't love me?" I shook my head. "And you can't? Never?" "Never."
+- Ele ficou muito tempo na janela, de costas. Depois pôs a chave na mesa, sem se virar, e disse: "Pegue. Vá embora depressa." Nesse "depressa", diz ela, havia uma coisa terrível. || He stood at the window a long time, his back to her. Then he laid the key on the table, without turning, and said: "Take it. Go, quickly." In that "quickly", she says, there was something terrible.
+?
+* Abraçá-la, desta vez || Embrace her, this time ~ empathy+8 dunya+12 redemption+6
+  - Seus braços se erguem. Desta vez se erguem. Ela apoia a testa no seu ombro e só então treme. || Your arms rise. This time they rise. She rests her forehead on your shoulder, and only then does she tremble.
+* O que ele lhe contou? || What did he tell you? ~ paranoia+4 dunya+4
+  dunya/triste: Tudo. Disse que ouviu você contar a Sófia Semiónovna. Eu não acreditei. Depois acreditei. || Everything. He said that he heard you tell Sofya Semyonovna. I did not believe it. Then I did.
+dunya/triste: Eu sei de tudo, irmão. E não vou deixar de amar você por isso. || I know everything, brother. And I will not stop loving you for it. ~ guilt+6 redemption+4 #dunya_safe #svid_refused
+log: Dúnia escapou sozinha do quarto de Svidrigáilov. Ele mesmo lhe deu a chave. || Dunya got away from Svidrigailov's room by herself. He gave her the key himself.
+
+== svid_night | Bridge | chuva
+when: Sexta noite, a tempestade || The sixth night, the storm
+title: Uma viagem longa || A Long Journey
+- O calor da semana inteira desaba de uma vez. A chuva cai em jorros, os relâmpagos se seguem, e dá para contar até cinco em cada clarão. No meio da ponte, um homem de sobretudo olha para a água negra. || The heat of the whole week breaks at once. The rain comes down in torrents, one flash of lightning after another, and you can count to five in each glare. In the middle of the bridge a man in an overcoat is looking down at the black water.
+svidrigailov/neutro: Ah, é o senhor. Também não consegue dormir? Nunca na vida gostei de água, nem em paisagens. || Ah, it is you. You cannot sleep either? I never in my life liked water, even in a landscape.
+svidrigailov/triste: Hoje pus tudo em ordem. As crianças têm o futuro delas. Sófia Semiónovna tem três mil rublos, vai precisar, se for para longe com alguém. E à minha noivinha levei um presente. É engraçado como é fácil. || Today I put everything in order. The children are provided for. Sofya Semyonovna has three thousand roubles; she will need them, if she is to go far away with someone. And I took my little fiancée a present. It is funny how easy it is.
+?
+* Por que o senhor faz isso? || Why are you doing this? ~ empathy+4 svidrigailov+4
+  svidrigailov/aliviado: E por que não? Não é privilégio meu fazer só o mal. || And why not? I haven't the privilege of doing nothing but harm.
+* E Dúnia? || And Dunya? ~ dunya+2
+  - Pela primeira vez ele não acha nada para dizer. Olha para a mão direita, abre e fecha os dedos. || For the first time he can find nothing to say. He looks at his right hand, opens and closes the fingers.
+  svidrigailov/triste: Ela podia ter feito de mim outra coisa, quem sabe. Ora... bobagem. || She might have made something else of me, who knows. Well... nonsense.
+* Venha comigo, saia desta chuva || Come with me, get out of this rain ~ empathy+8 redemption+6
+  svidrigailov/preocupado: O senhor? O senhor me convida? Que noite curiosa. Não, meu caro. Vá o senhor. O senhor ainda tem aonde ir. || You? You are inviting me? What a curious night. No, my dear fellow. You go. You still have somewhere to go.
+svidrigailov/neutro: Se perguntarem por mim, diga que fui para a América. || If anyone asks after me, tell them I have gone to America.
+- Ele atravessa a ponte em direção à Petersbúrgskaia, sem se apressar, e a chuva fecha atrás dele. Você fica olhando até não ter certeza de que havia alguém. || He crosses the bridge towards the Petersburg Side, without hurrying, and the rain closes behind him. You go on looking until you are no longer sure that there was anyone there. ~ dread+6 guilt+4 #svid_met
+log: Encontrei Svidrigáilov na ponte, debaixo da tempestade. Disse que ia para a América. || I met Svidrigailov on the bridge, in the storm. He said he was going to America.
+
+== haggle | Haymarket | tarde
+when: Entre as barracas da praça || Among the stalls of the square
+title: Um botão de prata || A Silver Button
+- Num bolso do casaco velho você acha botões, um lápis bom, um livro que Razumíkhin esqueceu com você. O homem dos trapos olha tudo com desprezo estudado e abre a bolsa. || In a pocket of the old coat you find buttons, a good pencil, a book that Razumikhin left with you. The rag-dealer looks it all over with studied contempt and opens his purse.
+!haggle
++ - "Fechado, e o senhor me arruína", diz ele, contentíssimo. || "Done, and you are ruining me," he says, delighted.
+x - "O senhor quer demais." A bolsa se fecha com um estalo. || "You want too much." The purse snaps shut.

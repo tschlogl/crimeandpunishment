@@ -1,0 +1,98 @@
+{
+ "2": {
+  "pt": [
+   "O dia dos jornais",
+   "A febre baixou. Razumíkhin avisa que sua mãe e Dúnia chegam hoje de trem. Você só pensa numa coisa: o que estarão escrevendo sobre o crime?"
+  ],
+  "en": [
+   "The day of the newspapers",
+   "The fever has gone down. Razumikhin says your mother and Dunya arrive by train today. You can think of only one thing: what are they writing about the crime?"
+  ],
+  "trait": [
+   "empathy",
+   5
+  ],
+  "loc": "Pulcheria's Lodgings",
+  "susp": 0
+ },
+ "3": {
+  "pt": [
+   "O juiz de instrução",
+   "Razumíkhin fala sem parar de um parente distante, Porfíri Petróvitch, que cuida do caso da velha. Ele está ouvindo todos os que deixaram penhores com ela. Seria estranho que você não fosse."
+  ],
+  "en": [
+   "The examining magistrate",
+   "Razumikhin cannot stop talking of a distant relation, Porfiry Petrovich, who has charge of the old woman's case. He is questioning everyone who left pledges with her. It would look strange if you did not go."
+  ],
+  "trait": [
+   "paranoia",
+   6
+  ],
+  "loc": "Porfiry",
+  "susp": 2
+ },
+ "4": {
+  "pt": [
+   "O visitante",
+   "Você sonhou, acordou, e não tem certeza de que acordou. A porta do quarto está aberta."
+  ],
+  "en": [
+   "The visitor",
+   "You dreamed, you woke, and you are not sure that you have woken. The door of the room is open."
+  ],
+  "trait": [
+   "guilt",
+   6
+  ],
+  "loc": "Sonya's Room",
+  "susp": 0
+ },
+ "5": {
+  "pt": [
+   "O papel do relógio",
+   "Você prometeu a Porfíri um requerimento sobre os penhores. É um pretexto. Os dois sabem disso."
+  ],
+  "en": [
+   "The paper about the watch",
+   "You promised Porfiry a statement about the pledges. It is a pretext. You both know it."
+  ],
+  "trait": [
+   "paranoia",
+   8
+  ],
+  "loc": "Svidrigaïlov's Lodging",
+  "susp": 0
+ },
+ "6": {
+  "pt": [
+   "Nevoeiro",
+   "Desde ontem você anda como dentro de um nevoeiro. As horas se confundem. No canal, alguém bate numa frigideira."
+  ],
+  "en": [
+   "Fog",
+   "Since yesterday you have walked as if in a fog. The hours run together. By the canal someone is beating a frying-pan."
+  ],
+  "trait": [
+   "rationalism",
+   5
+  ],
+  "loc": "Porfiry's Office",
+  "susp": 4
+ },
+ "7": {
+  "pt": [
+   "O último amanhecer",
+   "Choveu a noite toda, e agora o ar está limpo. Os sinos tocam sobre o canal. Até a noite, tudo ainda pode ser dito."
+  ],
+  "en": [
+   "The last dawn",
+   "It rained all night, and now the air is clean. Bells ring over the canal. Until tonight, everything may still be said."
+  ],
+  "trait": [
+   "guilt",
+   10
+  ],
+  "loc": "Haymarket Square",
+  "susp": 0
+ }
+}

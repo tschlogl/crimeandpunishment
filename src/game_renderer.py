@@ -1,58 +1,83 @@
 import pygame
+from game_state import npc_label
 from save_system import has_save
-from game_actions import W, H, fit_rect, refresh_env
-from manuscript import epilogue_prose
-from canon_tracker import canon_report
-from ui_widgets import C_GOLD, C_TEXT, C_MUTED, C_SUSP, C_RED, Button, wrap_text, draw_panel
+from game_actions import W, H, fit_rect
+from dialogue_flow import pump_inbox, special_opts
+import search_events, win_sound, book
+from ui_widgets import C_GOLD, C_TEXT, C_SUSP, Button, wrap_text, draw_panel
+
+def draw_scene(g, sc, mode, mpos):
+    """Atras de telas cheias a cena quase nao aparece: redesenha so 3x por segundo e poupa a CPU."""
+    if mode in ('EXP', 'DIA', 'TALK', 'PAUSE'): g.v_exp.draw_bg_hud(sc, g.state, mpos, lambda: g.mind.scene(sc, g.state, mpos, g.cfg.soft_fx, mode == 'DIA')); g.snap = None; return
+    now = pygame.time.get_ticks()
+    if getattr(g, 'snap', None) is None or now - g.snap[1] > 350: g.v_exp.draw_bg_hud(sc, g.state, mpos); g.snap = (sc.copy(), now)
+    else: sc.blit(g.snap[0], (0, 0))
+
+def draw_search(g, sc, mpos):
+    search_events.tick(g, mpos)
+    if g.mode == 'ITEMS': g.v_srch.draw(sc, g.state, mpos)
+
+def draw_mode(g, sc, mode, mpos):
+    if g.state is None:
+        g.v_menu.calm = g.cfg.soft_fx; g.v_menu.draw(sc, mpos, has_save())
+        if mode == 'BOOKS': g.v_books.draw(sc, mpos)
+        elif mode == 'ACH': g.v_ach.draw(sc, mpos)
+        elif mode == 'SLOTS': g.v_slots.draw(sc, mpos)
+        elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
+        return
+    if mode == 'INTRO': g.v_intro.draw(sc, mpos)
+    elif mode == 'NIGHT': g.v_night.tick(mpos); g.v_night.draw(sc, g.state, mpos, g.mind, g.cfg.soft_fx)
+    elif mode == 'SCENE': g.v_scene.tick(g, mpos); (g.v_scene.draw(sc, g.state, mpos) if g.mode == 'SCENE' else None)
+    elif mode == 'DAWN' and g.v_journey.on(): g.v_journey.draw(sc)
+    elif mode == 'DAWN': g.v_story.draw_dawn(sc, g.state, mpos)
+    elif mode in ('END', 'BOOKS'):
+        g.v_story.draw_end(sc, g.state, mpos)
+        if mode == 'BOOKS': g.v_books.draw(sc, mpos)
+    else:
+        draw_scene(g, sc, mode, mpos)
+        if mode == 'EXP': g.state.char_delay = g.cfg.char_delay(); g.v_exp.draw_panel(sc, g.state, mpos)
+        elif mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
+        elif mode == 'SLOTS': g.v_slots.draw(sc, mpos)
+        elif mode == 'PROF': g.v_prof.draw(sc, g.state, mpos)
+        elif mode == 'READ': g.v_press.draw(sc, g.state, mpos)
+        elif mode == 'JRN': g.v_jrn.draw(sc, g.state, mpos)
+        elif mode == 'MOVE':
+            g.v_map.draw(sc, g.state, mpos)
+            if g.v_map.arrived(): g.travel(g.v_map.sel_loc, g.v_map.sel_cost)
+        elif mode == 'ITEMS': draw_search(g, sc, mpos)
+        elif mode == 'PAUSE':
+            opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('LOAD',g.i18n.t('pause.load'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
+            g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False, width=370)
+        elif mode == 'DIA':
+            g.v_dia.show_hints, g.v_dia.show_tags, g.v_dia.own_words, g.v_dia.delay = g.cfg.show_hints, g.cfg.show_tags, g.cfg.own_words, g.cfg.char_delay()
+            g.v_dia.draw(sc, mpos, g.state, g.v_exp.scene.tint(g.state), special_opts(g.state, g.v_dia.npc))
+        elif mode == 'INV': g.v_inv.draw(sc, g.state, g.v_dia.npc, mpos)
+        elif mode == 'TALK': g.v_mod.draw(sc, g.i18n.t('modal.talk'), [(p,npc_label(p, g.state.lang == 'pt'),C_TEXT) for p in g.state.npcs_here()], mpos, empty=g.i18n.t('modal.nobody'))
+
+def draw_toast(g, sc):
+    now = pygame.time.get_ticks()
+    if not g.toast or now >= g.toast_until:
+        if g.toast_queue: g.toast = g.toast_queue.pop(0); g.toast_until = now + (3000 if not g.toast_queue else 1900)
+        else: g.toast = ''; return
+    pt = g.i18n.lang == 'pt'; msg = g.toast
+    if 'Crime_and_Punishment_' in msg: msg = ('Livro exportado: ' if pt else 'Book exported: ') + msg.replace('\\', '/').split('/')[-1]
+    tw = 610; ln = wrap_text(msg, g.res.f_sub, tw - 32); nh = 20 + len(ln) * 22; k = min(1.0, (g.toast_until - now) / 260.0)
+    box = pygame.Surface((tw, nh), pygame.SRCALPHA); draw_panel(box, (0, 0, tw, nh), (20, 18, 16, 245)); pygame.draw.rect(box, C_GOLD, (0, 0, tw, nh), 1, border_radius=6)
+    for i, l in enumerate(ln): box.blit(g.res.f_sub.render(l, True, C_GOLD), (16, 9 + i * 22))
+    box.set_alpha(int(255 * k)); y = {'DIA': 176, 'EXP': 138, 'SLOTS': 34}.get(g.mode, 72); x = 60 if g.mode == 'DIA' else (W - tw) // 2; sc.blit(box, (x, y + (34 if g.mode == 'DIA' else 0)))
+
+def draw_mute(g, sc, mpos):
+    """Aviso com botao quando o proprio Windows esta com o som do jogo no mudo."""
+    g.btn_mute = None
+    if not win_sound.muted() or g.mode not in ('MENU', 'EXP', 'PAUSE', 'OPT'): return
+    r = pygame.Rect(W - 486 if g.state else 16, 70 if g.state else 14, 470, 46); draw_panel(sc, r, (24, 19, 16, 246)); pygame.draw.rect(sc, C_GOLD, r, 1, border_radius=6)
+    sc.blit(g.res.f_ui_sm.render(g.i18n.t('snd.muted'), True, C_TEXT), (r.x + 14, r.y + 13)); g.btn_mute = Button((r.right - 156, r.y + 7, 146, 32), g.i18n.t('snd.unmute'), g.res.f_ui_sm, fg=C_GOLD, align='center'); g.btn_mute.draw(sc, mpos)
 
 def render_frame(g, mpos):
-    g.res.audio.sync(g)
-    sc = g.screen
-    if g.mode == 'MENU': g.v_menu.draw(sc, mpos, has_save())
-    elif g.mode == 'BOOKS' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_books.draw(sc, mpos)
-    elif g.mode == 'ACH': g.v_menu.draw(sc, mpos, has_save()); g.v_ach.draw(sc, mpos)
-    elif g.mode == 'INTRO': g.v_intro.draw(sc, mpos)
-    elif g.mode == 'OPT' and g.state is None: g.v_menu.draw(sc, mpos, has_save()); g.v_opt.draw(sc, g.cfg, mpos)
-    elif g.mode in ('END', 'BOOKS'):
-        sc.fill((12, 10, 10)); conf = (g.state.stage == 'public_confession'); pt = (g.state.lang == 'pt')
-        draw_panel(sc, (170, 86, 940, 548), (20, 17, 15, 245)); pygame.draw.rect(sc, C_GOLD, (170, 86, 940, 548), 1, border_radius=10)
-        hdr = g.res.f_ui_sm.render('FIM DA JORNADA  -  CONTO REGISTRADO' if pt else 'JOURNEY COMPLETE  -  TALE RECORDED', True, C_GOLD); sc.blit(hdr, hdr.get_rect(center=(W // 2, 120)))
-        s = g.res.f_title.render(g.i18n.t('end.confession' if conf else 'end.captured'), True, C_RED if conf else C_SUSP); sc.blit(s, s.get_rect(center=(W // 2, 160)))
-        dom = max(g.state.traits, key=g.state.traits.get); c_sc, c_verd, _ = canon_report(g.state)
-        sub_end = f"{g.i18n.t('prof.arch_'+dom)}  |  {'Fidelidade ao Romance' if pt else 'Canon Alignment'}: {c_sc}% ({c_verd})"
-        ar = g.res.f_italic.render(sub_end, True, C_GOLD); sc.blit(ar, ar.get_rect(center=(W // 2, 202)))
-        yt = 236
-        for l in wrap_text(epilogue_prose('public_confession' if conf else 'captured', pt), g.res.f_italic, 820)[:4]:
-            sl = g.res.f_italic.render(l, True, C_TEXT); sc.blit(sl, sl.get_rect(center=(W // 2, yt))); yt += 28
-        g.end_btns = [('READ_BOOK', Button((410, 386, 460, 44), 'LER CONTO COMPLETO' if pt else 'READ COMPLETE TALE', g.res.f_ui, fg=C_GOLD, align='center')), ('EXPORT_BOOK', Button((410, 442, 460, 44), 'EXPORTAR LIVRO (HTML)' if pt else 'EXPORT BOOK (HTML)', g.res.f_ui, fg=C_GOLD, align='center')), ('MENU', Button((410, 498, 460, 44), g.i18n.t('pause.menu'), g.res.f_ui, fg=C_SUSP, align='center'))]
-        for _, b in g.end_btns: b.draw(sc, mpos)
-        if g.mode == 'BOOKS': g.v_books.draw(sc, mpos)
-    else:
-        g.v_exp.draw_bg_hud(sc, g.state, mpos)
-        if g.mode == 'EXP': g.state.char_delay = g.cfg.char_delay(); g.v_exp.draw_panel(sc, g.state, mpos)
-        elif g.mode == 'OPT': g.v_opt.draw(sc, g.cfg, mpos)
-        elif g.mode == 'PROF': g.v_prof.draw(sc, g.state, mpos)
-        elif g.mode == 'JRN': g.v_jrn.draw(sc, g.state, mpos)
-        elif g.mode == 'MOVE': g.v_map.draw(sc, g.state, mpos)
-        elif g.mode == 'ITEMS': g.v_srch.draw(sc, g.state, mpos)
-        elif g.mode == 'PAUSE':
-            opts = [('RESUME',g.i18n.t('pause.resume'),C_GOLD),('SAVE',g.i18n.t('pause.save'),C_TEXT),('OPT',g.i18n.t('menu.options'),C_TEXT),('MENU',g.i18n.t('pause.menu'),C_SUSP)]
-            g.v_mod.draw(sc, g.i18n.t('pause.title'), opts, mpos, False)
-        elif g.mode == 'DIA': g.v_dia.show_hints = g.cfg.show_hints; g.v_dia.show_tags = g.cfg.show_tags; g.v_dia.draw(sc, mpos, g.state)
-        elif g.mode == 'INV': g.v_inv.draw(sc, g.state, g.v_dia.npc, mpos)
-        elif g.mode == 'TALK': g.v_mod.draw(sc, g.i18n.t('modal.talk'), [(p,p,C_TEXT) for p in g.state.npcs_here()], mpos)
-    if g.fade_ts:
-        dt = pygame.time.get_ticks() - g.fade_ts
-        if dt >= 200 and g.fade_next: g.state.location = g.fade_next; g.fade_next = None; g.state.known_locs.add(g.state.location); g.state.known_locs.update(g.state.locs[g.state.location].get(chr(101)+chr(120)+chr(105)+chr(116)+chr(115), dict()).keys()); g.state.add_log(f'Arrived at {g.state.location}.'); refresh_env(g, True)
-        if dt < 400:
-            fs = pygame.Surface((W, H)); fs.fill((0, 0, 0)); fs.set_alpha(int(255 * (1 - abs(dt - 200) / 200.0))); sc.blit(fs, (0, 0))
-        else: g.fade_ts = 0
-    if g.toast and pygame.time.get_ticks() < g.toast_until:
-        msg = g.toast.replace('\\', '/').split('/')[-1] if ('saves/' in g.toast.replace('\\', '/')) else g.toast
-        if 'Crime_and_Punishment_' in msg and ':' not in msg: msg = ('Livro exportado: ' if (g.state and g.state.lang == 'pt') else 'Book exported: ') + msg
-        tw = 610; tx = (W - tw) // 2; ln = wrap_text(msg, g.res.f_sub, tw - 32); nh = 24 + len(ln) * 22; ty = 72; draw_panel(sc, (tx, ty, tw, nh), (20, 18, 16, 245))
-        pygame.draw.rect(sc, C_GOLD, (tx, ty, tw, nh), 1, border_radius=6); yn = ty + 10
-        for l in ln:
-            while len(l) > 4 and g.res.f_sub.size(l)[0] > tw - 32: l = l[:-4] + '...'
-            sc.blit(g.res.f_sub.render(l, True, C_GOLD), (tx + 16, yn)); yn += 22
-    ox, oy, fw, fh = fit_rect(g.win_surf); g.win_surf.fill((0, 0, 0)); g.win_surf.blit(pygame.transform.smoothscale(sc, (fw, fh)), (ox, oy)); pygame.display.flip()
+    pump_inbox(g); g.res.audio.sync(g); sc = g.screen
+    if g.mode == 'EXP' and g.state and not g.fade_ts: book.auto(g)
+    if g.mode == 'CONFIRM': draw_mode(g, sc, g.confirm[3], (-1, -1)); g.v_story.draw_confirm(sc, g, mpos)
+    else: draw_mode(g, sc, g.mode, mpos)
+    if g.fade_ts: g.v_story.draw_fade(sc, g)
+    draw_toast(g, sc); draw_mute(g, sc, mpos)
+    ox, oy, fw, fh = fit_rect(g.win_surf); g.win_surf.fill((0, 0, 0)); g.win_surf.blit(sc if (fw, fh) == (W, H) else pygame.transform.smoothscale(sc, (fw, fh)), (ox, oy)); pygame.display.flip()

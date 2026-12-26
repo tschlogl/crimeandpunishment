@@ -1,3 +1,88 @@
+## Patch 041 (2026-12-26) - O Caminho do Pacto
+* **Dossie, aba Destino:** a confissao dizia "Dia 3 em diante", mas a regra e o dia 6. Corrigido. O pacto agora tambem mostra o dia 6 e como propor. A nota da confissao inclui o caminho do setimo dia, para quem contou a verdade a Sonia.
+* **Aviso:** quando Porfiri passa a aceitar a proposta, o jogo avisa uma vez e anota no diario.
+* **Cena da visita:** se o vinculo ainda nao basta, Porfiri convida voce a procura-lo antes do fim (fala nova, com voz).
+* **Dificuldade mantida:** em partidas automaticas sem IA, quem buscou o pacto chegou a ele em 14 de 14; quem errava metade das falas, em 2 de 4; com poucas visitas, em 1 de 4; sendo grosseiro, em nenhuma de 4.
+
+## Patch 040 (2026-12-25) - A Cozinha da Patroa & o Jardim de Verao
+* **Dois lugares novos no mapa:** a cozinha da patroa, na mesma casa do quarto (nao gasta periodo), e o Jardim de Verao, que se abre no terceiro dia. Cada um com pintura de dia e de noite, texto proprio, regra de busca e pistas (agora sao 33 no total).
+* **Cenas:** a historia do tiro de 4 de abril de 1866 no jardim, o prego vazio na cozinha e uma cena nova em que Praskovia Pavlovna fala da promissoria e da filha que morreu.
+* **Minigames (scene_games3.py):** "As fontes", projetar tres fontes que alcancem todas as pracas, e "Tres, sete, as", seguir o as nas cartas de Hermann.
+* **Rostos:** o sonhador, o homem do subsolo, o principe, Hermann, Akaki, a patroa, o jornaleiro, Polenka, o escrivao, a gente da praca e o desconhecido.
+* **Pinturas de cena:** o vagao de terceira classe no sonho do principe, o quarto vazio ao lado do de Sonia e o campo no sonho do cavalinho.
+* **Conquistas:** duas novas em "Encontros" e medalhas de bronze no lugar das que eram desenhadas por codigo.
+* **Partidas antigas:** a cozinha ja aparece aberta em jornadas salvas antes deste patch.
+
+## Patch 039 (2026-12-25) - Vozes & Gente de Outros Livros
+* **Vozes nas cenas (tools/vozes.py, assets/audio/voz):** as falas das cenas do livro, da narracao e das novidades ganharam voz em ingles, uma por personagem, com legenda. A musica abaixa enquanto alguem fala. Opcao "Vozes das cenas".
+* **Encontros (data/book/4_encontros.txt):** o sonhador de "Noites Brancas" na ponte, o homem do subsolo na taberna, o principe de "O Idiota" num sonho, Hermann de Puchkin na delegacia, o capote de Gogol no patio e o quarto vazio ao lado do de Sonia. Nao aparecem nos objetivos: Nastacia, Razumikhin e Zamiotov deixam escapar a pista.
+* **Conquistas:** segunda pagina, "Encontros", com sete medalhas novas. Enquanto trancadas, mostram so um boato.
+* **Correcao:** o sonho do cavalinho, anunciado no Patch 037, tinha ficado de fora e a mesma noite se repetia. Agora ele abre a primeira noite, reescrito sem nada explicito.
+
+## Patch 038 (2026-12-25) - Narrador, Gravuras & Gente na Cena
+* **Passagens narradas (journey_view.py, journey_land.py, data/journeys.json):** entre um dia e outro a paisagem corre em camadas e o narrador conta, em ingles com legenda, o que o jogador nao viu. Oito passagens: abertura, seis amanheceres e a estrada da Siberia. Espaco avanca, ESC pula, e ha a opcao "Narrador" para desligar so a voz. A musica abaixa enquanto ele fala.
+* **Gente na cena (scene_cast.py):** quem esta no lugar aparece em pe, na luz da hora. Passar o mouse mostra o nome; clicar comeca a conversa.
+* **Noite pintada (assets/images/cenarios/noite):** treze lugares ganharam versao noturna; ao entardecer o jogo mistura as duas. Vale tambem para a busca e para as cenas do livro.
+* **Rostos novos:** Nastacia, Zamiotov, Marmeladov, Lujin, Lebeziatnikov e Nikolai.
+* **Barra do alto:** icones pintados, tubos de vidro para suspeita (ferve acima de 70) e redencao. O vinculo virou um fio vermelho, frouxo ou esticado.
+* **Conquistas e finais:** uma medalha de bronze por conquista e uma gravura por final, tambem na tela de encerramento e na cena da Siberia.
+* **Nuvens e nevoa:** sumiu a emenda vertical que aparecia nas faixas.
+
+## Patch 037 (2026-12-25) - O Livro Dentro do Jogo
+* **Cenas (book.py, scene_view.py, data/book/):** 14 cenas principais, 9 paralelas e o epilogo, com retratos, escolhas que deixam marcas e consequencias em cenas seguintes. Entram os duelos com Porfiri, a leitura do Evangelho com Sonia, o homem que chama Raskolnikov de assassino, a confissao, a despedida da mae e a Siberia. Traducao propria do russo.
+* **Missoes paralelas:** pedra do patio, Marmeladov, Lujin, jantar de luto, Katerina, Dunia e Svidrigailov. Perder uma nao trava a historia.
+* **Minigames (scene_games.py, scene_games2.py):** pulso diante de Porfiri, manchetes, pedra, seguir na multidao, artigo rasgado, vela e pechincha. Perder muda a cena. Podem ser pulados, e ha a opcao "Minigames Mais Simples".
+* **Novidades (hub.py, data/gossip.json):** Nastacia conta fofocas, diz o proximo passo e da sopa. Razumikhin, Zamiotov (sobe a suspeita) e Lebeziatnikov sabem cada um a sua parte.
+* **Leituras (press_view.py, data/press.json):** um jornal por dia, com noticias que mudam conforme as escolhas, e a revista "Fala Periodica" com o artigo "Sobre o crime". Ficam na mochila.
+* **Noites:** a primeira agora e o sonho do cavalo, sem nada explicito.
+* **Ritmo:** suspeita para em 95% ate o quinto dia; confissao publica e pacto a partir do sexto. A confissao do pintor alivia a suspeita.
+* **Lugares (data/places.json):** o mapa diz o que se faz em cada lugar; a cena ganhou texto proprio de dia e de noite, em letra menor.
+
+## Patch 036 (2026-12-25) - Fala Digitada Blindada, Maquina de Escrever & Mapa Arrumado
+* **Fala digitada (line_reader.py):** a IA so diz em qual traco a frase se encaixa, ou se e neutra ou sem sentido; as regras do jogo decidem o efeito, igual ao de uma fala pronta e com o mesmo teste de pericia. Ordens ao jogo, letras soltas e coisas fora de 1866 sao recebidas como delirio e nao mexem na mente. Repetir a mesma ideia nao rende. Sem a IA, uma regra por palavras assume e, na duvida, marca neutro. A tela mostra como a frase foi lida.
+* **Confissao digitada:** agora pede confirmacao. Sonho, boato, hipotese e negacao nao contam.
+* **Opcao "Escrever as Proprias Falas":** desligada, sobram so as falas prontas.
+* **Sons gravados:** maquina de escrever mecanica com nove teclas alternadas, campainha, batida na madeira, porta abrindo e fechando, pagina e vozerio na praca e na taberna. Creditos em assets/audio/CREDITOS.md.
+* **Mapa:** a escadaria fica junto do quarto, os nomes desviam dos pinos e dos retratos, e a rosa dos ventos da gravura voltou, num medalhao no canto.
+* **IA local (lm_studio.py):** modelo que gasta a resposta inteira pensando e trocado por outro.
+
+## Patch 035 (2026-12-25) - Roteiro dos Sete Dias, Mente em Disputa, Pericias & Jornadas Salvas
+* **Roteiro (story.py, data/story.json):** cada dia tem passos a cumprir, mostrados numa faixa no alto da cena. Eles abrem lugares e pessoas aos poucos; entre um passo e outro a exploracao e livre. Passo perdido nao prende o jogo: o caminho abre no dia seguinte.
+* **Mente (psyche.py, data/voice_lines.json):** os cinco tracos disputam espaco. Subir um derruba os opostos e a soma tem teto, entao nao da mais para encher todos. O traco dominante ocupa de uma a tres das quatro falas disponiveis.
+* **Pericias (skills.py):** Academia, Persuasao, Observacao e Ruas sobem com pontos ganhos em passos do dia, noites, pistas e falas convincentes. Cada uma muda testes e uma regra do jogo.
+* **Dossie (dossier_psy.py):** abas Psique, Pericias e Destino. Destino explica confissao, pacto, captura e canone, item por item.
+* **Acoes (action_bar.py, local_acts.py):** entra "Mover-se". Cha, esmola e ajuda a Katerina sairam da mochila e ficam nos lugares certos. Esperar um periodo so sob um teto. A noite, "Voltar ao quarto e dormir" funciona de qualquer lugar.
+* **Mapa (map_view.py, travel.py):** pinos de lacre, destino do dia pulsando, rota tracejada percorrida por uma carruagem, periodo de chegada informado antes de partir.
+* **Jornadas salvas (slots_view.py):** seis lugares para salvar a mao, mais automatico, inicio do dia e jornada anterior. Carregar tambem pela pausa.
+* **Textos:** conquistas sem simbolos de codigo e com os nomes na mesma grafia.
+
+## Patch 034 (2026-12-25) - Som no Mudo do Windows, Pausa, Mapa sem Esticar & Tela Inicial Viva
+* **Som (win_sound.py):** o jogo percebe quando o Mixer de Volume do Windows o deixou no mudo, avisa na tela e oferece o botao REATIVAR SOM.
+* **Pausa (modal_view.py):** janela estreita, com titulo e botoes centralizados.
+* **Mapa (map_view.py):** a gravura e recortada na proporcao do quadro em vez de esticada, com zoom na regiao do romance e pinos sobre ruas e canais.
+* **Tela inicial (water_fx.py):** luz em cada lampiao da pintura, correnteza no canal e relampagos com trovao distante (desligam com "Reduzir Tontura e Tremor").
+* **Viagem (story_view.py):** escurecer e clarear mais lentos entre os lugares.
+* **Icone:** machado em medalhao na janela, na barra de tarefas e no executavel (assets/images/ui/icone.png e icone.ico).
+
+## Patch 033 (2026-12-25) - Busca com Peso, Noites de Delirio & Visual de Epoca
+* **Vasculhar (search_*.py, data/search_profiles.json):** o achado aparece numa carta na tela, com o cronometro parado, e so entra na mochila ou no diario depois da confirmacao. A janela continua aberta. Agora se segura o botao para remexer, e a lente esquenta perto do que esta escondido. Cinco tipos de busca conforme o lugar (calma, no escuro com fosforos, na multidao, com passos se aproximando e sob vigia), cada um com tempo, risco e recompensa proprios.
+* **Mente (mind.py, night_view.py, mind_games.py, mind_fx.py):** pavor que sobe com suspeita, culpa, paranoia e madrugada. Quatro noites obrigatorias (dias 1, 3, 5 e 6: medo, vertigem, paranoia e panico), cada uma com cena, prova curta e tres escolhas. Ataque de panico quando o pavor passa do limite, no maximo um por dia. Sussurros, olhos, vultos, tontura e achados que nao existem. Opcao "Reduzir Tontura e Tremor".
+* **Expressoes:** 54 retratos novos. Todos os personagens tem as seis emocoes com rosto proprio (Razumikhin ja tinha), e Raskolnikov ganhou medo, panico, vertigem, paranoia, exaustao e choro para as noites.
+* **Visual de epoca (ornament.py, old_photo.py):** botoes de couro e latao, molduras ornamentadas, barras em tubo, diario com texto nas linhas do papel e foto presa por clipe, dossie com medalhao no oval pintado, objetos sem sombra branca.
+* **Trilha (dynamic_audio.py, data/music.json):** cinco gravacoes novas (Borodin, Chopin, Beethoven e Mussorgsky), listas por lugar, quatro camadas de ambiente e dez efeitos. Creditos em assets/audio/CREDITOS.md.
+* **Correcao:** a cena do machado aparecia tambem na escadaria.
+
+## Patch 032 (2026-12-25) - Partida Jogavel do Comeco ao Fim, Retratos Vivos & Tres Finais
+* **Personagens:** Dunia e Pulqueria usam os proprios retratos (antes aparecia o de Rodion), so entram a partir do dia 2, e o vinculo delas voltou a contar. Nomes em portugues na interface. Recorte limpo em todos os retratos: sem moldura branca, sem furos no xale e sem o fundo branco do oficial Volkov (portrait_cut.py).
+* **Dialogo (dialogue_flow.py, dialogue_view.py, data/dialogue_beats.json):** opcoes sempre presentes e sem repetir na mesma conversa, saudacoes que variam, falas escritas por personagem quando a IA falha ou se repete, resposta da IA aplicada so na thread principal.
+* **IA (lm_studio.py):** escolhe sozinha o modelo (o que ja estiver carregado, senao o menor instalado), resposta em formato fixo, deteccao de repeticao com nova tentativa, e tom duro so quando o texto tem sinal disso.
+* **Peso das falas (impact.py):** diante de Porfiri, Ilia e Volkov a redencao so sobe com culpa ou suplica. Vinculo sobe cada vez mais devagar e cai com hostilidade. Fala digitada vale 1,5x. Tracos acima de 80% mudam as contas. Confissao digitada tem consequencia.
+* **Finais:** confissao publica (praca, delegacia ou com Sonia, a partir do dia 3), pacto com Porfiri e captura, todos com confirmacao e tela propria (story_view.py).
+* **Exploracao:** pistas e objetos reposicionados onde a pintura e a dica dizem (data/clues.json, data/item_spots.json), lupa que amplia, predio da usuraria com cenario proprio, quarto de Svidrigailov acessivel.
+* **Tempo e viagem:** viajar de madrugada vira o dia, o mapa avisa antes, e os eventos dos dias 2 a 7 foram refeitos em data/day_events.json (o modulo day_events.py nao existia mais).
+* **Imersao (scene_fx.py, portrait_fx.py, hud_fx.py):** luz por periodo, velas tremulas, poeira, chuva, neblina, fumaca, febre com batimento, respiracao e troca de emocao nos retratos, passagem entre lugares e cartela do amanhecer.
+* **Save:** guarda pistas e conversas, copia o jogo anterior em slot1_anterior.json ao comecar outro, migra saves antigos e nao quebra com arquivo danificado ou ocupado. build.bat preserva os saves do executavel.
+
 ## Patch 031 (2026-12-23) - Trilha Classica Dinamica, Dialogo Limpo & Exploracao Recompensadora
 * **Trilha Sonora Classica Dinamica (src/dynamic_audio.py, ssets/audio/*.ogg):** 7 composicoes classicas em dominio publico (Chopin, Mussorgsky, Beethoven, Tchaikovsky e Bach) alternando com crossfade conforme cena, turno e tensao.
 * **Dialogos & Retratos (src/lm_studio.py, src/dialogue_view.py):** Limpeza total de tags internas na resposta da IA, preservacao da saudacao inicial, opcoes na voz de Raskolnikov e suavizacao das bordas dos retratos.
